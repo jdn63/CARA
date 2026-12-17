@@ -336,8 +336,8 @@ def recompute_jurisdiction(
             natural_hazards_score = float(wi_pct["natural_hazards"])
         if health_metrics_score is not None and wi_pct.get("health_metrics") is not None:
             health_metrics_score = float(wi_pct["health_metrics"])
-        if active_shooter_score is not None and wi_pct.get("active_shooter") is not None:
-            active_shooter_score = float(wi_pct["active_shooter"])
+        # v30.12: Keep Active Shooter on its raw low-probability baseline scale
+        # (0.11-0.26 across WI) to match utils/data_processor.py.
         if extreme_heat_score is not None and wi_pct.get("extreme_heat") is not None:
             extreme_heat_score = float(wi_pct["extreme_heat"])
         if air_quality_score is not None and wi_pct.get("air_quality") is not None:
