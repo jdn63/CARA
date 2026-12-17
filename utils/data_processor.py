@@ -1507,8 +1507,10 @@ def _process_risk_data_inner(
         natural_hazards_score = float(_wi_pct['natural_hazards'])
     if health_metrics_score is not None and _wi_pct.get('health_metrics') is not None:
         health_metrics_score = float(_wi_pct['health_metrics'])
-    if active_shooter_risk is not None and _wi_pct.get('active_shooter') is not None:
-        active_shooter_risk = float(_wi_pct['active_shooter'])
+    # v30.12: Retain active_shooter_risk on its raw low-probability baseline
+    # scale (0.11-0.26 across WI counties) rather than stretching it to a
+    # 0.00-1.00 Wisconsin percentile, which inflated a rare event into 0.87-0.99
+    # High Risk across 24 counties.
     if extreme_heat_risk is not None and _wi_pct.get('extreme_heat') is not None:
         extreme_heat_risk = float(_wi_pct['extreme_heat'])
     if air_quality_risk is not None and _wi_pct.get('air_quality') is not None:

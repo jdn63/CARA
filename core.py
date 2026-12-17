@@ -166,6 +166,21 @@ def create_app(config_overrides=None):
     if app.config.get("PREFERRED_URL_SCHEME") == "https":
         app.config["SESSION_COOKIE_SECURE"] = True
     
+    def _read_app_version() -> str:
+        version_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "VERSION.txt")
+        try:
+            with open(version_path, "r", encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("Version:"):
+                        val = line.split(":", 1)[1].strip()
+                        if val:
+                            return val
+        except OSError:
+            pass
+        return "3.11"
+
+    _app_version = _read_app_version()
+
     @app.context_processor
     def inject_globals():
         from datetime import datetime
@@ -183,6 +198,7 @@ def create_app(config_overrides=None):
             "current_year": now.year,
             "last_updated": now.strftime("%B %Y"),
             "current_season": season,
+            "app_version": _app_version,
         }
     
     # Register template filters (moved from app.py)

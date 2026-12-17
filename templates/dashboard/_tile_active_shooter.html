@@ -11,7 +11,7 @@
                             <h3>{{ "%.2f"|format(risk_data.active_shooter_risk) }}
                             {% if risk_data.active_shooter_components is defined %}
                             {{ show_work_btn('shooter-info', 'Active Shooter Risk Calculation',
-                            '<div class="formula-line">Score = Weighted sum of 5 domains</div>'
+                            '<div class="formula-line">Score = Weighted sum of 5 domains (raw low-probability baseline scale, 0.11-0.26 across WI; not percentile-stretched)</div>'
                             ~ '<ul class="component-list">'
                             ~ '<li>Historical Incidents (25%): ' ~ "%.3f"|format(risk_data.active_shooter_components.historical_incident_density) ~ '</li>'
                             ~ '<li>School/Youth Vuln (20%): ' ~ "%.3f"|format(risk_data.active_shooter_components.school_youth_vulnerability) ~ '</li>'

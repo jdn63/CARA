@@ -141,3 +141,16 @@ def test_natural_hazard_sub_scores_use_wisconsin_percentiles_not_raw(app_ctx):
         assert abs(float(rd[field]) - float(pct[sub_k])) < 1e-9, (
             f"{field}={rd[field]} did not match percentile {pct[sub_k]}"
         )
+
+
+def test_active_shooter_uses_raw_low_probability_scale_not_percentile(app_ctx):
+    """Regression guard (v30.12): Active Shooter stays on its raw 0.11-0.26
+    baseline scale instead of being percentile-stretched to 0.87-0.99."""
+    from utils.active_shooter_risk import calculate_active_shooter_risk
+    from utils.data_processor import process_risk_data
+
+    # Adams County (id=1) previously stretched to 0.87 on percentile scale
+    rd = process_risk_data("1")
+    raw = float(calculate_active_shooter_risk("Adams")["active_shooter_risk"])
+    assert abs(float(rd["active_shooter_risk"]) - raw) < 1e-9
+    assert 0.10 <= float(rd["active_shooter_risk"]) <= 0.30

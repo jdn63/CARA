@@ -64,7 +64,7 @@ def _prioritized_county_order(counties: List[dict]) -> List[dict]:
 def _is_already_warm(jurisdiction_id: str) -> bool:
     """Mirror the dashboard view's cache lookup so we skip work that
     a previous warmer pass (or a real user hit) already did."""
-    key = f"dashboard_full_v28_{jurisdiction_id}"
+    key = f"dashboard_full_v29_{jurisdiction_id}"
     try:
         return get_from_persistent_cache(key, max_age_days=1) is not None
     except Exception:

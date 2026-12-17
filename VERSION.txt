@@ -1,9 +1,26 @@
 CARA - Comprehensive Automated Risk Assessment
-Version: 3.11
+Version: 3.12
 Release date: 2026-12-17
-Push: v30.11
+Push: v30.12
 
 Changelog summary:
+- v30.12: Retain Active Shooter on its raw low-probability baseline scale (0.11-0.26).
+  1. Removed the Wisconsin 72-county percentile override on active_shooter_risk
+     in utils/data_processor.py so Active Shooter displays its raw 0.11-0.26
+     low-probability score (Low Risk across Wisconsin) instead of stretching a
+     rare event into 0.87-0.99 High Risk across 24 counties. HERC regional
+     rollups inherit this automatically from process_risk_data().
+  2. Wired site footer in core.py and templates/components/footer.html to read
+     the live version directly from VERSION.txt (replacing hardcoded "Version 2.4").
+  3. Synced expanded-view category weight headers in templates/dashboard/
+     (_category_biological.html, _category_natural_hazards.html,
+     _category_environmental.html, _category_hazardous_materials.html) to the
+     v30.10 weights (30%, 25%, 25%, 10%).
+  4. Bumped composite cache keys to dashboard_full_v29_{jurisdiction_id}
+     (routes/dashboard.py, utils/dashboard_warmer.py) and
+     HERC_METHODOLOGY_VERSION to 16 (utils/herc_risk_aggregator.py).
+  5. Added regression test in tests/test_v30_6_percentile_scale.py.
+
 - v30.11: Display Wisconsin percentile scores on all five Natural Hazard tiles.
   1. Fixed utils/data_processor.py where result.update() overwrote flood_risk,
      tornado_risk, winter_storm_risk, thunderstorm_risk, and
