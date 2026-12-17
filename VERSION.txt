@@ -1,9 +1,24 @@
 CARA - Comprehensive Automated Risk Assessment
-Version: 3.10
+Version: 3.11
 Release date: 2026-12-17
-Push: v30.10
+Push: v30.11
 
 Changelog summary:
+- v30.11: Display Wisconsin percentile scores on all five Natural Hazard tiles.
+  1. Fixed utils/data_processor.py where result.update() overwrote flood_risk,
+     tornado_risk, winter_storm_risk, thunderstorm_risk, and
+     straight_line_wind_risk with raw un-percentiled E*V scores (~0.06-0.38)
+     instead of the 72-county Wisconsin midpoint percentiles already computed
+     earlier in the pipeline. All 5 Natural Hazard tiles now sit on the exact
+     same 0.00-1.00 percentile scale as Active Shooter, Vector-Borne Disease,
+     Health Metrics, Air Quality, Extreme Heat, Dam Failure, and Hazmat.
+     Overall composite scores and validation rankings are unchanged.
+  2. Bumped composite cache keys to dashboard_full_v28_{jurisdiction_id}
+     (routes/dashboard.py, utils/dashboard_warmer.py) and
+     HERC_METHODOLOGY_VERSION to 15 (utils/herc_risk_aggregator.py).
+  3. Added regression test in tests/test_v30_6_percentile_scale.py verifying
+     all 5 natural-hazard sub-scores match Wisconsin midpoint percentiles.
+
 - v30.10: Rebalanced domain weights to clean 5% tiers.
   1. Updated config/risk_weights.yaml (and fallback dicts in
      utils/config_manager.py and utils/data_processor.py) to clean 5% tiers:

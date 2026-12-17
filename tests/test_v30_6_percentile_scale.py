@@ -121,3 +121,23 @@ def test_herc_uses_common_percentile_scale_and_single_svi(app_ctx):
     assert abs(herc["svi_composite_weight"] - 0.15) < 1e-9
     assert herc["hazard_composite_score"] is not None
     assert herc["svi_percentile"] is not None
+
+
+def test_natural_hazard_sub_scores_use_wisconsin_percentiles_not_raw(app_ctx):
+    """Regression guard (v30.11): displayed natural-hazard sub-scores must match
+    the 72-county Wisconsin midpoint percentiles rather than raw E*V values."""
+    from utils.data_processor import process_risk_data
+    from utils.percentile_scale import get_county_domain_percentiles
+
+    rd = process_risk_data("1")  # Adams County
+    pct = get_county_domain_percentiles("Adams")
+    for sub_k, field in (
+        ("flood", "flood_risk"),
+        ("tornado", "tornado_risk"),
+        ("winter_storm", "winter_storm_risk"),
+        ("thunderstorm", "thunderstorm_risk"),
+        ("straight_line_wind", "straight_line_wind_risk"),
+    ):
+        assert abs(float(rd[field]) - float(pct[sub_k])) < 1e-9, (
+            f"{field}={rd[field]} did not match percentile {pct[sub_k]}"
+        )

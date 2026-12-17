@@ -184,6 +184,12 @@
     },
     {
       "error": null,
+      "id": "samhsa_dtac",
+      "status": 403,
+      "url": "https://www.samhsa.gov/dtac"
+    },
+    {
+      "error": null,
       "id": "cdc_nssp",
       "status": 403,
       "url": "https://www.cdc.gov/nssp/index.html"
@@ -205,6 +211,12 @@
       "id": "cdc_cerc",
       "status": 403,
       "url": "https://emergency.cdc.gov/cerc/"
+    },
+    {
+      "error": null,
+      "id": "mrc_program",
+      "status": 403,
+      "url": "https://www.aspr.gov/readiness-response/response-operations/join-train-respond/mrc"
     },
     {
       "error": null,
@@ -265,6 +277,12 @@
       "id": "cdc_violence_prevention",
       "status": 403,
       "url": "https://www.cdc.gov/violence-prevention/index.html"
+    },
+    {
+      "error": null,
+      "id": "samhsa_mass_violence",
+      "status": 403,
+      "url": "https://www.samhsa.gov/mental-health/trauma-violence"
     },
     {
       "error": null,
@@ -358,6 +376,24 @@
     },
     {
       "error": null,
+      "id": "cdc_chempack",
+      "status": 403,
+      "url": "https://www.aspr.gov/readiness-response/medical-countermeasures-biodefense/sns/stockpile-products/chempack"
+    },
+    {
+      "error": null,
+      "id": "cdc_sns",
+      "status": 403,
+      "url": "https://aspr.hhs.gov/SNS/Pages/default.aspx"
+    },
+    {
+      "error": null,
+      "id": "aspr_mcm",
+      "status": 403,
+      "url": "https://aspr.hhs.gov/MCM/Pages/default.aspx"
+    },
+    {
+      "error": null,
       "id": "dot_erg",
       "status": 403,
       "url": "https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg"
@@ -381,10 +417,10 @@
       "url": "https://www.fema.gov/sites/default/files/2020-07/fema_325_public-assistance-debris-mgmt-plan_Guide_6-1-2007.pdf"
     }
   ],
-  "failed_count": 40,
-  "last_run_at": "2026-09-18T20:44:09.988259",
-  "last_run_date": "2026-09-18",
-  "ok_count": 43,
+  "failed_count": 46,
+  "last_run_at": "2026-12-17T21:21:58.285461",
+  "last_run_date": "2026-12-17",
+  "ok_count": 37,
   "total_sources": 83,
   "verified_dates_bumped": false
 }

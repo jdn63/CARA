@@ -1805,31 +1805,31 @@ def _process_risk_data_inner(
         straight_line_wind_risk_data = calculate_enhanced_straight_line_wind_risk(county_name)
     
     result.update({
-        'flood_risk': float(flood_risk_data['overall']),
+        'flood_risk': float(natural_hazards['flood']) if natural_hazards.get('flood') is not None else float(flood_risk_data['overall']),
         'flood_components': flood_risk_data['components'],
         'flood_metrics': flood_risk_data['metrics'],
         'flood_data_sources': flood_risk_data.get('data_sources', []),
         'flood_vulnerability_breakdown': flood_risk_data.get('vulnerability_breakdown', {}),
         
-        'tornado_risk': float(tornado_risk_data['overall']),
+        'tornado_risk': float(natural_hazards['tornado']) if natural_hazards.get('tornado') is not None else float(tornado_risk_data['overall']),
         'tornado_components': tornado_risk_data['components'],
         'tornado_metrics': tornado_risk_data['metrics'],
         'tornado_data_sources': tornado_risk_data.get('data_sources', []),
         'tornado_vulnerability_breakdown': tornado_risk_data.get('vulnerability_breakdown', {}),
         
-        'winter_storm_risk': float(winter_storm_risk_data['overall']),
+        'winter_storm_risk': float(natural_hazards['winter_storm']) if natural_hazards.get('winter_storm') is not None else float(winter_storm_risk_data['overall']),
         'winter_storm_components': winter_storm_risk_data['components'], 
         'winter_storm_metrics': winter_storm_risk_data['metrics'],
         'winter_storm_data_sources': winter_storm_risk_data.get('data_sources', []),
         'winter_storm_vulnerability_breakdown': winter_storm_risk_data.get('vulnerability_breakdown', {}),
         
-        'thunderstorm_risk': float(thunderstorm_risk_data['overall']),
+        'thunderstorm_risk': float(natural_hazards['thunderstorm']) if natural_hazards.get('thunderstorm') is not None else float(thunderstorm_risk_data['overall']),
         'thunderstorm_components': thunderstorm_risk_data['components'],
         'thunderstorm_metrics': thunderstorm_risk_data['metrics'],
         'thunderstorm_data_sources': thunderstorm_risk_data.get('data_sources', []),
         'thunderstorm_vulnerability_breakdown': thunderstorm_risk_data.get('vulnerability_breakdown', {}),
 
-        'straight_line_wind_risk': float(straight_line_wind_risk_data['overall']),
+        'straight_line_wind_risk': float(natural_hazards['straight_line_wind']) if natural_hazards.get('straight_line_wind') is not None else float(straight_line_wind_risk_data['overall']),
         'straight_line_wind_components': straight_line_wind_risk_data['components'],
         'straight_line_wind_metrics': straight_line_wind_risk_data['metrics'],
         'straight_line_wind_data_sources': straight_line_wind_risk_data.get('data_sources', []),
