@@ -97,20 +97,25 @@ def test_population_density_uses_real_area():
 
 
 def test_natural_hazards_computed_once_per_request(app_ctx):
+    import threading
     from utils.data_processor import process_risk_data
     import utils.natural_hazards_risk as nh
 
-    with patch.object(
-        nh, "calculate_enhanced_flood_risk", wraps=nh.calculate_enhanced_flood_risk
-    ) as spy:
+    test_tid = threading.get_ident()
+    calls_on_test_thread = []
+    orig = nh.calculate_enhanced_flood_risk
+
+    def _counting_flood(*args, **kwargs):
+        if threading.get_ident() == test_tid:
+            calls_on_test_thread.append(args)
+        return orig(*args, **kwargs)
+
+    with patch.object(nh, "calculate_enhanced_flood_risk", side_effect=_counting_flood):
         process_risk_data("1")
-        # Filter to Adams County so any background dashboard-warmer thread
-        # running for other counties in the same process does not pollute the count.
-        adams_calls = [
-            c for c in spy.call_args_list
-            if c.args and str(c.args[0]).lower().startswith("adams")
-        ]
-        assert len(adams_calls) == 1, f"Expected 1 Adams flood call, got {len(adams_calls)}"
+
+    assert len(calls_on_test_thread) == 1, (
+        f"Expected 1 flood call on test thread, got {len(calls_on_test_thread)}"
+    )
 
 
 def test_herc_includes_hazmat_and_is_population_weighted(app_ctx):
