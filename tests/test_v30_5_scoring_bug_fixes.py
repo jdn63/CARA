@@ -104,7 +104,13 @@ def test_natural_hazards_computed_once_per_request(app_ctx):
         nh, "calculate_enhanced_flood_risk", wraps=nh.calculate_enhanced_flood_risk
     ) as spy:
         process_risk_data("1")
-        assert spy.call_count == 1, f"Expected 1 flood call, got {spy.call_count}"
+        # Filter to Adams County so any background dashboard-warmer thread
+        # running for other counties in the same process does not pollute the count.
+        adams_calls = [
+            c for c in spy.call_args_list
+            if c.args and str(c.args[0]).lower().startswith("adams")
+        ]
+        assert len(adams_calls) == 1, f"Expected 1 Adams flood call, got {len(adams_calls)}"
 
 
 def test_herc_includes_hazmat_and_is_population_weighted(app_ctx):
