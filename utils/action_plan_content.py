@@ -71,12 +71,6 @@ def _load_domain(domain: str) -> Dict[str, Any]:
         return {}
 
 
-def _normalize_discipline(discipline: Optional[str]) -> str:
-    if discipline == "em":
-        return "em"
-    return "public_health"
-
-
 def _resolve_activity(item: Any, sources: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     # Defensive: a corrupted YAML could give us a string, None, or a list
     # here. Skip anything that isn't a dict instead of raising.
@@ -103,34 +97,16 @@ def _safe_dict(value: Any) -> Dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
-def get_domain_action_plan(domain: str, discipline: Optional[str]) -> Dict[str, Any]:
-    """Return a template-ready structure for a single domain.
-
-    Shape:
-        {
-          'has_content': bool,
-          'framework_capabilities': {'label': str, 'items': [str, ...]} or None,
-          'tiers': [
-            {'key': 'pre_season', 'label': '...',
-             'activities': [{'text': str, 'source': {...} or None}, ...]},
-            ...
-          ],
-          'discipline': 'public_health' | 'em',
-        }
-
-    `has_content` is False when no YAML exists for the domain or the
-    discipline branch is empty; callers should fall back to the legacy
-    inline template content in that case.
-    """
-    discipline = _normalize_discipline(discipline)
+def get_domain_action_plan(domain: str) -> Dict[str, Any]:
+    """Return a template-ready Public Health action plan for a single domain."""
     try:
         domain_data = _safe_dict(_load_domain(domain))
         if not domain_data:
-            return {"has_content": False, "discipline": discipline}
+            return {"has_content": False}
 
         sources = _safe_dict(_load_sources())
 
-        fc_block = _safe_dict(_safe_dict(domain_data.get("framework_capabilities")).get(discipline))
+        fc_block = _safe_dict(_safe_dict(domain_data.get("framework_capabilities")).get("public_health"))
         framework_capabilities = None
         fc_items = fc_block.get("items")
         if isinstance(fc_items, list) and fc_items:
@@ -139,7 +115,7 @@ def get_domain_action_plan(domain: str, discipline: Optional[str]) -> Dict[str, 
                 "items": [str(x) for x in fc_items if x],
             }
 
-        activities_block = _safe_dict(_safe_dict(domain_data.get("activities")).get(discipline))
+        activities_block = _safe_dict(_safe_dict(domain_data.get("activities")).get("public_health"))
         tiers: List[Dict[str, Any]] = []
         for tier_key in TIER_ORDER:
             items = activities_block.get(tier_key)
@@ -158,13 +134,12 @@ def get_domain_action_plan(domain: str, discipline: Optional[str]) -> Dict[str, 
             "has_content": bool(tiers) or framework_capabilities is not None,
             "framework_capabilities": framework_capabilities,
             "tiers": tiers,
-            "discipline": discipline,
         }
     except Exception as e:
         # Never break the request path over malformed YAML. The template
         # falls back to its inline copy when has_content is False.
-        logger.error(f"get_domain_action_plan({domain!r}, {discipline!r}) failed; falling back to inline content: {e}")
-        return {"has_content": False, "discipline": discipline}
+        logger.error(f"get_domain_action_plan({domain!r}) failed; falling back to inline content: {e}")
+        return {"has_content": False}
 
 
 def reset_cache() -> None:

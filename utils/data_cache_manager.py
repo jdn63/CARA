@@ -110,6 +110,19 @@ def get_cached_data(
     Returns:
         Cached data dict with freshness metadata, or None if not found
     """
+    canonical = _canonicalize(source_type) or source_type
+
+    # Yearly inputs are read from dated snapshot files committed to the
+    # project (utils/snapshots.py), not from the refreshed DB cache.
+    if county_name and not jurisdiction_id:
+        try:
+            from utils.snapshots import lookup_county
+            snap = lookup_county(canonical, county_name)
+            if snap is not None:
+                return snap
+        except Exception as e:
+            logger.error(f"Snapshot lookup failed for {canonical}/{county_name}: {e}")
+
     session = get_db_session()
     if not session:
         return None

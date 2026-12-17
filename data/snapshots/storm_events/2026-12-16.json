@@ -1,0 +1,6841 @@
+{
+ "kind": "per_county",
+ "meta": {
+  "dataset_version": "Storm Events Database bulk CSV details files, Wisconsin county summaries",
+  "display_name": "NOAA Storm Events Database",
+  "downloaded": "2026-12-16",
+  "exported_from": "CARA database cache via scripts/refresh_snapshot.py",
+  "publisher": "NOAA NCEI",
+  "record_count": 72,
+  "refresh_function": "utils.data_source_refresher.refresh_all_noaa_storm_events",
+  "release_cadence": "Monthly upstream; CARA freezes once a year",
+  "source_id": "storm_events",
+  "source_url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/"
+ },
+ "records": {
+  "adams": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 70000.0,
+     "event_count": 19,
+     "event_types": {
+      "Flash Flood": 4,
+      "Flood": 12,
+      "Heavy Rain": 3
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 1746000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 39000.0,
+     "event_count": 97,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 95
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 6589550.0
+    },
+    "thunderstorm": {
+     "crop_damage": 1543000.0,
+     "event_count": 71,
+     "event_types": {
+      "Hail": 68,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 140250.0
+    },
+    "tornado": {
+     "crop_damage": 20000.0,
+     "event_count": 4,
+     "event_types": {
+      "Tornado": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 3753000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 12,
+    "2007": 10,
+    "2008": 10,
+    "2009": 6,
+    "2010": 9,
+    "2011": 21,
+    "2012": 11,
+    "2013": 5,
+    "2014": 3,
+    "2015": 6,
+    "2016": 19,
+    "2017": 17,
+    "2018": 7,
+    "2019": 6,
+    "2020": 14,
+    "2021": 4,
+    "2022": 5,
+    "2023": 5,
+    "2024": 5,
+    "2025": 7,
+    "2026": 9
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF1",
+    "EF2",
+    "EF1"
+   ],
+   "total_crop_damage": 1672000.0,
+   "total_events": 191,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 12228800.0,
+   "years_covered": "2006-2026"
+  },
+  "ashland": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 19,
+     "event_types": {
+      "Flash Flood": 12,
+      "Flood": 7
+     },
+     "fatalities": 2,
+     "injuries": 0,
+     "property_damage": 4000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 58,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 57
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 65500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 50,
+     "event_types": {
+      "Hail": 48,
+      "Lightning": 2
+     },
+     "fatalities": 0,
+     "injuries": 3,
+     "property_damage": 81500.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 4,
+     "event_types": {
+      "Tornado": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 5,
+    "2007": 4,
+    "2008": 2,
+    "2010": 18,
+    "2011": 15,
+    "2012": 8,
+    "2013": 2,
+    "2014": 5,
+    "2015": 3,
+    "2016": 12,
+    "2017": 3,
+    "2018": 14,
+    "2019": 1,
+    "2020": 10,
+    "2021": 3,
+    "2022": 4,
+    "2023": 8,
+    "2024": 1,
+    "2025": 6,
+    "2026": 7
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF2",
+    "EF0",
+    "EF1"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 131,
+   "total_fatalities": 2,
+   "total_injuries": 3,
+   "total_property_damage": 151000.0,
+   "years_covered": "2006-2026"
+  },
+  "barron": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 10,
+     "event_types": {
+      "Flash Flood": 3,
+      "Heavy Rain": 7
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 50000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 25000.0,
+     "event_count": 82,
+     "event_types": {
+      "Funnel Cloud": 6,
+      "Thunderstorm Wind": 76
+     },
+     "fatalities": 1,
+     "injuries": 9,
+     "property_damage": 2540000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 5000.0,
+     "event_count": 84,
+     "event_types": {
+      "Hail": 84
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 555000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 9,
+     "event_types": {
+      "Tornado": 9
+     },
+     "fatalities": 1,
+     "injuries": 25,
+     "property_damage": 10795000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 3,
+    "2007": 8,
+    "2008": 17,
+    "2009": 2,
+    "2010": 20,
+    "2011": 14,
+    "2012": 12,
+    "2013": 12,
+    "2014": 17,
+    "2015": 3,
+    "2016": 8,
+    "2017": 15,
+    "2018": 6,
+    "2019": 6,
+    "2020": 6,
+    "2021": 6,
+    "2022": 8,
+    "2023": 9,
+    "2024": 7,
+    "2025": 3,
+    "2026": 3
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF2",
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 30000.0,
+   "total_events": 185,
+   "total_fatalities": 2,
+   "total_injuries": 34,
+   "total_property_damage": 13940000.0,
+   "years_covered": "2006-2026"
+  },
+  "bayfield": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 32,
+     "event_types": {
+      "Flash Flood": 28,
+      "Flood": 4
+     },
+     "fatalities": 2,
+     "injuries": 3,
+     "property_damage": 2380000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 128,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 127
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 1944000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 90,
+     "event_types": {
+      "Hail": 89,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 22000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 11,
+    "2007": 10,
+    "2008": 5,
+    "2010": 23,
+    "2011": 17,
+    "2012": 8,
+    "2013": 2,
+    "2014": 7,
+    "2016": 23,
+    "2017": 4,
+    "2018": 28,
+    "2019": 6,
+    "2020": 22,
+    "2021": 9,
+    "2022": 11,
+    "2023": 14,
+    "2024": 7,
+    "2025": 28,
+    "2026": 15
+   },
+   "tornado_magnitudes": [],
+   "total_crop_damage": 0.0,
+   "total_events": 250,
+   "total_fatalities": 2,
+   "total_injuries": 7,
+   "total_property_damage": 4346000.0,
+   "years_covered": "2006-2026"
+  },
+  "brown": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 27,
+     "event_types": {
+      "Flash Flood": 13,
+      "Flood": 8,
+      "Heavy Rain": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1870500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 124,
+     "event_types": {
+      "Funnel Cloud": 4,
+      "Thunderstorm Wind": 120
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 512000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 93,
+     "event_types": {
+      "Hail": 86,
+      "Lightning": 7
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 125700.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 10,
+     "event_types": {
+      "Tornado": 10
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2665100.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 10,
+    "2007": 7,
+    "2008": 8,
+    "2009": 1,
+    "2010": 15,
+    "2011": 14,
+    "2012": 20,
+    "2013": 9,
+    "2014": 1,
+    "2015": 19,
+    "2016": 5,
+    "2017": 17,
+    "2018": 10,
+    "2019": 17,
+    "2020": 7,
+    "2021": 20,
+    "2022": 13,
+    "2023": 5,
+    "2024": 12,
+    "2025": 15,
+    "2026": 29
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 254,
+   "total_fatalities": 1,
+   "total_injuries": 0,
+   "total_property_damage": 5173300.0,
+   "years_covered": "2006-2026"
+  },
+  "buffalo": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 4415100.0,
+     "event_count": 49,
+     "event_types": {
+      "Flash Flood": 16,
+      "Flood": 15,
+      "Heavy Rain": 18
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 8457400.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 107000.0,
+     "event_count": 69,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 67
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 489310.0
+    },
+    "thunderstorm": {
+     "crop_damage": 1686000.0,
+     "event_count": 71,
+     "event_types": {
+      "Hail": 71
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1820500.0
+    },
+    "tornado": {
+     "crop_damage": 34000.0,
+     "event_count": 8,
+     "event_types": {
+      "Tornado": 8
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2072000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 9,
+    "2007": 11,
+    "2008": 8,
+    "2009": 8,
+    "2010": 23,
+    "2011": 5,
+    "2012": 5,
+    "2013": 10,
+    "2014": 1,
+    "2015": 5,
+    "2016": 15,
+    "2017": 20,
+    "2018": 11,
+    "2019": 6,
+    "2020": 5,
+    "2021": 11,
+    "2022": 4,
+    "2023": 10,
+    "2024": 9,
+    "2025": 10,
+    "2026": 11
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF3"
+   ],
+   "total_crop_damage": 6242100.0,
+   "total_events": 197,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 12839210.0,
+   "years_covered": "2006-2026"
+  },
+  "burnett": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 8,
+     "event_types": {
+      "Flash Flood": 5,
+      "Flood": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 30000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 94,
+     "event_types": {
+      "Thunderstorm Wind": 94
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 175500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 95,
+     "event_types": {
+      "Hail": 92,
+      "Lightning": 3
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 14000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 4,
+     "event_types": {
+      "Tornado": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 10000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 13,
+    "2007": 7,
+    "2008": 12,
+    "2009": 3,
+    "2010": 11,
+    "2011": 25,
+    "2012": 4,
+    "2013": 8,
+    "2014": 12,
+    "2015": 4,
+    "2017": 16,
+    "2018": 7,
+    "2019": 9,
+    "2020": 7,
+    "2021": 1,
+    "2022": 22,
+    "2023": 24,
+    "2024": 5,
+    "2025": 10,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 201,
+   "total_fatalities": 1,
+   "total_injuries": 0,
+   "total_property_damage": 229500.0,
+   "years_covered": "2006-2026"
+  },
+  "calumet": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 5000000.0,
+     "event_count": 20,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 3,
+      "Heavy Rain": 8
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 1284000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 15000.0,
+     "event_count": 74,
+     "event_types": {
+      "Funnel Cloud": 8,
+      "Thunderstorm Wind": 66
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1154500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 20000.0,
+     "event_count": 60,
+     "event_types": {
+      "Hail": 57,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 875000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 6,
+     "event_types": {
+      "Tornado": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 350000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 24,
+    "2007": 7,
+    "2008": 16,
+    "2009": 2,
+    "2010": 11,
+    "2011": 14,
+    "2012": 13,
+    "2013": 7,
+    "2014": 4,
+    "2015": 4,
+    "2016": 3,
+    "2017": 10,
+    "2018": 6,
+    "2019": 7,
+    "2020": 2,
+    "2021": 12,
+    "2022": 5,
+    "2024": 4,
+    "2025": 2,
+    "2026": 7
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EFU",
+    "EF0"
+   ],
+   "total_crop_damage": 5035000.0,
+   "total_events": 160,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 3663500.0,
+   "years_covered": "2006-2026"
+  },
+  "chippewa": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 21,
+     "event_types": {
+      "Flash Flood": 13,
+      "Flood": 1,
+      "Heavy Rain": 7
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1032000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 94,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 93
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 936000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 72,
+     "event_types": {
+      "Hail": 67,
+      "Lightning": 5
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 300000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 8,
+     "event_types": {
+      "Tornado": 8
+     },
+     "fatalities": 0,
+     "injuries": 3,
+     "property_damage": 3050000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 3,
+    "2007": 13,
+    "2008": 15,
+    "2009": 6,
+    "2010": 8,
+    "2011": 16,
+    "2012": 8,
+    "2013": 10,
+    "2014": 3,
+    "2015": 10,
+    "2016": 13,
+    "2017": 7,
+    "2018": 8,
+    "2019": 9,
+    "2020": 9,
+    "2021": 14,
+    "2022": 10,
+    "2023": 9,
+    "2024": 11,
+    "2025": 9,
+    "2026": 4
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF3",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF2",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 195,
+   "total_fatalities": 0,
+   "total_injuries": 5,
+   "total_property_damage": 5318000.0,
+   "years_covered": "2006-2026"
+  },
+  "clark": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 160000.0,
+     "event_count": 50,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 22,
+      "Heavy Rain": 19
+     },
+     "fatalities": 3,
+     "injuries": 0,
+     "property_damage": 4358000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 6000.0,
+     "event_count": 140,
+     "event_types": {
+      "Funnel Cloud": 11,
+      "Thunderstorm Wind": 129
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1160450.0
+    },
+    "thunderstorm": {
+     "crop_damage": 139000.0,
+     "event_count": 89,
+     "event_types": {
+      "Hail": 88,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 86550.0
+    },
+    "tornado": {
+     "crop_damage": 266700.0,
+     "event_count": 23,
+     "event_types": {
+      "Tornado": 23
+     },
+     "fatalities": 1,
+     "injuries": 2,
+     "property_damage": 4187000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 11,
+    "2007": 8,
+    "2008": 18,
+    "2009": 8,
+    "2010": 19,
+    "2011": 24,
+    "2012": 17,
+    "2013": 7,
+    "2014": 17,
+    "2015": 4,
+    "2016": 13,
+    "2017": 16,
+    "2018": 24,
+    "2019": 22,
+    "2020": 12,
+    "2021": 28,
+    "2022": 2,
+    "2023": 14,
+    "2024": 16,
+    "2025": 9,
+    "2026": 13
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF2",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF2",
+    "EF2",
+    "EF2",
+    "EF2",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF2",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 571700.0,
+   "total_events": 302,
+   "total_fatalities": 4,
+   "total_injuries": 2,
+   "total_property_damage": 9792000.0,
+   "years_covered": "2006-2026"
+  },
+  "columbia": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 41045000.0,
+     "event_count": 59,
+     "event_types": {
+      "Flash Flood": 18,
+      "Flood": 38,
+      "Heavy Rain": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 18447760.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 3000.0,
+     "event_count": 122,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 120
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 2227500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 1800000.0,
+     "event_count": 90,
+     "event_types": {
+      "Hail": 86,
+      "Lightning": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 500181000.0
+    },
+    "tornado": {
+     "crop_damage": 505000.0,
+     "event_count": 14,
+     "event_types": {
+      "Tornado": 14
+     },
+     "fatalities": 0,
+     "injuries": 6,
+     "property_damage": 4702000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 45,
+    "2007": 14,
+    "2008": 25,
+    "2009": 4,
+    "2010": 12,
+    "2011": 3,
+    "2012": 7,
+    "2013": 7,
+    "2014": 10,
+    "2015": 9,
+    "2016": 9,
+    "2017": 12,
+    "2018": 26,
+    "2019": 14,
+    "2020": 15,
+    "2021": 7,
+    "2022": 18,
+    "2023": 14,
+    "2024": 13,
+    "2025": 11,
+    "2026": 10
+   },
+   "tornado_magnitudes": [
+    "F1",
+    "F1",
+    "EF0",
+    "EF1",
+    "EF2",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EFU"
+   ],
+   "total_crop_damage": 43353000.0,
+   "total_events": 285,
+   "total_fatalities": 0,
+   "total_injuries": 7,
+   "total_property_damage": 525558260.0,
+   "years_covered": "2006-2026"
+  },
+  "crawford": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 4899000.0,
+     "event_count": 132,
+     "event_types": {
+      "Flash Flood": 28,
+      "Flood": 81,
+      "Heavy Rain": 23
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 51721000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 65000.0,
+     "event_count": 49,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 47
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 629750.0
+    },
+    "thunderstorm": {
+     "crop_damage": 1265000.0,
+     "event_count": 44,
+     "event_types": {
+      "Hail": 44
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 418500.0
+    },
+    "tornado": {
+     "crop_damage": 152000.0,
+     "event_count": 6,
+     "event_types": {
+      "Tornado": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 159000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 5,
+    "2007": 19,
+    "2008": 13,
+    "2009": 10,
+    "2010": 11,
+    "2011": 11,
+    "2012": 7,
+    "2013": 21,
+    "2014": 7,
+    "2015": 16,
+    "2016": 25,
+    "2017": 14,
+    "2018": 22,
+    "2019": 18,
+    "2020": 1,
+    "2021": 11,
+    "2022": 2,
+    "2023": 4,
+    "2024": 12,
+    "2025": 1,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF2"
+   ],
+   "total_crop_damage": 6381000.0,
+   "total_events": 231,
+   "total_fatalities": 1,
+   "total_injuries": 0,
+   "total_property_damage": 52928250.0,
+   "years_covered": "2006-2026"
+  },
+  "dane": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 70099000.0,
+     "event_count": 71,
+     "event_types": {
+      "Flash Flood": 37,
+      "Flood": 13,
+      "Heavy Rain": 21
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 69544000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 326000.0,
+     "event_count": 264,
+     "event_types": {
+      "Funnel Cloud": 18,
+      "Thunderstorm Wind": 246
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 9242500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 439,
+     "event_types": {
+      "Hail": 416,
+      "Lightning": 23
+     },
+     "fatalities": 4,
+     "injuries": 4,
+     "property_damage": 71708000.0
+    },
+    "tornado": {
+     "crop_damage": 17100.0,
+     "event_count": 33,
+     "event_types": {
+      "Tornado": 33
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 24807000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 101,
+    "2007": 31,
+    "2008": 36,
+    "2009": 7,
+    "2010": 29,
+    "2011": 54,
+    "2012": 14,
+    "2013": 26,
+    "2014": 29,
+    "2015": 14,
+    "2016": 43,
+    "2017": 36,
+    "2018": 18,
+    "2019": 22,
+    "2020": 14,
+    "2021": 21,
+    "2022": 56,
+    "2023": 25,
+    "2024": 60,
+    "2025": 70,
+    "2026": 103
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF3",
+    "EF2",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 70442100.0,
+   "total_events": 809,
+   "total_fatalities": 5,
+   "total_injuries": 4,
+   "total_property_damage": 175302000.0,
+   "years_covered": "2006-2026"
+  },
+  "dodge": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 21615000.0,
+     "event_count": 31,
+     "event_types": {
+      "Flash Flood": 14,
+      "Flood": 14,
+      "Heavy Rain": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 10659000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 9000.0,
+     "event_count": 154,
+     "event_types": {
+      "Funnel Cloud": 6,
+      "Thunderstorm Wind": 148
+     },
+     "fatalities": 0,
+     "injuries": 6,
+     "property_damage": 1277100.0
+    },
+    "thunderstorm": {
+     "crop_damage": 6000.0,
+     "event_count": 127,
+     "event_types": {
+      "Hail": 123,
+      "Lightning": 4
+     },
+     "fatalities": 1,
+     "injuries": 4,
+     "property_damage": 3323000.0
+    },
+    "tornado": {
+     "crop_damage": 107000.0,
+     "event_count": 18,
+     "event_types": {
+      "Tornado": 18
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 7800000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 28,
+    "2007": 16,
+    "2008": 22,
+    "2009": 3,
+    "2010": 15,
+    "2011": 23,
+    "2012": 4,
+    "2013": 10,
+    "2014": 17,
+    "2015": 11,
+    "2016": 7,
+    "2017": 24,
+    "2018": 14,
+    "2019": 10,
+    "2020": 7,
+    "2021": 4,
+    "2022": 26,
+    "2023": 11,
+    "2024": 15,
+    "2025": 40,
+    "2026": 23
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF2",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF2",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF2",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 21737000.0,
+   "total_events": 330,
+   "total_fatalities": 1,
+   "total_injuries": 11,
+   "total_property_damage": 23059100.0,
+   "years_covered": "2006-2026"
+  },
+  "door": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 5,
+     "event_types": {
+      "Flash Flood": 2,
+      "Heavy Rain": 3
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 95000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 73,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 72
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 602000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 3500000.0,
+     "event_count": 44,
+     "event_types": {
+      "Hail": 41,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 593700.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 2,
+     "event_types": {
+      "Tornado": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 8,
+    "2007": 12,
+    "2008": 6,
+    "2009": 1,
+    "2010": 5,
+    "2011": 5,
+    "2012": 5,
+    "2013": 1,
+    "2014": 3,
+    "2015": 5,
+    "2016": 3,
+    "2017": 6,
+    "2018": 8,
+    "2019": 5,
+    "2020": 8,
+    "2021": 6,
+    "2022": 3,
+    "2023": 9,
+    "2024": 5,
+    "2025": 10,
+    "2026": 10
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 3500000.0,
+   "total_events": 124,
+   "total_fatalities": 1,
+   "total_injuries": 0,
+   "total_property_damage": 1290700.0,
+   "years_covered": "2006-2026"
+  },
+  "douglas": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 22,
+     "event_types": {
+      "Flash Flood": 15,
+      "Flood": 6,
+      "Heavy Rain": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 21150000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 94,
+     "event_types": {
+      "Thunderstorm Wind": 94
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 29000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 100000.0,
+     "event_count": 80,
+     "event_types": {
+      "Hail": 77,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 200000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 4,
+     "event_types": {
+      "Tornado": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 9,
+    "2007": 5,
+    "2008": 5,
+    "2009": 1,
+    "2010": 10,
+    "2011": 32,
+    "2012": 7,
+    "2013": 2,
+    "2014": 7,
+    "2015": 5,
+    "2016": 16,
+    "2017": 5,
+    "2018": 17,
+    "2019": 6,
+    "2020": 20,
+    "2021": 17,
+    "2022": 5,
+    "2023": 14,
+    "2024": 5,
+    "2025": 7,
+    "2026": 5
+   },
+   "tornado_magnitudes": [
+    "EF2",
+    "EF0",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 100000.0,
+   "total_events": 200,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 21379000.0,
+   "years_covered": "2006-2026"
+  },
+  "dunn": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 12,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 1,
+      "Heavy Rain": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 250000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 90,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 87
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 549000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 50000.0,
+     "event_count": 85,
+     "event_types": {
+      "Hail": 83,
+      "Lightning": 2
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 65000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 9,
+     "event_types": {
+      "Tornado": 9
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1662000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 16,
+    "2007": 13,
+    "2008": 17,
+    "2009": 5,
+    "2010": 12,
+    "2011": 18,
+    "2012": 11,
+    "2013": 9,
+    "2014": 3,
+    "2015": 9,
+    "2016": 14,
+    "2017": 4,
+    "2018": 16,
+    "2019": 3,
+    "2020": 9,
+    "2021": 9,
+    "2022": 7,
+    "2023": 8,
+    "2024": 4,
+    "2025": 7,
+    "2026": 2
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 50000.0,
+   "total_events": 196,
+   "total_fatalities": 2,
+   "total_injuries": 1,
+   "total_property_damage": 2526000.0,
+   "years_covered": "2006-2026"
+  },
+  "eau claire": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 22,
+     "event_types": {
+      "Flash Flood": 14,
+      "Flood": 2,
+      "Heavy Rain": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1460000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 60,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 57
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 829000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 77,
+     "event_types": {
+      "Hail": 76,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 133000.0
+    },
+    "tornado": {
+     "crop_damage": 10000.0,
+     "event_count": 10,
+     "event_types": {
+      "Tornado": 10
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 455000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 9,
+    "2007": 5,
+    "2008": 8,
+    "2009": 8,
+    "2010": 3,
+    "2011": 13,
+    "2012": 7,
+    "2013": 16,
+    "2014": 8,
+    "2015": 8,
+    "2016": 8,
+    "2017": 3,
+    "2018": 8,
+    "2019": 5,
+    "2020": 11,
+    "2021": 18,
+    "2022": 3,
+    "2023": 1,
+    "2024": 8,
+    "2025": 10,
+    "2026": 9
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1"
+   ],
+   "total_crop_damage": 10000.0,
+   "total_events": 169,
+   "total_fatalities": 0,
+   "total_injuries": 2,
+   "total_property_damage": 2877000.0,
+   "years_covered": "2006-2026"
+  },
+  "florence": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 1,
+     "event_types": {
+      "Flash Flood": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 24,
+     "event_types": {
+      "Thunderstorm Wind": 24
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 19,
+     "event_types": {
+      "Hail": 18,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 162000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 15000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2007": 7,
+    "2008": 3,
+    "2010": 4,
+    "2011": 4,
+    "2012": 4,
+    "2013": 2,
+    "2015": 3,
+    "2016": 2,
+    "2017": 5,
+    "2019": 2,
+    "2020": 2,
+    "2021": 2,
+    "2022": 1,
+    "2023": 1,
+    "2024": 1,
+    "2025": 2,
+    "2026": 2
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 47,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 180000.0,
+   "years_covered": "2006-2026"
+  },
+  "fond du lac": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 26000000.0,
+     "event_count": 21,
+     "event_types": {
+      "Flash Flood": 8,
+      "Flood": 8,
+      "Heavy Rain": 5
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 4948850.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 28500.0,
+     "event_count": 104,
+     "event_types": {
+      "Funnel Cloud": 4,
+      "Thunderstorm Wind": 100
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 8801750.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 89,
+     "event_types": {
+      "Hail": 81,
+      "Lightning": 8
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 464000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 17,
+     "event_types": {
+      "Tornado": 17
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 198000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 28,
+    "2007": 7,
+    "2008": 16,
+    "2010": 5,
+    "2011": 13,
+    "2012": 4,
+    "2013": 5,
+    "2014": 6,
+    "2015": 10,
+    "2016": 6,
+    "2017": 17,
+    "2018": 22,
+    "2019": 10,
+    "2020": 8,
+    "2021": 10,
+    "2022": 11,
+    "2023": 5,
+    "2024": 7,
+    "2025": 10,
+    "2026": 31
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 26028500.0,
+   "total_events": 231,
+   "total_fatalities": 1,
+   "total_injuries": 0,
+   "total_property_damage": 14412600.0,
+   "years_covered": "2006-2026"
+  },
+  "forest": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 42,
+     "event_types": {
+      "Funnel Cloud": 4,
+      "Thunderstorm Wind": 38
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 132500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 42,
+     "event_types": {
+      "Hail": 42
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 250000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 3,
+    "2007": 13,
+    "2008": 9,
+    "2009": 1,
+    "2010": 8,
+    "2011": 7,
+    "2012": 10,
+    "2013": 4,
+    "2014": 2,
+    "2015": 1,
+    "2016": 5,
+    "2017": 3,
+    "2018": 1,
+    "2019": 3,
+    "2020": 1,
+    "2021": 3,
+    "2022": 8,
+    "2024": 1,
+    "2026": 4
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF2",
+    "EF1"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 87,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 382500.0,
+   "years_covered": "2006-2026"
+  },
+  "grant": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 11832000.0,
+     "event_count": 149,
+     "event_types": {
+      "Flash Flood": 57,
+      "Flood": 63,
+      "Heavy Rain": 29
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 25129600.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 1778000.0,
+     "event_count": 227,
+     "event_types": {
+      "Funnel Cloud": 16,
+      "Thunderstorm Wind": 211
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 5190150.0
+    },
+    "thunderstorm": {
+     "crop_damage": 16107000.0,
+     "event_count": 159,
+     "event_types": {
+      "Hail": 153,
+      "Lightning": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 3560350.0
+    },
+    "tornado": {
+     "crop_damage": 204500.0,
+     "event_count": 21,
+     "event_types": {
+      "Tornado": 21
+     },
+     "fatalities": 0,
+     "injuries": 5,
+     "property_damage": 22658550.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 21,
+    "2007": 30,
+    "2008": 41,
+    "2009": 52,
+    "2010": 20,
+    "2011": 28,
+    "2012": 18,
+    "2013": 24,
+    "2014": 37,
+    "2015": 20,
+    "2016": 15,
+    "2017": 58,
+    "2018": 31,
+    "2019": 34,
+    "2020": 20,
+    "2021": 17,
+    "2022": 5,
+    "2023": 8,
+    "2024": 21,
+    "2025": 26,
+    "2026": 30
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF2",
+    "EF0",
+    "EF2",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF3",
+    "EF1",
+    "EF0",
+    "EF1"
+   ],
+   "total_crop_damage": 29921500.0,
+   "total_events": 556,
+   "total_fatalities": 1,
+   "total_injuries": 5,
+   "total_property_damage": 56538650.0,
+   "years_covered": "2006-2026"
+  },
+  "green": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 21677000.0,
+     "event_count": 35,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 24,
+      "Heavy Rain": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2724000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 2202000.0,
+     "event_count": 107,
+     "event_types": {
+      "Funnel Cloud": 6,
+      "Thunderstorm Wind": 101
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1415500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 59,
+     "event_types": {
+      "Hail": 56,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 43000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 16,
+     "event_types": {
+      "Tornado": 16
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2720000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 18,
+    "2007": 13,
+    "2008": 16,
+    "2009": 6,
+    "2010": 9,
+    "2011": 10,
+    "2012": 10,
+    "2013": 18,
+    "2014": 7,
+    "2015": 7,
+    "2016": 2,
+    "2017": 15,
+    "2018": 11,
+    "2019": 7,
+    "2020": 11,
+    "2021": 1,
+    "2022": 3,
+    "2023": 12,
+    "2024": 20,
+    "2025": 14,
+    "2026": 7
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EFU",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 23879000.0,
+   "total_events": 217,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 6902500.0,
+   "years_covered": "2006-2026"
+  },
+  "green lake": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 8,
+     "event_types": {
+      "Flash Flood": 1,
+      "Flood": 7
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 23000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 12000.0,
+     "event_count": 58,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 55
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 661500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 5000.0,
+     "event_count": 33,
+     "event_types": {
+      "Hail": 33
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 12000.0,
+     "event_count": 15,
+     "event_types": {
+      "Tornado": 15
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 323300.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 10,
+    "2007": 4,
+    "2008": 16,
+    "2009": 3,
+    "2010": 7,
+    "2011": 14,
+    "2012": 2,
+    "2014": 1,
+    "2015": 4,
+    "2016": 5,
+    "2017": 5,
+    "2018": 6,
+    "2019": 11,
+    "2020": 4,
+    "2021": 3,
+    "2022": 4,
+    "2024": 3,
+    "2025": 6,
+    "2026": 6
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 29000.0,
+   "total_events": 114,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 1007800.0,
+   "years_covered": "2006-2026"
+  },
+  "iowa": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 1540000.0,
+     "event_count": 20,
+     "event_types": {
+      "Flash Flood": 11,
+      "Flood": 6,
+      "Heavy Rain": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 976830.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 205000.0,
+     "event_count": 114,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 111
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1669500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 62,
+     "event_types": {
+      "Hail": 61,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 22295000.0
+    },
+    "tornado": {
+     "crop_damage": 50000.0,
+     "event_count": 16,
+     "event_types": {
+      "Tornado": 16
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 5336000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 13,
+    "2007": 14,
+    "2008": 12,
+    "2009": 15,
+    "2010": 3,
+    "2011": 13,
+    "2012": 8,
+    "2013": 8,
+    "2014": 12,
+    "2015": 7,
+    "2016": 7,
+    "2017": 13,
+    "2018": 10,
+    "2019": 6,
+    "2020": 3,
+    "2021": 6,
+    "2022": 3,
+    "2023": 5,
+    "2024": 19,
+    "2025": 11,
+    "2026": 25
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "F0",
+    "F0",
+    "EF0",
+    "EF1",
+    "EF2",
+    "EF2",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 1795000.0,
+   "total_events": 213,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 30278330.0,
+   "years_covered": "2006-2026"
+  },
+  "iron": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 5,
+     "event_types": {
+      "Flash Flood": 3,
+      "Flood": 2
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 1000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 32,
+     "event_types": {
+      "Thunderstorm Wind": 32
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 42000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 10000.0,
+     "event_count": 36,
+     "event_types": {
+      "Hail": 34,
+      "Lightning": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1010000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 3,
+     "property_damage": 160000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 1,
+    "2007": 5,
+    "2008": 1,
+    "2009": 1,
+    "2010": 9,
+    "2011": 5,
+    "2012": 2,
+    "2013": 6,
+    "2014": 6,
+    "2015": 1,
+    "2016": 6,
+    "2017": 1,
+    "2018": 9,
+    "2020": 13,
+    "2021": 2,
+    "2022": 3,
+    "2023": 2,
+    "2024": 2,
+    "2025": 1
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 10000.0,
+   "total_events": 76,
+   "total_fatalities": 1,
+   "total_injuries": 3,
+   "total_property_damage": 1213000.0,
+   "years_covered": "2006-2026"
+  },
+  "jackson": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 2252000.0,
+     "event_count": 90,
+     "event_types": {
+      "Flash Flood": 11,
+      "Flood": 63,
+      "Heavy Rain": 16
+     },
+     "fatalities": 0,
+     "injuries": 4,
+     "property_damage": 5163300.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 79500.0,
+     "event_count": 99,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 97
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 569200.0
+    },
+    "thunderstorm": {
+     "crop_damage": 1242000.0,
+     "event_count": 86,
+     "event_types": {
+      "Hail": 80,
+      "Lightning": 6
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 1326000.0
+    },
+    "tornado": {
+     "crop_damage": 14000.0,
+     "event_count": 9,
+     "event_types": {
+      "Tornado": 9
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 99000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 25,
+    "2007": 8,
+    "2008": 8,
+    "2009": 15,
+    "2010": 22,
+    "2011": 19,
+    "2012": 7,
+    "2013": 13,
+    "2014": 24,
+    "2015": 10,
+    "2016": 17,
+    "2017": 27,
+    "2018": 11,
+    "2019": 11,
+    "2020": 5,
+    "2021": 11,
+    "2022": 1,
+    "2023": 18,
+    "2024": 11,
+    "2025": 8,
+    "2026": 13
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF2",
+    "EF1",
+    "EF1",
+    "EFU",
+    "EF0",
+    "EF1"
+   ],
+   "total_crop_damage": 3587500.0,
+   "total_events": 284,
+   "total_fatalities": 1,
+   "total_injuries": 5,
+   "total_property_damage": 7157500.0,
+   "years_covered": "2006-2026"
+  },
+  "jefferson": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 35794000.0,
+     "event_count": 49,
+     "event_types": {
+      "Flash Flood": 11,
+      "Flood": 32,
+      "Heavy Rain": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 103751000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 7000.0,
+     "event_count": 136,
+     "event_types": {
+      "Funnel Cloud": 7,
+      "Thunderstorm Wind": 129
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 988600.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 113,
+     "event_types": {
+      "Hail": 109,
+      "Lightning": 4
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 13333000.0
+    },
+    "tornado": {
+     "crop_damage": 10000.0,
+     "event_count": 24,
+     "event_types": {
+      "Tornado": 24
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1071000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 28,
+    "2007": 15,
+    "2008": 23,
+    "2009": 5,
+    "2010": 25,
+    "2011": 20,
+    "2012": 16,
+    "2013": 11,
+    "2014": 9,
+    "2015": 4,
+    "2016": 8,
+    "2017": 22,
+    "2018": 17,
+    "2019": 15,
+    "2021": 10,
+    "2022": 18,
+    "2023": 19,
+    "2024": 13,
+    "2025": 22,
+    "2026": 22
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 35811000.0,
+   "total_events": 322,
+   "total_fatalities": 1,
+   "total_injuries": 1,
+   "total_property_damage": 119143600.0,
+   "years_covered": "2006-2026"
+  },
+  "juneau": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 2019000.0,
+     "event_count": 55,
+     "event_types": {
+      "Flash Flood": 6,
+      "Flood": 39,
+      "Heavy Rain": 10
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 37109000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 57000.0,
+     "event_count": 79,
+     "event_types": {
+      "Thunderstorm Wind": 79
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 441250.0
+    },
+    "thunderstorm": {
+     "crop_damage": 525000.0,
+     "event_count": 77,
+     "event_types": {
+      "Hail": 73,
+      "Lightning": 4
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 1133300.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 6,
+     "event_types": {
+      "Tornado": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 7355000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 16,
+    "2007": 11,
+    "2008": 24,
+    "2009": 1,
+    "2010": 9,
+    "2011": 15,
+    "2012": 3,
+    "2013": 3,
+    "2014": 6,
+    "2015": 4,
+    "2016": 17,
+    "2017": 21,
+    "2018": 15,
+    "2019": 7,
+    "2020": 11,
+    "2021": 4,
+    "2022": 11,
+    "2023": 9,
+    "2024": 4,
+    "2025": 13,
+    "2026": 13
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF2",
+    "EF1",
+    "EF2",
+    "EF0",
+    "EF3"
+   ],
+   "total_crop_damage": 2601000.0,
+   "total_events": 217,
+   "total_fatalities": 0,
+   "total_injuries": 2,
+   "total_property_damage": 46038550.0,
+   "years_covered": "2006-2026"
+  },
+  "kenosha": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 2840000.0,
+     "event_count": 45,
+     "event_types": {
+      "Flash Flood": 16,
+      "Flood": 23,
+      "Heavy Rain": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 19275500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 4000.0,
+     "event_count": 88,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 87
+     },
+     "fatalities": 1,
+     "injuries": 3,
+     "property_damage": 1252500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 52,
+     "event_types": {
+      "Hail": 44,
+      "Lightning": 8
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 14414000.0
+    },
+    "tornado": {
+     "crop_damage": 60000.0,
+     "event_count": 9,
+     "event_types": {
+      "Tornado": 9
+     },
+     "fatalities": 0,
+     "injuries": 15,
+     "property_damage": 22204000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 20,
+    "2007": 14,
+    "2008": 11,
+    "2009": 11,
+    "2010": 12,
+    "2011": 7,
+    "2012": 2,
+    "2013": 7,
+    "2014": 9,
+    "2015": 11,
+    "2016": 4,
+    "2017": 10,
+    "2018": 9,
+    "2019": 12,
+    "2020": 13,
+    "2021": 3,
+    "2022": 5,
+    "2023": 4,
+    "2024": 6,
+    "2025": 9,
+    "2026": 15
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF3",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 2904000.0,
+   "total_events": 194,
+   "total_fatalities": 1,
+   "total_injuries": 19,
+   "total_property_damage": 57146000.0,
+   "years_covered": "2006-2026"
+  },
+  "kewaunee": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 18,
+     "event_types": {
+      "Flash Flood": 1,
+      "Flood": 16,
+      "Heavy Rain": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 121500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 30,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 29
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 33,
+     "event_types": {
+      "Hail": 31,
+      "Lightning": 2
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 125000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 2,
+     "event_types": {
+      "Tornado": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 75000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 5,
+    "2007": 5,
+    "2008": 4,
+    "2010": 2,
+    "2011": 8,
+    "2012": 1,
+    "2013": 6,
+    "2015": 1,
+    "2016": 2,
+    "2017": 4,
+    "2018": 1,
+    "2019": 13,
+    "2020": 9,
+    "2021": 5,
+    "2022": 3,
+    "2024": 4,
+    "2025": 3,
+    "2026": 7
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 83,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 321500.0,
+   "years_covered": "2006-2026"
+  },
+  "la crosse": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 4082000.0,
+     "event_count": 93,
+     "event_types": {
+      "Flash Flood": 12,
+      "Flood": 62,
+      "Heavy Rain": 19
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 22273000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 39900.0,
+     "event_count": 187,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 184
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1337600.0
+    },
+    "thunderstorm": {
+     "crop_damage": 473000.0,
+     "event_count": 149,
+     "event_types": {
+      "Hail": 132,
+      "Lightning": 17
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 75543200.0
+    },
+    "tornado": {
+     "crop_damage": 21000.0,
+     "event_count": 7,
+     "event_types": {
+      "Tornado": 7
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 15598000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 3,
+    "2007": 37,
+    "2008": 23,
+    "2009": 2,
+    "2010": 25,
+    "2011": 26,
+    "2012": 14,
+    "2013": 31,
+    "2014": 34,
+    "2015": 11,
+    "2016": 20,
+    "2017": 31,
+    "2018": 19,
+    "2019": 19,
+    "2020": 24,
+    "2021": 31,
+    "2022": 26,
+    "2023": 26,
+    "2024": 17,
+    "2025": 6,
+    "2026": 11
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF2",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 4615900.0,
+   "total_events": 436,
+   "total_fatalities": 0,
+   "total_injuries": 3,
+   "total_property_damage": 114751800.0,
+   "years_covered": "2006-2026"
+  },
+  "lafayette": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 1077000.0,
+     "event_count": 34,
+     "event_types": {
+      "Flash Flood": 13,
+      "Flood": 21
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1312660.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 1037000.0,
+     "event_count": 98,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 96
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 1371500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 12840000.0,
+     "event_count": 41,
+     "event_types": {
+      "Hail": 40,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 5772000.0
+    },
+    "tornado": {
+     "crop_damage": 25000.0,
+     "event_count": 16,
+     "event_types": {
+      "Tornado": 16
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 4066000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 13,
+    "2007": 12,
+    "2008": 9,
+    "2009": 15,
+    "2010": 5,
+    "2011": 6,
+    "2012": 9,
+    "2013": 8,
+    "2014": 7,
+    "2015": 2,
+    "2016": 1,
+    "2017": 16,
+    "2018": 18,
+    "2019": 15,
+    "2020": 8,
+    "2021": 4,
+    "2022": 4,
+    "2023": 11,
+    "2024": 11,
+    "2025": 9,
+    "2026": 6
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF2",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 14979000.0,
+   "total_events": 189,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 12522160.0,
+   "years_covered": "2006-2026"
+  },
+  "langlade": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Flash Flood": 1,
+      "Flood": 1,
+      "Heavy Rain": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 320500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 67,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 66
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 542000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 38,
+     "event_types": {
+      "Hail": 37,
+      "Lightning": 1
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 3200000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 2,
+    "2007": 20,
+    "2008": 4,
+    "2009": 2,
+    "2010": 5,
+    "2011": 8,
+    "2012": 9,
+    "2013": 10,
+    "2014": 3,
+    "2015": 4,
+    "2016": 10,
+    "2017": 6,
+    "2018": 4,
+    "2019": 5,
+    "2020": 2,
+    "2021": 4,
+    "2022": 2,
+    "2023": 6,
+    "2024": 2,
+    "2025": 2,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "EF3",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 111,
+   "total_fatalities": 1,
+   "total_injuries": 3,
+   "total_property_damage": 4062500.0,
+   "years_covered": "2006-2026"
+  },
+  "lincoln": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 10,
+     "event_types": {
+      "Flash Flood": 1,
+      "Flood": 3,
+      "Heavy Rain": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 80,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 77
+     },
+     "fatalities": 0,
+     "injuries": 3,
+     "property_damage": 37000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 57,
+     "event_types": {
+      "Hail": 57
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 5,
+     "event_types": {
+      "Tornado": 5
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 10900000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 6,
+    "2007": 16,
+    "2008": 7,
+    "2009": 2,
+    "2010": 8,
+    "2011": 11,
+    "2012": 13,
+    "2013": 9,
+    "2014": 3,
+    "2015": 6,
+    "2016": 4,
+    "2017": 16,
+    "2018": 4,
+    "2019": 4,
+    "2020": 3,
+    "2021": 15,
+    "2022": 2,
+    "2023": 3,
+    "2024": 14,
+    "2025": 6,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "EF3",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 153,
+   "total_fatalities": 0,
+   "total_injuries": 5,
+   "total_property_damage": 10939600.0,
+   "years_covered": "2006-2026"
+  },
+  "manitowoc": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 20000000.0,
+     "event_count": 14,
+     "event_types": {
+      "Flash Flood": 7,
+      "Flood": 6,
+      "Heavy Rain": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 650000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 10500.0,
+     "event_count": 97,
+     "event_types": {
+      "Funnel Cloud": 4,
+      "Thunderstorm Wind": 93
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 311000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 1190000.0,
+     "event_count": 46,
+     "event_types": {
+      "Hail": 44,
+      "Lightning": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 7918100.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 175000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 18,
+    "2007": 3,
+    "2008": 7,
+    "2010": 3,
+    "2011": 18,
+    "2012": 12,
+    "2013": 8,
+    "2014": 1,
+    "2015": 2,
+    "2016": 10,
+    "2017": 19,
+    "2018": 10,
+    "2019": 11,
+    "2020": 3,
+    "2021": 9,
+    "2022": 10,
+    "2023": 5,
+    "2024": 5,
+    "2025": 3,
+    "2026": 3
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 21200500.0,
+   "total_events": 160,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 9054100.0,
+   "years_covered": "2006-2026"
+  },
+  "marathon": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 24,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 5,
+      "Heavy Rain": 10
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 568500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 141,
+     "event_types": {
+      "Funnel Cloud": 7,
+      "Thunderstorm Wind": 134
+     },
+     "fatalities": 0,
+     "injuries": 3,
+     "property_damage": 1080500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 163,
+     "event_types": {
+      "Hail": 152,
+      "Lightning": 11
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 16736700.0
+    },
+    "tornado": {
+     "crop_damage": 5000.0,
+     "event_count": 22,
+     "event_types": {
+      "Tornado": 22
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 8946000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 23,
+    "2007": 23,
+    "2008": 15,
+    "2009": 10,
+    "2010": 26,
+    "2011": 20,
+    "2012": 25,
+    "2013": 8,
+    "2014": 5,
+    "2015": 8,
+    "2016": 16,
+    "2017": 16,
+    "2018": 15,
+    "2019": 13,
+    "2020": 7,
+    "2021": 25,
+    "2022": 8,
+    "2023": 14,
+    "2024": 19,
+    "2025": 18,
+    "2026": 36
+   },
+   "tornado_magnitudes": [
+    "EF2",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF2",
+    "EF0",
+    "EF1",
+    "EF3",
+    "EFU",
+    "EF0"
+   ],
+   "total_crop_damage": 5000.0,
+   "total_events": 350,
+   "total_fatalities": 0,
+   "total_injuries": 5,
+   "total_property_damage": 27331700.0,
+   "years_covered": "2006-2026"
+  },
+  "marinette": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 6,
+     "event_types": {
+      "Flash Flood": 2,
+      "Flood": 1,
+      "Heavy Rain": 3
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 140500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 67,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 64
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 218000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 77,
+     "event_types": {
+      "Hail": 76,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 100000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 8,
+     "event_types": {
+      "Tornado": 8
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 4140000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 18,
+    "2007": 18,
+    "2008": 9,
+    "2009": 2,
+    "2010": 8,
+    "2011": 10,
+    "2012": 11,
+    "2013": 3,
+    "2014": 7,
+    "2015": 7,
+    "2016": 7,
+    "2017": 4,
+    "2018": 4,
+    "2019": 8,
+    "2020": 8,
+    "2021": 7,
+    "2022": 7,
+    "2023": 2,
+    "2024": 4,
+    "2025": 6,
+    "2026": 8
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF2",
+    "EF1"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 158,
+   "total_fatalities": 2,
+   "total_injuries": 2,
+   "total_property_damage": 4598500.0,
+   "years_covered": "2006-2026"
+  },
+  "marquette": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 2000000.0,
+     "event_count": 7,
+     "event_types": {
+      "Flash Flood": 2,
+      "Flood": 5
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 10808000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 2000000.0,
+     "event_count": 61,
+     "event_types": {
+      "Thunderstorm Wind": 61
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1009000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 43,
+     "event_types": {
+      "Hail": 43
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 65000.0,
+     "event_count": 11,
+     "event_types": {
+      "Tornado": 11
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 491000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 16,
+    "2007": 6,
+    "2008": 6,
+    "2009": 3,
+    "2010": 7,
+    "2011": 10,
+    "2012": 6,
+    "2013": 2,
+    "2014": 3,
+    "2015": 1,
+    "2016": 5,
+    "2017": 9,
+    "2018": 9,
+    "2019": 5,
+    "2020": 5,
+    "2021": 1,
+    "2022": 10,
+    "2024": 5,
+    "2025": 5,
+    "2026": 8
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 4065000.0,
+   "total_events": 122,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 12308000.0,
+   "years_covered": "2006-2026"
+  },
+  "menominee (c)": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 2,
+     "event_types": {
+      "Flood": 2
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 10000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 21,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 18
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 5000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 7,
+     "event_types": {
+      "Hail": 6,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 25000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 5,
+     "event_types": {
+      "Tornado": 5
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2700000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 6,
+    "2007": 6,
+    "2008": 2,
+    "2010": 1,
+    "2011": 2,
+    "2013": 4,
+    "2014": 1,
+    "2016": 2,
+    "2017": 2,
+    "2018": 1,
+    "2019": 2,
+    "2021": 1,
+    "2022": 1,
+    "2024": 1,
+    "2025": 2,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "EF2",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 35,
+   "total_fatalities": 2,
+   "total_injuries": 0,
+   "total_property_damage": 2740000.0,
+   "years_covered": "2006-2026"
+  },
+  "milwaukee": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 28500.0,
+     "event_count": 56,
+     "event_types": {
+      "Flash Flood": 28,
+      "Flood": 17,
+      "Heavy Rain": 11
+     },
+     "fatalities": 5,
+     "injuries": 0,
+     "property_damage": 181619500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 5000.0,
+     "event_count": 122,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 120
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 860000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 151,
+     "event_types": {
+      "Hail": 140,
+      "Lightning": 11
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 8681000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 2,
+     "event_types": {
+      "Tornado": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 105000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 43,
+    "2007": 19,
+    "2008": 12,
+    "2009": 5,
+    "2010": 13,
+    "2011": 9,
+    "2012": 5,
+    "2013": 7,
+    "2014": 21,
+    "2015": 14,
+    "2016": 13,
+    "2017": 11,
+    "2018": 14,
+    "2019": 12,
+    "2020": 14,
+    "2021": 6,
+    "2022": 28,
+    "2023": 24,
+    "2024": 24,
+    "2025": 19,
+    "2026": 18
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF1"
+   ],
+   "total_crop_damage": 33500.0,
+   "total_events": 331,
+   "total_fatalities": 5,
+   "total_injuries": 3,
+   "total_property_damage": 191265500.0,
+   "years_covered": "2006-2026"
+  },
+  "monroe": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 4667000.0,
+     "event_count": 44,
+     "event_types": {
+      "Flash Flood": 15,
+      "Flood": 15,
+      "Heavy Rain": 14
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 35007000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 8166500.0,
+     "event_count": 119,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 117
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 2344100.0
+    },
+    "thunderstorm": {
+     "crop_damage": 4347000.0,
+     "event_count": 126,
+     "event_types": {
+      "Hail": 118,
+      "Lightning": 8
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 7689300.0
+    },
+    "tornado": {
+     "crop_damage": 22000.0,
+     "event_count": 9,
+     "event_types": {
+      "Tornado": 9
+     },
+     "fatalities": 0,
+     "injuries": 3,
+     "property_damage": 2283000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 21,
+    "2007": 20,
+    "2008": 28,
+    "2009": 12,
+    "2010": 15,
+    "2011": 38,
+    "2012": 2,
+    "2013": 4,
+    "2014": 13,
+    "2015": 21,
+    "2016": 9,
+    "2017": 20,
+    "2018": 13,
+    "2019": 7,
+    "2020": 20,
+    "2021": 12,
+    "2022": 14,
+    "2023": 3,
+    "2024": 12,
+    "2025": 6,
+    "2026": 8
+   },
+   "tornado_magnitudes": [
+    "EF2",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF2",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 17202500.0,
+   "total_events": 298,
+   "total_fatalities": 0,
+   "total_injuries": 4,
+   "total_property_damage": 47323400.0,
+   "years_covered": "2006-2026"
+  },
+  "oconto": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 19,
+     "event_types": {
+      "Flash Flood": 1,
+      "Flood": 16,
+      "Heavy Rain": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 815000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 59,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 58
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 800700.0
+    },
+    "thunderstorm": {
+     "crop_damage": 750000.0,
+     "event_count": 56,
+     "event_types": {
+      "Hail": 52,
+      "Lightning": 4
+     },
+     "fatalities": 2,
+     "injuries": 0,
+     "property_damage": 2450000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 6,
+     "event_types": {
+      "Tornado": 6
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 10530000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 7,
+    "2007": 11,
+    "2008": 2,
+    "2010": 5,
+    "2011": 6,
+    "2012": 6,
+    "2013": 6,
+    "2014": 4,
+    "2015": 9,
+    "2016": 3,
+    "2017": 11,
+    "2018": 7,
+    "2019": 13,
+    "2020": 18,
+    "2021": 9,
+    "2022": 8,
+    "2023": 6,
+    "2024": 3,
+    "2025": 5,
+    "2026": 2
+   },
+   "tornado_magnitudes": [
+    "EF2",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 750000.0,
+   "total_events": 141,
+   "total_fatalities": 2,
+   "total_injuries": 2,
+   "total_property_damage": 14596200.0,
+   "years_covered": "2006-2026"
+  },
+  "oneida": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 6,
+     "event_types": {
+      "Flood": 1,
+      "Heavy Rain": 5
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 202000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 77,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 76
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 412500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 87,
+     "event_types": {
+      "Hail": 84,
+      "Lightning": 3
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 406000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 2,
+     "event_types": {
+      "Tornado": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 400000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 4,
+    "2007": 14,
+    "2008": 12,
+    "2009": 1,
+    "2010": 10,
+    "2011": 9,
+    "2012": 13,
+    "2013": 9,
+    "2014": 17,
+    "2015": 4,
+    "2016": 9,
+    "2017": 22,
+    "2018": 5,
+    "2019": 10,
+    "2020": 9,
+    "2021": 12,
+    "2022": 1,
+    "2024": 6,
+    "2025": 1,
+    "2026": 4
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 172,
+   "total_fatalities": 1,
+   "total_injuries": 0,
+   "total_property_damage": 1420500.0,
+   "years_covered": "2006-2026"
+  },
+  "outagamie": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 18,
+     "event_types": {
+      "Flash Flood": 8,
+      "Flood": 1,
+      "Heavy Rain": 9
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 5465000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 127,
+     "event_types": {
+      "Funnel Cloud": 6,
+      "Thunderstorm Wind": 121
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 5487000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 131,
+     "event_types": {
+      "Hail": 128,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 6315000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 21,
+     "event_types": {
+      "Tornado": 21
+     },
+     "fatalities": 0,
+     "injuries": 4,
+     "property_damage": 44562500.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 11,
+    "2007": 2,
+    "2008": 18,
+    "2010": 18,
+    "2011": 29,
+    "2012": 7,
+    "2013": 28,
+    "2014": 7,
+    "2015": 15,
+    "2016": 22,
+    "2017": 19,
+    "2018": 11,
+    "2019": 27,
+    "2020": 4,
+    "2021": 26,
+    "2022": 25,
+    "2023": 1,
+    "2024": 10,
+    "2025": 9,
+    "2026": 8
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF2",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF2"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 297,
+   "total_fatalities": 0,
+   "total_injuries": 4,
+   "total_property_damage": 61829500.0,
+   "years_covered": "2006-2026"
+  },
+  "ozaukee": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 312000.0,
+     "event_count": 30,
+     "event_types": {
+      "Flash Flood": 10,
+      "Flood": 17,
+      "Heavy Rain": 3
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 2055160.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 8000.0,
+     "event_count": 37,
+     "event_types": {
+      "Thunderstorm Wind": 37
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 197000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 49,
+     "event_types": {
+      "Hail": 42,
+      "Lightning": 7
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 7519000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 1,
+     "event_types": {
+      "Tornado": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 13,
+    "2007": 9,
+    "2008": 7,
+    "2010": 5,
+    "2011": 5,
+    "2012": 5,
+    "2013": 1,
+    "2014": 3,
+    "2015": 5,
+    "2016": 7,
+    "2017": 4,
+    "2018": 8,
+    "2019": 8,
+    "2020": 13,
+    "2021": 3,
+    "2022": 5,
+    "2023": 4,
+    "2024": 6,
+    "2025": 5,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "EF0"
+   ],
+   "total_crop_damage": 320000.0,
+   "total_events": 117,
+   "total_fatalities": 1,
+   "total_injuries": 2,
+   "total_property_damage": 9772160.0,
+   "years_covered": "2006-2026"
+  },
+  "pepin": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 16,
+     "event_types": {
+      "Flash Flood": 6,
+      "Flood": 2,
+      "Heavy Rain": 8
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1245000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 25,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 23
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 835200.0
+    },
+    "thunderstorm": {
+     "crop_damage": 1500000.0,
+     "event_count": 19,
+     "event_types": {
+      "Hail": 19
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 2,
+     "event_types": {
+      "Tornado": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 500000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 4,
+    "2007": 4,
+    "2008": 1,
+    "2009": 5,
+    "2010": 2,
+    "2012": 2,
+    "2013": 2,
+    "2014": 1,
+    "2016": 6,
+    "2017": 3,
+    "2019": 1,
+    "2020": 6,
+    "2021": 5,
+    "2022": 2,
+    "2023": 4,
+    "2024": 2,
+    "2025": 11,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 1500000.0,
+   "total_events": 62,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 2580200.0,
+   "years_covered": "2006-2026"
+  },
+  "pierce": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 19,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 1,
+      "Heavy Rain": 9
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 100000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 73,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 71
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 706000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 62,
+     "event_types": {
+      "Hail": 62
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 10000.0,
+     "event_count": 11,
+     "event_types": {
+      "Tornado": 11
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1300000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 9,
+    "2007": 13,
+    "2008": 11,
+    "2009": 11,
+    "2010": 16,
+    "2011": 9,
+    "2012": 6,
+    "2013": 5,
+    "2014": 6,
+    "2015": 5,
+    "2016": 17,
+    "2017": 6,
+    "2018": 11,
+    "2020": 5,
+    "2021": 6,
+    "2022": 5,
+    "2023": 9,
+    "2024": 4,
+    "2025": 8,
+    "2026": 3
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF2",
+    "EF2",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 10000.0,
+   "total_events": 165,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 2106000.0,
+   "years_covered": "2006-2026"
+  },
+  "polk": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 7,
+     "event_types": {
+      "Flash Flood": 4,
+      "Flood": 1,
+      "Heavy Rain": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 118000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 50000.0,
+     "event_count": 128,
+     "event_types": {
+      "Funnel Cloud": 4,
+      "Thunderstorm Wind": 124
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1085500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 69,
+     "event_types": {
+      "Hail": 69
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 500000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 16,
+     "event_types": {
+      "Tornado": 16
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 300000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 7,
+    "2007": 27,
+    "2008": 17,
+    "2009": 9,
+    "2010": 23,
+    "2011": 16,
+    "2012": 15,
+    "2013": 8,
+    "2014": 4,
+    "2015": 6,
+    "2016": 4,
+    "2017": 7,
+    "2018": 6,
+    "2019": 7,
+    "2020": 7,
+    "2021": 3,
+    "2022": 14,
+    "2023": 8,
+    "2024": 17,
+    "2025": 6,
+    "2026": 9
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1"
+   ],
+   "total_crop_damage": 50000.0,
+   "total_events": 220,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 2003500.0,
+   "years_covered": "2006-2026"
+  },
+  "portage": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 19,
+     "event_types": {
+      "Flash Flood": 4,
+      "Flood": 3,
+      "Heavy Rain": 12
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1606000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 85,
+     "event_types": {
+      "Funnel Cloud": 5,
+      "Thunderstorm Wind": 80
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 565000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 78,
+     "event_types": {
+      "Hail": 77,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 10000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 4,
+     "event_types": {
+      "Tornado": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1805000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 10,
+    "2007": 8,
+    "2008": 9,
+    "2009": 2,
+    "2010": 15,
+    "2011": 25,
+    "2012": 7,
+    "2013": 5,
+    "2014": 8,
+    "2015": 10,
+    "2016": 7,
+    "2017": 14,
+    "2018": 4,
+    "2019": 13,
+    "2020": 5,
+    "2021": 12,
+    "2022": 4,
+    "2023": 2,
+    "2024": 4,
+    "2025": 17,
+    "2026": 5
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 186,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 3986000.0,
+   "years_covered": "2006-2026"
+  },
+  "price": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 4000.0,
+     "event_count": 18,
+     "event_types": {
+      "Flash Flood": 14,
+      "Flood": 3,
+      "Heavy Rain": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 299000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 88,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 86
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 215500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 94,
+     "event_types": {
+      "Hail": 94
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 8,
+     "event_types": {
+      "Tornado": 8
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 10000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 4,
+    "2007": 17,
+    "2008": 4,
+    "2009": 14,
+    "2010": 16,
+    "2011": 23,
+    "2012": 8,
+    "2014": 10,
+    "2015": 6,
+    "2016": 6,
+    "2017": 21,
+    "2018": 12,
+    "2019": 9,
+    "2020": 12,
+    "2021": 6,
+    "2022": 6,
+    "2023": 10,
+    "2024": 19,
+    "2025": 3,
+    "2026": 2
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 4000.0,
+   "total_events": 208,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 524500.0,
+   "years_covered": "2006-2026"
+  },
+  "racine": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 3527000.0,
+     "event_count": 30,
+     "event_types": {
+      "Flash Flood": 13,
+      "Flood": 15,
+      "Heavy Rain": 2
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 27221500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 33000.0,
+     "event_count": 100,
+     "event_types": {
+      "Funnel Cloud": 10,
+      "Thunderstorm Wind": 90
+     },
+     "fatalities": 0,
+     "injuries": 3,
+     "property_damage": 1655000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 91,
+     "event_types": {
+      "Hail": 80,
+      "Lightning": 11
+     },
+     "fatalities": 0,
+     "injuries": 7,
+     "property_damage": 127000.0
+    },
+    "tornado": {
+     "crop_damage": 1000.0,
+     "event_count": 12,
+     "event_types": {
+      "Tornado": 12
+     },
+     "fatalities": 0,
+     "injuries": 5,
+     "property_damage": 6598000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 27,
+    "2007": 14,
+    "2008": 24,
+    "2009": 11,
+    "2010": 11,
+    "2011": 9,
+    "2012": 8,
+    "2013": 5,
+    "2014": 15,
+    "2015": 11,
+    "2016": 6,
+    "2017": 12,
+    "2018": 5,
+    "2019": 4,
+    "2020": 15,
+    "2021": 1,
+    "2022": 7,
+    "2023": 11,
+    "2024": 4,
+    "2025": 11,
+    "2026": 22
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 3561000.0,
+   "total_events": 233,
+   "total_fatalities": 1,
+   "total_injuries": 15,
+   "total_property_damage": 35601500.0,
+   "years_covered": "2006-2026"
+  },
+  "richland": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 7885000.0,
+     "event_count": 36,
+     "event_types": {
+      "Flash Flood": 15,
+      "Flood": 16,
+      "Heavy Rain": 5
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 19691000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 30000.0,
+     "event_count": 63,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 61
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 466750.0
+    },
+    "thunderstorm": {
+     "crop_damage": 129500.0,
+     "event_count": 48,
+     "event_types": {
+      "Hail": 48
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 227350.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 44500.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 17,
+    "2007": 14,
+    "2008": 12,
+    "2009": 3,
+    "2010": 9,
+    "2011": 4,
+    "2012": 5,
+    "2013": 12,
+    "2014": 10,
+    "2015": 7,
+    "2016": 9,
+    "2017": 8,
+    "2018": 11,
+    "2019": 2,
+    "2020": 1,
+    "2021": 4,
+    "2022": 2,
+    "2023": 4,
+    "2024": 6,
+    "2025": 8,
+    "2026": 2
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 8044500.0,
+   "total_events": 150,
+   "total_fatalities": 1,
+   "total_injuries": 0,
+   "total_property_damage": 20429600.0,
+   "years_covered": "2006-2026"
+  },
+  "rock": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 892000.0,
+     "event_count": 74,
+     "event_types": {
+      "Flash Flood": 19,
+      "Flood": 46,
+      "Heavy Rain": 9
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 31499660.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 732000.0,
+     "event_count": 177,
+     "event_types": {
+      "Funnel Cloud": 4,
+      "Thunderstorm Wind": 173
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1897850.0
+    },
+    "thunderstorm": {
+     "crop_damage": 10000.0,
+     "event_count": 127,
+     "event_types": {
+      "Hail": 111,
+      "Lightning": 16
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 5017000.0
+    },
+    "tornado": {
+     "crop_damage": 4000.0,
+     "event_count": 18,
+     "event_types": {
+      "Tornado": 18
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 33528000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 29,
+    "2007": 13,
+    "2008": 25,
+    "2009": 13,
+    "2010": 16,
+    "2011": 17,
+    "2012": 16,
+    "2013": 23,
+    "2014": 16,
+    "2015": 9,
+    "2016": 15,
+    "2017": 15,
+    "2018": 26,
+    "2019": 18,
+    "2020": 10,
+    "2021": 7,
+    "2022": 17,
+    "2023": 10,
+    "2024": 41,
+    "2025": 32,
+    "2026": 28
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF2",
+    "EF2",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 1638000.0,
+   "total_events": 396,
+   "total_fatalities": 1,
+   "total_injuries": 2,
+   "total_property_damage": 71942510.0,
+   "years_covered": "2006-2026"
+  },
+  "rusk": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 4,
+     "event_types": {
+      "Flash Flood": 3,
+      "Heavy Rain": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 50000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 39,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 38
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 186000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 36,
+     "event_types": {
+      "Hail": 36
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 940000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 5,
+    "2007": 9,
+    "2008": 4,
+    "2009": 3,
+    "2010": 7,
+    "2011": 6,
+    "2012": 3,
+    "2013": 3,
+    "2014": 4,
+    "2016": 2,
+    "2017": 6,
+    "2018": 5,
+    "2019": 4,
+    "2020": 1,
+    "2021": 5,
+    "2022": 3,
+    "2023": 7,
+    "2024": 2,
+    "2025": 3
+   },
+   "tornado_magnitudes": [
+    "EF3",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 82,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 1176000.0,
+   "years_covered": "2006-2026"
+  },
+  "sauk": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 19178000.0,
+     "event_count": 49,
+     "event_types": {
+      "Flash Flood": 22,
+      "Flood": 19,
+      "Heavy Rain": 8
+     },
+     "fatalities": 1,
+     "injuries": 2,
+     "property_damage": 30452500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 251500.0,
+     "event_count": 116,
+     "event_types": {
+      "Funnel Cloud": 6,
+      "Thunderstorm Wind": 110
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1407000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 84,
+     "event_types": {
+      "Hail": 81,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 2845000.0
+    },
+    "tornado": {
+     "crop_damage": 5000.0,
+     "event_count": 5,
+     "event_types": {
+      "Tornado": 5
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 6000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 32,
+    "2007": 18,
+    "2008": 23,
+    "2010": 9,
+    "2011": 6,
+    "2012": 7,
+    "2013": 11,
+    "2014": 14,
+    "2015": 7,
+    "2016": 16,
+    "2017": 10,
+    "2018": 21,
+    "2019": 15,
+    "2020": 8,
+    "2021": 6,
+    "2022": 6,
+    "2023": 8,
+    "2024": 8,
+    "2025": 10,
+    "2026": 19
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "F0",
+    "F0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 19434500.0,
+   "total_events": 254,
+   "total_fatalities": 1,
+   "total_injuries": 2,
+   "total_property_damage": 34710500.0,
+   "years_covered": "2006-2026"
+  },
+  "sawyer": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 7000.0,
+     "event_count": 19,
+     "event_types": {
+      "Flash Flood": 13,
+      "Flood": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 311250.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 109,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 108
+     },
+     "fatalities": 1,
+     "injuries": 3,
+     "property_damage": 201100.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 140,
+     "event_types": {
+      "Hail": 137,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 4,
+     "property_damage": 201000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 7,
+    "2007": 4,
+    "2008": 5,
+    "2009": 1,
+    "2010": 12,
+    "2011": 29,
+    "2012": 3,
+    "2013": 2,
+    "2014": 15,
+    "2015": 21,
+    "2016": 9,
+    "2017": 27,
+    "2018": 18,
+    "2019": 18,
+    "2020": 7,
+    "2021": 13,
+    "2022": 27,
+    "2023": 24,
+    "2024": 6,
+    "2025": 12,
+    "2026": 8
+   },
+   "tornado_magnitudes": [],
+   "total_crop_damage": 7000.0,
+   "total_events": 268,
+   "total_fatalities": 1,
+   "total_injuries": 7,
+   "total_property_damage": 713350.0,
+   "years_covered": "2006-2026"
+  },
+  "shawano": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 6,
+     "event_types": {
+      "Flash Flood": 4,
+      "Flood": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 94,
+     "event_types": {
+      "Funnel Cloud": 6,
+      "Thunderstorm Wind": 88
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 273800.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 49,
+     "event_types": {
+      "Hail": 48,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 20000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 19,
+     "event_types": {
+      "Tornado": 19
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 111000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 6,
+    "2007": 17,
+    "2008": 3,
+    "2010": 15,
+    "2011": 8,
+    "2012": 9,
+    "2013": 17,
+    "2014": 2,
+    "2015": 5,
+    "2016": 8,
+    "2017": 11,
+    "2018": 3,
+    "2019": 8,
+    "2020": 2,
+    "2021": 5,
+    "2022": 14,
+    "2023": 6,
+    "2024": 6,
+    "2025": 11,
+    "2026": 12
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EFU"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 168,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 404800.0,
+   "years_covered": "2006-2026"
+  },
+  "sheboygan": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 507000.0,
+     "event_count": 21,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 10,
+      "Heavy Rain": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 753300.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 37000.0,
+     "event_count": 72,
+     "event_types": {
+      "Funnel Cloud": 2,
+      "Thunderstorm Wind": 70
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 2655500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 63,
+     "event_types": {
+      "Hail": 57,
+      "Lightning": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 63000.0
+    },
+    "tornado": {
+     "crop_damage": 1000.0,
+     "event_count": 4,
+     "event_types": {
+      "Tornado": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 355000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 17,
+    "2007": 2,
+    "2008": 13,
+    "2010": 13,
+    "2011": 2,
+    "2012": 2,
+    "2013": 6,
+    "2014": 8,
+    "2015": 6,
+    "2016": 1,
+    "2017": 17,
+    "2018": 9,
+    "2019": 8,
+    "2020": 12,
+    "2021": 5,
+    "2022": 6,
+    "2023": 2,
+    "2024": 7,
+    "2025": 7,
+    "2026": 17
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1"
+   ],
+   "total_crop_damage": 545000.0,
+   "total_events": 160,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 3826800.0,
+   "years_covered": "2006-2026"
+  },
+  "st. croix": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 18,
+     "event_types": {
+      "Flash Flood": 12,
+      "Heavy Rain": 6
+     },
+     "fatalities": 1,
+     "injuries": 0,
+     "property_damage": 8490000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 10025000.0,
+     "event_count": 80,
+     "event_types": {
+      "Funnel Cloud": 6,
+      "Thunderstorm Wind": 74
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 35852000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 128,
+     "event_types": {
+      "Hail": 122,
+      "Lightning": 6
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 1215000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 11,
+     "event_types": {
+      "Tornado": 11
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1300000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 9,
+    "2007": 17,
+    "2008": 27,
+    "2009": 13,
+    "2010": 20,
+    "2011": 2,
+    "2012": 10,
+    "2013": 14,
+    "2015": 11,
+    "2016": 4,
+    "2017": 13,
+    "2018": 5,
+    "2019": 2,
+    "2020": 3,
+    "2021": 11,
+    "2022": 20,
+    "2023": 24,
+    "2024": 6,
+    "2025": 25,
+    "2026": 1
+   },
+   "tornado_magnitudes": [
+    "F0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF2"
+   ],
+   "total_crop_damage": 10025000.0,
+   "total_events": 237,
+   "total_fatalities": 1,
+   "total_injuries": 4,
+   "total_property_damage": 46857000.0,
+   "years_covered": "2006-2026"
+  },
+  "taylor": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 8000.0,
+     "event_count": 18,
+     "event_types": {
+      "Flash Flood": 2,
+      "Flood": 6,
+      "Heavy Rain": 10
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 157000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 51000.0,
+     "event_count": 88,
+     "event_types": {
+      "Funnel Cloud": 4,
+      "Thunderstorm Wind": 84
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 356500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 730500.0,
+     "event_count": 67,
+     "event_types": {
+      "Hail": 67
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 231500.0
+    },
+    "tornado": {
+     "crop_damage": 15000.0,
+     "event_count": 3,
+     "event_types": {
+      "Tornado": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 38000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 6,
+    "2007": 21,
+    "2008": 6,
+    "2009": 8,
+    "2010": 20,
+    "2011": 14,
+    "2012": 12,
+    "2013": 5,
+    "2014": 15,
+    "2015": 1,
+    "2016": 8,
+    "2017": 7,
+    "2018": 5,
+    "2019": 3,
+    "2020": 5,
+    "2021": 6,
+    "2022": 5,
+    "2023": 10,
+    "2024": 13,
+    "2025": 3,
+    "2026": 3
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 804500.0,
+   "total_events": 176,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 783000.0,
+   "years_covered": "2006-2026"
+  },
+  "trempealeau": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 6843000.0,
+     "event_count": 128,
+     "event_types": {
+      "Flash Flood": 17,
+      "Flood": 78,
+      "Heavy Rain": 33
+     },
+     "fatalities": 4,
+     "injuries": 4,
+     "property_damage": 12614040.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 244000.0,
+     "event_count": 113,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 110
+     },
+     "fatalities": 0,
+     "injuries": 7,
+     "property_damage": 4771950.0
+    },
+    "thunderstorm": {
+     "crop_damage": 3846000.0,
+     "event_count": 144,
+     "event_types": {
+      "Hail": 138,
+      "Lightning": 6
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 7200500.0
+    },
+    "tornado": {
+     "crop_damage": 16000.0,
+     "event_count": 13,
+     "event_types": {
+      "Tornado": 13
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 1537000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 14,
+    "2007": 12,
+    "2008": 9,
+    "2009": 7,
+    "2010": 34,
+    "2011": 16,
+    "2012": 15,
+    "2013": 26,
+    "2014": 17,
+    "2015": 24,
+    "2016": 20,
+    "2017": 52,
+    "2018": 12,
+    "2019": 24,
+    "2020": 12,
+    "2021": 31,
+    "2022": 6,
+    "2023": 26,
+    "2024": 18,
+    "2025": 8,
+    "2026": 15
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 10949000.0,
+   "total_events": 398,
+   "total_fatalities": 5,
+   "total_injuries": 13,
+   "total_property_damage": 26123490.0,
+   "years_covered": "2006-2026"
+  },
+  "vernon": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 12454000.0,
+     "event_count": 178,
+     "event_types": {
+      "Flash Flood": 34,
+      "Flood": 107,
+      "Heavy Rain": 37
+     },
+     "fatalities": 4,
+     "injuries": 0,
+     "property_damage": 99097300.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 92000.0,
+     "event_count": 119,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 116
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 941200.0
+    },
+    "thunderstorm": {
+     "crop_damage": 209000.0,
+     "event_count": 98,
+     "event_types": {
+      "Hail": 94,
+      "Lightning": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 27397000.0
+    },
+    "tornado": {
+     "crop_damage": 14000.0,
+     "event_count": 7,
+     "event_types": {
+      "Tornado": 7
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 362000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 19,
+    "2007": 23,
+    "2008": 32,
+    "2009": 4,
+    "2010": 33,
+    "2011": 18,
+    "2012": 10,
+    "2013": 20,
+    "2014": 28,
+    "2015": 11,
+    "2016": 27,
+    "2017": 34,
+    "2018": 27,
+    "2019": 31,
+    "2020": 8,
+    "2021": 21,
+    "2022": 11,
+    "2023": 5,
+    "2024": 13,
+    "2025": 13,
+    "2026": 14
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF3"
+   ],
+   "total_crop_damage": 12769000.0,
+   "total_events": 402,
+   "total_fatalities": 4,
+   "total_injuries": 2,
+   "total_property_damage": 127797500.0,
+   "years_covered": "2006-2026"
+  },
+  "vilas": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 3,
+     "event_types": {
+      "Flash Flood": 1,
+      "Flood": 1,
+      "Heavy Rain": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 6000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 88,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 85
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 380500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 62,
+     "event_types": {
+      "Hail": 61,
+      "Lightning": 1
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 252000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 2,
+     "event_types": {
+      "Tornado": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 3,
+    "2007": 9,
+    "2008": 13,
+    "2010": 9,
+    "2011": 8,
+    "2012": 7,
+    "2013": 4,
+    "2014": 5,
+    "2015": 2,
+    "2016": 10,
+    "2017": 11,
+    "2018": 10,
+    "2019": 2,
+    "2020": 11,
+    "2021": 11,
+    "2022": 11,
+    "2023": 6,
+    "2024": 10,
+    "2025": 7,
+    "2026": 6
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 155,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 638500.0,
+   "years_covered": "2006-2026"
+  },
+  "walworth": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 5483000.0,
+     "event_count": 24,
+     "event_types": {
+      "Flash Flood": 12,
+      "Flood": 9,
+      "Heavy Rain": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 11141600.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 146,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Strong Wind": 1,
+      "Thunderstorm Wind": 142
+     },
+     "fatalities": 3,
+     "injuries": 11,
+     "property_damage": 2786000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 2000.0,
+     "event_count": 96,
+     "event_types": {
+      "Hail": 90,
+      "Lightning": 6
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 174000.0
+    },
+    "tornado": {
+     "crop_damage": 1000.0,
+     "event_count": 24,
+     "event_types": {
+      "Tornado": 24
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 3308000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 17,
+    "2007": 9,
+    "2008": 22,
+    "2009": 10,
+    "2010": 13,
+    "2011": 15,
+    "2012": 6,
+    "2013": 15,
+    "2014": 11,
+    "2015": 13,
+    "2016": 3,
+    "2017": 19,
+    "2018": 13,
+    "2019": 11,
+    "2020": 14,
+    "2021": 11,
+    "2022": 9,
+    "2023": 17,
+    "2024": 19,
+    "2025": 13,
+    "2026": 30
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EFU",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 5486000.0,
+   "total_events": 290,
+   "total_fatalities": 3,
+   "total_injuries": 11,
+   "total_property_damage": 17409600.0,
+   "years_covered": "2006-2026"
+  },
+  "washburn": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 10,
+     "event_types": {
+      "Flash Flood": 8,
+      "Flood": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 570000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 67,
+     "event_types": {
+      "Thunderstorm Wind": 67
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 81500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 84,
+     "event_types": {
+      "Hail": 84
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 24000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 3,
+    "2007": 7,
+    "2008": 4,
+    "2009": 1,
+    "2010": 5,
+    "2011": 13,
+    "2013": 2,
+    "2014": 15,
+    "2015": 7,
+    "2016": 2,
+    "2017": 20,
+    "2018": 4,
+    "2019": 2,
+    "2020": 3,
+    "2021": 8,
+    "2022": 23,
+    "2023": 11,
+    "2024": 4,
+    "2025": 21,
+    "2026": 6
+   },
+   "tornado_magnitudes": [],
+   "total_crop_damage": 0.0,
+   "total_events": 161,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 675500.0,
+   "years_covered": "2006-2026"
+  },
+  "washington": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 4011000.0,
+     "event_count": 15,
+     "event_types": {
+      "Flash Flood": 8,
+      "Flood": 5,
+      "Heavy Rain": 2
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 12666000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 9000.0,
+     "event_count": 93,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 90
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 774600.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 112,
+     "event_types": {
+      "Hail": 100,
+      "Lightning": 12
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 13406000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 6,
+     "event_types": {
+      "Tornado": 6
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 4060000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 28,
+    "2007": 12,
+    "2008": 8,
+    "2009": 1,
+    "2010": 10,
+    "2011": 12,
+    "2012": 7,
+    "2013": 10,
+    "2014": 10,
+    "2015": 15,
+    "2016": 7,
+    "2017": 12,
+    "2018": 10,
+    "2019": 7,
+    "2020": 15,
+    "2021": 7,
+    "2022": 14,
+    "2023": 11,
+    "2024": 7,
+    "2025": 9,
+    "2026": 14
+   },
+   "tornado_magnitudes": [
+    "F1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0"
+   ],
+   "total_crop_damage": 4020000.0,
+   "total_events": 226,
+   "total_fatalities": 2,
+   "total_injuries": 3,
+   "total_property_damage": 30906600.0,
+   "years_covered": "2006-2026"
+  },
+  "waukesha": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 2006000.0,
+     "event_count": 45,
+     "event_types": {
+      "Flash Flood": 26,
+      "Flood": 11,
+      "Heavy Rain": 8
+     },
+     "fatalities": 1,
+     "injuries": 1,
+     "property_damage": 168510000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 22000.0,
+     "event_count": 200,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 199
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 1561500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 219,
+     "event_types": {
+      "Hail": 195,
+      "Lightning": 24
+     },
+     "fatalities": 1,
+     "injuries": 7,
+     "property_damage": 25764000.0
+    },
+    "tornado": {
+     "crop_damage": 3000.0,
+     "event_count": 17,
+     "event_types": {
+      "Tornado": 17
+     },
+     "fatalities": 0,
+     "injuries": 15,
+     "property_damage": 28564500.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 42,
+    "2007": 18,
+    "2008": 34,
+    "2009": 11,
+    "2010": 25,
+    "2011": 16,
+    "2012": 16,
+    "2013": 24,
+    "2014": 25,
+    "2015": 16,
+    "2016": 15,
+    "2017": 15,
+    "2018": 17,
+    "2019": 17,
+    "2020": 17,
+    "2021": 14,
+    "2022": 36,
+    "2023": 12,
+    "2024": 36,
+    "2025": 41,
+    "2026": 34
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF2",
+    "EF2",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EF2",
+    "EF0"
+   ],
+   "total_crop_damage": 2031000.0,
+   "total_events": 481,
+   "total_fatalities": 2,
+   "total_injuries": 25,
+   "total_property_damage": 224400000.0,
+   "years_covered": "2006-2026"
+  },
+  "waupaca": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 20,
+     "event_types": {
+      "Flash Flood": 7,
+      "Flood": 4,
+      "Heavy Rain": 9
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 349000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 50000.0,
+     "event_count": 97,
+     "event_types": {
+      "Funnel Cloud": 1,
+      "Thunderstorm Wind": 96
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 818500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 93,
+     "event_types": {
+      "Hail": 89,
+      "Lightning": 4
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 277500.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 11,
+     "event_types": {
+      "Tornado": 11
+     },
+     "fatalities": 0,
+     "injuries": 2,
+     "property_damage": 1725000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 11,
+    "2007": 19,
+    "2008": 9,
+    "2010": 13,
+    "2011": 18,
+    "2012": 16,
+    "2013": 15,
+    "2014": 9,
+    "2015": 10,
+    "2016": 14,
+    "2017": 16,
+    "2018": 9,
+    "2019": 11,
+    "2020": 3,
+    "2021": 16,
+    "2022": 6,
+    "2023": 2,
+    "2024": 6,
+    "2025": 13,
+    "2026": 5
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF2",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1",
+    "EFU",
+    "EF0"
+   ],
+   "total_crop_damage": 50000.0,
+   "total_events": 221,
+   "total_fatalities": 0,
+   "total_injuries": 4,
+   "total_property_damage": 3170000.0,
+   "years_covered": "2006-2026"
+  },
+  "waushara": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 9,
+     "event_types": {
+      "Flash Flood": 3,
+      "Flood": 3,
+      "Heavy Rain": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 34000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 85,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 82
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 739500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 6000.0,
+     "event_count": 42,
+     "event_types": {
+      "Hail": 42
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 5000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 9,
+     "event_types": {
+      "Tornado": 9
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1020000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 7,
+    "2007": 9,
+    "2008": 7,
+    "2009": 1,
+    "2010": 3,
+    "2011": 24,
+    "2012": 1,
+    "2013": 2,
+    "2014": 1,
+    "2015": 7,
+    "2016": 12,
+    "2017": 12,
+    "2018": 6,
+    "2019": 7,
+    "2020": 6,
+    "2021": 7,
+    "2022": 16,
+    "2023": 2,
+    "2024": 2,
+    "2025": 6,
+    "2026": 7
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF1"
+   ],
+   "total_crop_damage": 6000.0,
+   "total_events": 145,
+   "total_fatalities": 0,
+   "total_injuries": 0,
+   "total_property_damage": 1798500.0,
+   "years_covered": "2006-2026"
+  },
+  "winnebago": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 4500000.0,
+     "event_count": 22,
+     "event_types": {
+      "Flash Flood": 7,
+      "Flood": 4,
+      "Heavy Rain": 11
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 19429000.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 101,
+     "event_types": {
+      "Funnel Cloud": 7,
+      "Thunderstorm Wind": 94
+     },
+     "fatalities": 1,
+     "injuries": 7,
+     "property_damage": 5080000.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 81,
+     "event_types": {
+      "Hail": 78,
+      "Lightning": 3
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 10008000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 11,
+     "event_types": {
+      "Tornado": 11
+     },
+     "fatalities": 0,
+     "injuries": 94,
+     "property_damage": 89485000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 15,
+    "2007": 5,
+    "2008": 27,
+    "2010": 25,
+    "2011": 20,
+    "2012": 19,
+    "2013": 2,
+    "2014": 14,
+    "2015": 9,
+    "2016": 2,
+    "2017": 8,
+    "2018": 7,
+    "2019": 4,
+    "2020": 12,
+    "2021": 8,
+    "2022": 11,
+    "2023": 5,
+    "2024": 3,
+    "2025": 8,
+    "2026": 11
+   },
+   "tornado_magnitudes": [
+    "EF1",
+    "EF1",
+    "EF0",
+    "EF1",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF3"
+   ],
+   "total_crop_damage": 4500000.0,
+   "total_events": 215,
+   "total_fatalities": 1,
+   "total_injuries": 101,
+   "total_property_damage": 124002000.0,
+   "years_covered": "2006-2026"
+  },
+  "wood": {
+   "by_category": {
+    "flood": {
+     "crop_damage": 0.0,
+     "event_count": 17,
+     "event_types": {
+      "Flash Flood": 9,
+      "Flood": 3,
+      "Heavy Rain": 5
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 1676500.0
+    },
+    "straight_line_wind": {
+     "crop_damage": 0.0,
+     "event_count": 70,
+     "event_types": {
+      "Funnel Cloud": 3,
+      "Thunderstorm Wind": 67
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 440500.0
+    },
+    "thunderstorm": {
+     "crop_damage": 0.0,
+     "event_count": 103,
+     "event_types": {
+      "Hail": 101,
+      "Lightning": 2
+     },
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 45370000.0
+    },
+    "tornado": {
+     "crop_damage": 0.0,
+     "event_count": 5,
+     "event_types": {
+      "Tornado": 5
+     },
+     "fatalities": 0,
+     "injuries": 1,
+     "property_damage": 1020000.0
+    },
+    "winter": {
+     "crop_damage": 0.0,
+     "event_count": 0,
+     "event_types": {},
+     "fatalities": 0,
+     "injuries": 0,
+     "property_damage": 0.0
+    }
+   },
+   "events_by_year": {
+    "2006": 8,
+    "2007": 10,
+    "2008": 13,
+    "2009": 2,
+    "2010": 14,
+    "2011": 19,
+    "2012": 9,
+    "2013": 1,
+    "2014": 9,
+    "2015": 9,
+    "2016": 16,
+    "2017": 11,
+    "2018": 4,
+    "2019": 8,
+    "2020": 11,
+    "2021": 11,
+    "2022": 7,
+    "2023": 7,
+    "2024": 12,
+    "2025": 7,
+    "2026": 7
+   },
+   "tornado_magnitudes": [
+    "EF0",
+    "EF0",
+    "EF0",
+    "EF1",
+    "EF0"
+   ],
+   "total_crop_damage": 0.0,
+   "total_events": 195,
+   "total_fatalities": 0,
+   "total_injuries": 1,
+   "total_property_damage": 48507000.0,
+   "years_covered": "2006-2026"
+  }
+ }
+}

@@ -61,10 +61,10 @@ def _prioritized_county_order(counties: List[dict]) -> List[dict]:
     return priority_first + rest
 
 
-def _is_already_warm(jurisdiction_id: str, discipline: str) -> bool:
+def _is_already_warm(jurisdiction_id: str) -> bool:
     """Mirror the dashboard view's cache lookup so we skip work that
     a previous warmer pass (or a real user hit) already did."""
-    key = f"dashboard_full_v20_{discipline}_{jurisdiction_id}"
+    key = f"dashboard_full_v22_{jurisdiction_id}"
     try:
         return get_from_persistent_cache(key, max_age_days=1) is not None
     except Exception:
@@ -93,9 +93,8 @@ def _warm_one(client, url: str, label: str) -> Tuple[bool, float]:
 
 
 def _warm_all(app, delay_seconds: int) -> None:
-    """Body of the daemon thread. Warms PH (84 LHDs) then EM (72
-    counties), in priority order, skipping anything that already has
-    a v6 cache entry."""
+    """Body of the daemon thread. Warms all 84 local public health
+    jurisdictions, skipping anything that already has a warm cache entry."""
     try:
         time.sleep(delay_seconds)
     except Exception:
@@ -103,7 +102,6 @@ def _warm_all(app, delay_seconds: int) -> None:
 
     try:
         from utils.data_processor import get_wi_jurisdictions
-        from utils.em_counties import get_wi_counties_for_em
     except Exception as e:
         logger.error(f"Dashboard warmer: import failed, aborting: {e}")
         return
@@ -111,23 +109,15 @@ def _warm_all(app, delay_seconds: int) -> None:
     try:
         ph_jurisdictions = get_wi_jurisdictions() or []
     except Exception as e:
-        logger.error(f"Dashboard warmer: could not load PH jurisdictions: {e}")
+        logger.error(f"Dashboard warmer: could not load jurisdictions: {e}")
         ph_jurisdictions = []
-
-    try:
-        em_counties = _prioritized_county_order(get_wi_counties_for_em() or [])
-    except Exception as e:
-        logger.error(f"Dashboard warmer: could not load EM counties: {e}")
-        em_counties = []
 
     client = app.test_client()
     started_all = time.monotonic()
     ph_warmed = ph_skipped = ph_failed = 0
-    em_warmed = em_skipped = em_failed = 0
 
     logger.info(
-        f"Dashboard warmer starting: {len(ph_jurisdictions)} PH "
-        f"jurisdictions + {len(em_counties)} EM counties"
+        f"Dashboard warmer starting: {len(ph_jurisdictions)} jurisdictions"
     )
 
     for j in ph_jurisdictions:
@@ -135,45 +125,24 @@ def _warm_all(app, delay_seconds: int) -> None:
         if not jid or jid.startswith('T'):
             ph_skipped += 1
             continue
-        if _is_already_warm(jid, 'public_health'):
+        if _is_already_warm(jid):
             ph_skipped += 1
             continue
         ok, dur = _warm_one(
             client,
-            f"/dashboard/{jid}?discipline=public_health",
-            f"PH /dashboard/{jid}",
+            f"/dashboard/{jid}",
+            f"/dashboard/{jid}",
         )
         if ok:
             ph_warmed += 1
-            logger.debug(f"Dashboard warmer: PH {jid} warmed in {dur:.1f}s")
+            logger.debug(f"Dashboard warmer: {jid} warmed in {dur:.1f}s")
         else:
             ph_failed += 1
-
-    for c in em_counties:
-        slug = c.get('id', '')
-        jid = str(c.get('jurisdiction_id', ''))
-        if not slug or not jid:
-            em_skipped += 1
-            continue
-        if _is_already_warm(jid, 'em'):
-            em_skipped += 1
-            continue
-        ok, dur = _warm_one(
-            client,
-            f"/em-dashboard/{slug}",
-            f"EM /em-dashboard/{slug}",
-        )
-        if ok:
-            em_warmed += 1
-            logger.debug(f"Dashboard warmer: EM {slug} warmed in {dur:.1f}s")
-        else:
-            em_failed += 1
 
     elapsed = time.monotonic() - started_all
     logger.info(
         f"Dashboard warmer complete in {elapsed:.0f}s: "
-        f"PH warmed={ph_warmed} skipped={ph_skipped} failed={ph_failed}; "
-        f"EM warmed={em_warmed} skipped={em_skipped} failed={em_failed}"
+        f"warmed={ph_warmed} skipped={ph_skipped} failed={ph_failed}"
     )
 
 

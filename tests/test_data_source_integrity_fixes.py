@@ -64,36 +64,6 @@ class TestExtensionListRemoved:
         assert abs(result["resilience_factors"]["score"] - expected) <= 1e-9
 
 
-class TestUtilitiesHonestSources:
-    NEVER_FETCHED = [
-        "Department of Energy", "Safe Drinking Water",
-        "FCC Disaster Information Reporting System",
-        "FEMA Lifeline", "Energy Information Administration",
-        "Wisconsin DOT", "Food Environment Atlas",
-    ]
-
-    @pytest.mark.parametrize("func", [
-        "calculate_electrical_outage_risk",
-        "calculate_utilities_disruption_risk",
-        "calculate_supply_chain_risk",
-        "calculate_fuel_shortage_risk",
-    ])
-    def test_no_false_citations(self, func):
-        import utils.utilities_risk as mod
-        fn = getattr(mod, func, None)
-        if fn is None:
-            pytest.skip(f"{func} not present")
-        result = fn("Adams")
-        sources = " ".join(result["data_sources"])
-        for phantom in self.NEVER_FETCHED:
-            assert phantom not in sources, f"{func} still cites {phantom}"
-        assert "proxy" in sources.lower()
-
-    def test_water_map_removed(self):
-        import utils.utilities_risk as mod
-        assert not hasattr(mod, "COUNTY_WATER_SYSTEM_MAP")
-
-
 class TestPrisonLoaderHonesty:
     def test_docstring_declares_static_seed(self):
         from utils.data_processor import load_prison_data

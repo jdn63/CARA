@@ -327,6 +327,22 @@ def get_all_freshness_reports(
             reports[canon] = assess_freshness(
                 max_fetched, source_type=canon
             ).to_dict()
+
+        # Snapshot-backed yearly sources: their age is the snapshot's
+        # download date, judged against a yearly window.
+        from utils.snapshots import (
+            SNAPSHOT_SOURCES, SNAPSHOT_FRESHNESS_DAYS,
+            snapshot_downloaded, snapshots_enabled,
+        )
+        if snapshots_enabled():
+            for sid in SNAPSHOT_SOURCES:
+                downloaded = snapshot_downloaded(sid)
+                if downloaded is None:
+                    continue
+                reports[sid] = assess_freshness(
+                    downloaded, source_type=sid,
+                    expected_max_age_days=SNAPSHOT_FRESHNESS_DAYS,
+                ).to_dict()
     except Exception as exc:
         logger.warning(
             "get_all_freshness_reports: bulk query failed: %s", exc

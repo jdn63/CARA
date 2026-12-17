@@ -1,9 +1,68 @@
 CARA - Comprehensive Automated Risk Assessment
-Version: 3.1
-Release date: 2026-08-01
-Push: v30.1
+Version: 3.4
+Release date: 2026-12-17
+Push: v30.4
 
 Changelog summary:
+- v30.4: Slim down the app (remove dead code, Utilities panel, and
+  predictive/historical routes).
+  Deleted 9 unused backend modules with zero callers (api_helpers,
+  download_census_data, email_notifications, fema_rapt_connector,
+  hva_export, map_generator, report_generator, web_scraper,
+  wisconsin_climate_data) plus unused results.html and
+  predictive_analysis.py. Removed the unscored Utilities supplementary
+  panel from dashboards, HERC dashboards, GIS/CSV exports, config, and
+  the methodology page. Kept the compact dashboard as the single layout
+  and preserved the seasonal trend visual and the Kaiser Permanente HVA
+  Excel export (jurisdiction and HERC). Redirected retired
+  /current-snapshot/*, /historical-data/*, and /predictive-analysis/*
+  links to the matching jurisdiction dashboard, bumped the dashboard
+  cache key to dashboard_full_v22_{jurisdiction_id} and
+  HERC_METHODOLOGY_VERSION to 9, and verified 0 score differences across
+  all 84 jurisdictions and 7 HERC regions.
+
+- v30.3: Retire Emergency Management (EM) mode and WEM regional views.
+  Removed the Public Health / Emergency Management toggle, EM banner,
+  separate EM weight set, EM county routes, WEM regional dashboards and
+  API endpoints, WEM GeoJSON/data files, PH-vs-EM comparison export, and
+  all EM branches inside the hazard and composite calculators. CARA now
+  uses a single Public Health scoring method across all 84 local public
+  health agencies and 7 HERC regions.
+
+  Former EM and WEM URLs (/em-dashboard/*, /em-print-summary/*,
+  /wem-dashboard/*, /wem-region/*, /wem-print-summary/*,
+  /em-comparison-export) redirect cleanly to the home page with a short
+  retirement notice. Verified against a before/after snapshot of all 84
+  jurisdictions and 7 HERC regions that Public Health scores are 100%
+  unchanged (0 differences). Bumped the dashboard cache key to
+  dashboard_full_v21_{jurisdiction_id}, updated the methodology page and
+  documentation with the December 2026 retirement note, and replaced
+  EM-only tests with redirect regression tests in
+  tests/test_em_retired_redirects.py.
+
+- v30.2: Dated yearly data snapshots and standalone scoring script.
+  Eleven yearly-changing data sources (CDC SVI, NOAA Storm Events
+  summaries, USACE NID / WI DNR dam summaries, CDC PLACES COPD and
+  mental distress, County Health Rankings, WI DHS MMR and HVI, EPA
+  SDWIS, Census CBP fuel, and Census ACS broadband) are now stored as
+  dated JSON snapshot files under data/snapshots/<source>/<date>.json
+  with publisher, dataset version, source URL, download date, and
+  record count recorded in each file. The app reads these snapshots
+  first via utils/snapshots.py, and those 11 yearly sources are retired
+  from the background scheduler so only daily and weekly feeds continue
+  to fetch live. Scores are unchanged across all jurisdictions.
+
+  Added scripts/refresh_snapshot.py to pull and freeze new yearly
+  releases without overwriting past years, and
+  scripts/score_from_snapshots.py to recompute every jurisdiction's
+  domain and overall PHRAT scores from the snapshots and verify exact
+  agreement with the app (within 1e-9). Added the complete data
+  inventory and yearly refresh guide in docs/DATA_SNAPSHOTS.md and on
+  /data-snapshots, linked from the methodology page. Added automated
+  tests in tests/test_snapshots_and_scoring.py confirming snapshot
+  metadata, scheduler exclusion, page rendering, and exact score match
+  across all 84 jurisdictions.
+
 - v30.1: EM strategic reweight and top-risk exclusion. CARA's Emergency
   Management view is a long-term strategic planning lens, not an acute
   disease surveillance tracker, so per EM SME direction the EM weight

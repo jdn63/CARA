@@ -1,0 +1,446 @@
+{
+ "kind": "kv",
+ "meta": {
+  "dataset_version": "County MMR (1) coverage, children 24 months",
+  "display_name": "WI DHS WIR MMR Immunization",
+  "downloaded": "2026-12-16",
+  "exported_from": "CARA database cache via scripts/refresh_snapshot.py",
+  "publisher": "WI DHS Wisconsin Immunization Registry",
+  "record_count": 72,
+  "refresh_function": "utils.data_source_refresher.refresh_all_wi_dhs_mmr",
+  "release_cadence": "Yearly",
+  "source_id": "mmr",
+  "source_url": "https://www.dhs.wisconsin.gov/immunization/county-immunization-data.csv"
+ },
+ "records": {
+  "dhs_data_mmr_county_all": {
+   "Adams": 77.5,
+   "Ashland": 84.6,
+   "Barron": 65.2,
+   "Bayfield": 74.1,
+   "Brown": 86.3,
+   "Buffalo": 81.6,
+   "Burnett": 75.0,
+   "Calumet": 84.2,
+   "Chippewa": 76.8,
+   "Clark": 53.3,
+   "Columbia": 76.1,
+   "Crawford": 62.1,
+   "Dane": 85.7,
+   "Dodge": 79.6,
+   "Door": 82.8,
+   "Douglas": 78.4,
+   "Dunn": 74.0,
+   "Eau Claire": 77.0,
+   "Florence": 70.4,
+   "Fond du Lac": 82.7,
+   "Forest": 88.7,
+   "Grant": 63.9,
+   "Green": 81.3,
+   "Green Lake": 57.9,
+   "Iowa": 80.7,
+   "Iron": 76.7,
+   "Jackson": 63.7,
+   "Jefferson": 82.0,
+   "Juneau": 80.5,
+   "Kenosha": 79.2,
+   "Kewaunee": 75.9,
+   "La Crosse": 81.9,
+   "Lafayette": 60.1,
+   "Langlade": 77.7,
+   "Lincoln": 76.4,
+   "Manitowoc": 85.2,
+   "Marathon": 80.7,
+   "Marinette": 75.9,
+   "Marquette": 62.9,
+   "Menominee": 85.3,
+   "Milwaukee": 83.1,
+   "Monroe": 65.1,
+   "Oconto": 77.4,
+   "Oneida": 79.3,
+   "Outagamie": 81.0,
+   "Ozaukee": 86.6,
+   "Pepin": 64.2,
+   "Pierce": 77.2,
+   "Polk": 73.9,
+   "Portage": 79.0,
+   "Price": 63.7,
+   "Racine": 81.7,
+   "Richland": 68.9,
+   "Rock": 80.7,
+   "Rusk": 78.7,
+   "Sauk": 71.9,
+   "Sawyer": 71.5,
+   "Shawano": 70.2,
+   "Sheboygan": 82.2,
+   "St. Croix": 76.2,
+   "Taylor": 60.3,
+   "Trempealeau": 79.5,
+   "Vernon": 42.3,
+   "Vilas": 78.7,
+   "Walworth": 78.3,
+   "Washburn": 66.7,
+   "Washington": 81.3,
+   "Waukesha": 83.6,
+   "Waupaca": 76.5,
+   "Waushara": 72.1,
+   "Winnebago": 81.1,
+   "Wood": 80.1
+  },
+  "dhs_data_vaccination_adams": {
+   "last_updated": "2026-12-16T22:26:41.752821",
+   "rate": 77.5,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_ashland": {
+   "last_updated": "2026-12-16T22:26:44.946797",
+   "rate": 84.6,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_barron": {
+   "last_updated": "2026-12-16T22:26:45.837329",
+   "rate": 65.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_bayfield": {
+   "last_updated": "2026-12-16T22:26:46.062869",
+   "rate": 74.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_brown": {
+   "last_updated": "2026-12-16T22:26:46.326928",
+   "rate": 86.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_buffalo": {
+   "last_updated": "2026-12-16T22:26:46.487672",
+   "rate": 81.6,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_burnett": {
+   "last_updated": "2026-12-16T22:26:46.759796",
+   "rate": 75.0,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_calumet": {
+   "last_updated": "2026-12-16T22:26:47.024007",
+   "rate": 84.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_chippewa": {
+   "last_updated": "2026-12-16T22:26:47.156642",
+   "rate": 76.8,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_clark": {
+   "last_updated": "2026-12-16T22:26:47.291187",
+   "rate": 53.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_columbia": {
+   "last_updated": "2026-12-16T22:26:47.696783",
+   "rate": 76.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_crawford": {
+   "last_updated": "2026-12-16T22:26:48.201160",
+   "rate": 62.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_dane": {
+   "last_updated": "2026-12-16T22:26:48.493258",
+   "rate": 85.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_dodge": {
+   "last_updated": "2026-12-16T22:26:48.601644",
+   "rate": 79.6,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_door": {
+   "last_updated": "2026-12-16T22:26:48.889804",
+   "rate": 82.8,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_douglas": {
+   "last_updated": "2026-12-16T22:26:48.965867",
+   "rate": 78.4,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_dunn": {
+   "last_updated": "2026-12-16T22:26:49.065439",
+   "rate": 74.0,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_eau claire": {
+   "last_updated": "2026-12-16T22:26:49.122428",
+   "rate": 77.0,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_florence": {
+   "last_updated": "2026-12-16T22:26:49.175947",
+   "rate": 70.4,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_forest": {
+   "last_updated": "2026-12-16T22:26:49.326337",
+   "rate": 88.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_grant": {
+   "last_updated": "2026-12-16T22:26:49.372789",
+   "rate": 63.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_green": {
+   "last_updated": "2026-12-16T22:26:49.446744",
+   "rate": 81.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_green lake": {
+   "last_updated": "2026-12-16T22:26:49.493305",
+   "rate": 57.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_iowa": {
+   "last_updated": "2026-12-16T22:26:49.556946",
+   "rate": 80.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_iron": {
+   "last_updated": "2026-12-16T22:26:49.618436",
+   "rate": 76.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_jackson": {
+   "last_updated": "2026-12-16T22:26:49.673894",
+   "rate": 63.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_jefferson": {
+   "last_updated": "2026-12-16T22:26:49.723185",
+   "rate": 82.0,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_juneau": {
+   "last_updated": "2026-12-16T22:26:49.856151",
+   "rate": 80.5,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_kenosha": {
+   "last_updated": "2026-12-16T22:26:49.931059",
+   "rate": 79.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_kewaunee": {
+   "last_updated": "2026-12-16T22:26:50.007658",
+   "rate": 75.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_la crosse": {
+   "last_updated": "2026-12-16T22:26:50.646455",
+   "rate": 81.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_lafayette": {
+   "last_updated": "2026-12-16T22:26:50.968188",
+   "rate": 60.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_langlade": {
+   "last_updated": "2026-12-16T22:26:51.057217",
+   "rate": 77.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_lincoln": {
+   "last_updated": "2026-12-16T22:26:51.174299",
+   "rate": 76.4,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_manitowoc": {
+   "last_updated": "2026-12-16T22:26:51.221949",
+   "rate": 85.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_marathon": {
+   "last_updated": "2026-12-16T22:26:51.315988",
+   "rate": 80.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_marinette": {
+   "last_updated": "2026-12-16T22:26:51.375879",
+   "rate": 75.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_marquette": {
+   "last_updated": "2026-12-16T22:26:51.451493",
+   "rate": 62.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_menominee": {
+   "last_updated": "2026-12-16T22:26:51.521752",
+   "rate": 85.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_milwaukee": {
+   "last_updated": "2026-12-16T22:26:51.653884",
+   "rate": 83.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_monroe": {
+   "last_updated": "2026-12-16T22:26:51.727934",
+   "rate": 65.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_oconto": {
+   "last_updated": "2026-12-16T22:26:51.821401",
+   "rate": 77.4,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_oneida": {
+   "last_updated": "2026-12-16T22:26:51.941803",
+   "rate": 79.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_outagamie": {
+   "last_updated": "2026-12-16T22:26:52.004906",
+   "rate": 81.0,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_ozaukee": {
+   "last_updated": "2026-12-16T22:26:52.075743",
+   "rate": 86.6,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_pepin": {
+   "last_updated": "2026-12-16T22:26:52.179196",
+   "rate": 64.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_pierce": {
+   "last_updated": "2026-12-16T22:26:52.246471",
+   "rate": 77.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_polk": {
+   "last_updated": "2026-12-16T22:26:52.320316",
+   "rate": 73.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_portage": {
+   "last_updated": "2026-12-16T22:26:52.483931",
+   "rate": 79.0,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_price": {
+   "last_updated": "2026-12-16T22:26:52.549005",
+   "rate": 63.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_racine": {
+   "last_updated": "2026-12-16T22:26:52.629874",
+   "rate": 81.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_richland": {
+   "last_updated": "2026-12-16T22:26:52.692679",
+   "rate": 68.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_rock": {
+   "last_updated": "2026-12-16T22:26:53.351501",
+   "rate": 80.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_rusk": {
+   "last_updated": "2026-12-16T22:26:53.695319",
+   "rate": 78.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_sauk": {
+   "last_updated": "2026-12-16T22:26:53.779415",
+   "rate": 71.9,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_sawyer": {
+   "last_updated": "2026-12-16T22:26:53.884257",
+   "rate": 71.5,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_shawano": {
+   "last_updated": "2026-12-16T22:26:53.959538",
+   "rate": 70.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_sheboygan": {
+   "last_updated": "2026-12-16T22:26:54.028456",
+   "rate": 82.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_st. croix": {
+   "last_updated": "2026-12-16T22:26:54.093265",
+   "rate": 76.2,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_taylor": {
+   "last_updated": "2026-12-16T22:26:54.139243",
+   "rate": 60.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_trempealeau": {
+   "last_updated": "2026-12-16T22:26:54.285227",
+   "rate": 79.5,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_vernon": {
+   "last_updated": "2026-12-16T22:26:54.338404",
+   "rate": 42.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_vilas": {
+   "last_updated": "2026-12-16T22:26:54.431988",
+   "rate": 78.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_walworth": {
+   "last_updated": "2026-12-16T22:26:54.490011",
+   "rate": 78.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_washburn": {
+   "last_updated": "2026-12-16T22:26:54.559284",
+   "rate": 66.7,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_washington": {
+   "last_updated": "2026-12-16T22:26:54.660634",
+   "rate": 81.3,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_waukesha": {
+   "last_updated": "2026-12-16T22:26:54.709928",
+   "rate": 83.6,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_waupaca": {
+   "last_updated": "2026-12-16T22:26:54.813705",
+   "rate": 76.5,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_waushara": {
+   "last_updated": "2026-12-16T22:26:54.878812",
+   "rate": 72.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_winnebago": {
+   "last_updated": "2026-12-16T22:26:54.931787",
+   "rate": 81.1,
+   "source": "WI DHS WIR"
+  },
+  "dhs_data_vaccination_wood": {
+   "last_updated": "2026-12-16T22:26:55.027948",
+   "rate": 80.1,
+   "source": "WI DHS WIR"
+  }
+ }
+}

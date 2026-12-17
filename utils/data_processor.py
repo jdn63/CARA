@@ -51,12 +51,6 @@ from utils.dhs_data import get_county_disease_data, get_vaccination_rate, clear_
 from utils.svi_data import get_svi_data
 from utils.strategic_assessments import get_strategic_air_quality_assessment, get_strategic_heat_assessment
 from utils.air_quality_data import get_air_quality_risk
-from utils.utilities_risk import (
-    calculate_electrical_outage_risk,
-    calculate_utilities_disruption_risk,
-    calculate_supply_chain_risk,
-    calculate_fuel_shortage_risk
-)
 from utils.risk_calculation import calculate_residual_risk, get_health_impact_factor
 # Import the tribal boundaries module for tribal risk calculation
 from utils.tribal_boundaries import calculate_tribal_risk, get_tribal_attributes
@@ -532,51 +526,6 @@ def get_mobile_home_percentage(county_name: str) -> float:
         logger.warning(f"Using state average mobile home percentage for {county_name}")
         return 5.2
 
-EM_EXCLUDED_JURISDICTION_IDS = {
-    '6', '9', '11', '18',
-    '46', '47', '48', '49', '51', '52', '53', '54', '55',
-    '67',
-}
-
-EM_NAME_OVERRIDES = {
-    '16': 'Dane County',
-    '22': 'Eau Claire County',
-    '45': 'Shawano-Menominee Counties',
-    '50': 'Milwaukee County',
-    '61': 'Washington-Ozaukee Counties',
-    'T03': 'Ho-Chunk Nation',
-    'T07': 'Oneida Nation',
-}
-
-
-def get_em_jurisdiction_name(jurisdiction: Dict) -> str:
-    jid = jurisdiction['id']
-    if jid in EM_NAME_OVERRIDES:
-        return EM_NAME_OVERRIDES[jid]
-    name = jurisdiction['name']
-    if jid.startswith('T'):
-        for suffix in [' Health Department', ' Health Dept']:
-            if name.endswith(suffix):
-                return name[:-len(suffix)]
-        return name
-    county = jurisdiction.get('county', '')
-    if county:
-        return f"{county} County"
-    return name
-
-
-def get_em_jurisdictions() -> List[Dict]:
-    """Return EM-filtered jurisdictions (no city entries) with EM-appropriate names."""
-    all_jurisdictions = get_wi_jurisdictions()
-    em_jurisdictions = []
-    for j in all_jurisdictions:
-        if j['id'] in EM_EXCLUDED_JURISDICTION_IDS:
-            continue
-        em_j = dict(j)
-        em_j['em_name'] = get_em_jurisdiction_name(j)
-        em_jurisdictions.append(em_j)
-    return em_jurisdictions
-
 
 def get_wi_jurisdictions() -> List[Dict]:
     """Return a list of Wisconsin jurisdictions with health departments.
@@ -893,13 +842,12 @@ def apply_percentile_ranking(risk_data, region_name: str = None) -> Dict:
     logger.info(f"Applied percentile ranking to {len(risk_data)} jurisdictions")
     return risk_data
 
-def process_risk_data(jurisdiction_id: str, additional_data: Optional[FileStorage] = None, discipline: str = 'public_health') -> dict:
+def process_risk_data(jurisdiction_id: str, additional_data: Optional[FileStorage] = None) -> dict:
     """Process FEMA NRI data and additional uploaded data to calculate risk scores.
 
     Args:
         jurisdiction_id: The jurisdiction ID to process
         additional_data: Optional uploaded data file
-        discipline: Assessment discipline - 'public_health' (default) or 'em' (emergency management)
 
     Architectural note: this function is the canonical entry point for the
     user-facing dashboard request path. It enters cache_only_context() to
@@ -910,7 +858,7 @@ def process_risk_data(jurisdiction_id: str, additional_data: Optional[FileStorag
     from utils.request_context import cache_only_context, get_blocked_fetches
 
     with cache_only_context(label=f"process_risk_data:{jurisdiction_id}"):
-        result = _process_risk_data_inner(jurisdiction_id, additional_data, discipline)
+        result = _process_risk_data_inner(jurisdiction_id, additional_data)
         blocked = get_blocked_fetches()
         if blocked and isinstance(result, dict):
             # Surface telemetry so the dashboard and logs can show that
@@ -920,7 +868,7 @@ def process_risk_data(jurisdiction_id: str, additional_data: Optional[FileStorag
         return result
 
 
-def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[FileStorage] = None, discipline: str = 'public_health') -> dict:
+def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[FileStorage] = None) -> dict:
     """Inner implementation of process_risk_data; do not call directly.
 
     Always invoked from process_risk_data() which establishes the
@@ -1349,13 +1297,13 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
     )
     
     from utils.dam_failure_risk import calculate_dam_failure_risk
-    dam_failure_data = calculate_dam_failure_risk(county_name, discipline=discipline)
+    dam_failure_data = calculate_dam_failure_risk(county_name)
     dam_failure_risk_base = dam_failure_data.get('overall', 0.3)
     dam_failure_svi_multiplier = 1.0 + (svi_themes.get('housing_transportation', 0.5) * 0.2)
     dam_failure_risk = min(1.0, dam_failure_risk_base * dam_failure_svi_multiplier)
     
     from utils.vector_borne_disease_risk import calculate_vector_borne_disease_risk
-    vbd_data = calculate_vector_borne_disease_risk(county_name, discipline=discipline)
+    vbd_data = calculate_vector_borne_disease_risk(county_name)
     vbd_risk_base = vbd_data.get('overall', 0.3)
     vbd_svi_multiplier = 1.0 + (svi_themes.get('socioeconomic', 0.5) * 0.15)
     vbd_risk = min(1.0, vbd_risk_base * vbd_svi_multiplier)
@@ -1367,7 +1315,7 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
     # Initialize the risk result dictionary
     result = {
         'jurisdiction_id': jurisdiction_id,
-        'location': get_em_jurisdiction_name(jurisdiction) if discipline == 'em' else jurisdiction['name'],
+        'location': jurisdiction['name'],
         'county': county_name,
         'natural_hazards': natural_hazards,
         'natural_hazards_risk': float(natural_hazards_score),
@@ -1403,47 +1351,6 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
         'vbd_data_sources': vbd_data.get('data_sources', []),
     }
     
-    # Calculate utilities and community resources risks
-    # Calculate electrical outage risk
-    electrical_risk_data = calculate_electrical_outage_risk(county_name)
-    electrical_risk = electrical_risk_data.get('overall_risk', 0.5)
-    
-    # Calculate utilities disruption risk
-    utilities_risk_data = calculate_utilities_disruption_risk(county_name)
-    utilities_risk = utilities_risk_data.get('overall_risk', 0.5)
-    
-    # Calculate supply chain disruption risk
-    supply_chain_risk_data = calculate_supply_chain_risk(county_name)
-    supply_chain_risk = supply_chain_risk_data.get('overall_risk', 0.5)
-    
-    # Calculate fuel shortage risk
-    fuel_shortage_risk_data = calculate_fuel_shortage_risk(county_name)
-    fuel_shortage_risk = fuel_shortage_risk_data.get('overall_risk', 0.5)
-    
-    # Combine utilities risks into a single category score
-    # Using the same multi-dimensional approach as other risk types
-    utilities_category_score = (
-        (electrical_risk * 0.3) + 
-        (utilities_risk * 0.3) + 
-        (supply_chain_risk * 0.2) + 
-        (fuel_shortage_risk * 0.2)
-    )
-    
-    # Add utilities risks to our results
-    result['utilities'] = {
-        'overall': float(utilities_category_score),
-        'electrical_outage': float(electrical_risk),
-        'utilities_disruption': float(utilities_risk),
-        'supply_chain': float(supply_chain_risk),
-        'fuel_shortage': float(fuel_shortage_risk),
-        'components': {
-            'electrical_outage': electrical_risk_data.get('components', {}),
-            'utilities_disruption': utilities_risk_data.get('components', {}),
-            'supply_chain': supply_chain_risk_data.get('components', {}),
-            'fuel_shortage': fuel_shortage_risk_data.get('components', {})
-        }
-    }
-    
     # Hazmat (Industrial + Agricultural) sibling domains, wired in v28.5.
     # Both calculators are cache-only safe (static JSON + cached SVI /
     # Census helpers) so they run on the user request path without
@@ -1453,7 +1360,7 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
     # below pulls the scalar overall values into raw_values.
     try:
         from utils.hazmat_industrial_risk import calculate_hazmat_industrial_risk
-        hazmat_ind_data = calculate_hazmat_industrial_risk(county_name, discipline=discipline)
+        hazmat_ind_data = calculate_hazmat_industrial_risk(county_name)
         hazmat_industrial_score = hazmat_ind_data.get('overall')
     except Exception as _hi_exc:
         logger.warning(f"hazmat_industrial calculator failed for {county_name}: {_hi_exc}")
@@ -1461,7 +1368,7 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
         hazmat_industrial_score = None
     try:
         from utils.hazmat_agricultural_risk import calculate_hazmat_agricultural_risk
-        hazmat_ag_data = calculate_hazmat_agricultural_risk(county_name, discipline=discipline)
+        hazmat_ag_data = calculate_hazmat_agricultural_risk(county_name)
         hazmat_agricultural_score = hazmat_ag_data.get('overall')
     except Exception as _ha_exc:
         logger.warning(f"hazmat_agricultural calculator failed for {county_name}: {_ha_exc}")
@@ -1494,54 +1401,25 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
     import math as _math
 
     _cfg = get_config_manager()
-    if discipline == 'em':
-        weights_full = _cfg.get_em_overall_weights(jurisdiction_id=jurisdiction_id) or {
-            'natural_hazards': 0.32, 'health_metrics': 0.04,
-            'active_shooter': 0.11, 'extreme_heat': 0.10,
-            'air_quality': 0.08, 'utilities': 0.12,
-            'dam_failure': 0.10, 'vector_borne_disease': 0.02,
-            'infectious_disease': 0.02,
-            'hazmat_industrial': 0.045, 'hazmat_agricultural': 0.045,
-        }
-        raw_values = {
-            'natural_hazards': natural_hazards_score,
-            'health_metrics': health_metrics_score,
-            'active_shooter': active_shooter_risk,
-            'extreme_heat': extreme_heat_risk,
-            'air_quality': air_quality_risk,
-            'utilities': utilities_category_score,
-            'dam_failure': dam_failure_risk,
-            'vector_borne_disease': vbd_risk,
-            # EM disease-awareness weight (v28): fed from the same acute
-            # infectious-disease composite signal as health_risk, exactly
-            # as utils/wem_risk_aggregator.py does for regional scores.
-            # Without this key the 5% weight was silently excluded and
-            # renormalized away on every EM county dashboard.
-            'infectious_disease': health_metrics_score,
-            'hazmat_industrial': hazmat_industrial_score,
-            'hazmat_agricultural': hazmat_agricultural_score,
-        }
-        discipline_label = 'Emergency Management'
-    else:
-        weights_full = _cfg.get_overall_weights(jurisdiction_id=jurisdiction_id) or {
-            'natural_hazards': 0.26, 'health_metrics': 0.16,
-            'active_shooter': 0.17, 'extreme_heat': 0.10,
-            'air_quality': 0.11, 'dam_failure': 0.07,
-            'vector_borne_disease': 0.07,
-            'hazmat_industrial': 0.03, 'hazmat_agricultural': 0.03,
-        }
-        raw_values = {
-            'natural_hazards': natural_hazards_score,
-            'health_metrics': health_metrics_score,
-            'active_shooter': active_shooter_risk,
-            'extreme_heat': extreme_heat_risk,
-            'air_quality': air_quality_risk,
-            'dam_failure': dam_failure_risk,
-            'vector_borne_disease': vbd_risk,
-            'hazmat_industrial': hazmat_industrial_score,
-            'hazmat_agricultural': hazmat_agricultural_score,
-        }
-        discipline_label = 'Public Health'
+    weights_full = _cfg.get_overall_weights(jurisdiction_id=jurisdiction_id) or {
+        'natural_hazards': 0.26, 'health_metrics': 0.16,
+        'active_shooter': 0.17, 'extreme_heat': 0.10,
+        'air_quality': 0.11, 'dam_failure': 0.07,
+        'vector_borne_disease': 0.07,
+        'hazmat_industrial': 0.03, 'hazmat_agricultural': 0.03,
+    }
+    raw_values = {
+        'natural_hazards': natural_hazards_score,
+        'health_metrics': health_metrics_score,
+        'active_shooter': active_shooter_risk,
+        'extreme_heat': extreme_heat_risk,
+        'air_quality': air_quality_risk,
+        'dam_failure': dam_failure_risk,
+        'vector_borne_disease': vbd_risk,
+        'hazmat_industrial': hazmat_industrial_score,
+        'hazmat_agricultural': hazmat_agricultural_score,
+    }
+    discipline_label = 'Public Health'
 
     def _domain_available(value):
         if value is None:
@@ -1670,11 +1548,11 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
         calculate_enhanced_thunderstorm_risk,
         calculate_enhanced_straight_line_wind_risk
     )
-    flood_risk_data = calculate_enhanced_flood_risk(county_name, discipline=discipline)
-    tornado_risk_data = calculate_enhanced_tornado_risk(county_name, discipline=discipline)
-    winter_storm_risk_data = calculate_enhanced_winter_storm_risk(county_name, discipline=discipline)
-    thunderstorm_risk_data = calculate_enhanced_thunderstorm_risk(county_name, discipline=discipline)
-    straight_line_wind_risk_data = calculate_enhanced_straight_line_wind_risk(county_name, discipline=discipline)
+    flood_risk_data = calculate_enhanced_flood_risk(county_name)
+    tornado_risk_data = calculate_enhanced_tornado_risk(county_name)
+    winter_storm_risk_data = calculate_enhanced_winter_storm_risk(county_name)
+    thunderstorm_risk_data = calculate_enhanced_thunderstorm_risk(county_name)
+    straight_line_wind_risk_data = calculate_enhanced_straight_line_wind_risk(county_name)
     
     result.update({
         'flood_risk': float(flood_risk_data['overall']),
@@ -1720,14 +1598,10 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
         'assessment_date': datetime.now().strftime('%Y-%m-%d'),
         'additional_data': additional_risk_data,
         'nndss_data': nndss_payload,
-        'discipline': discipline,
-        'discipline_label': 'Emergency Management' if discipline == 'em' else 'Public Health',
-        'utilities_in_phrat': discipline == 'em',
     })
     
-    _disc_label = 'Emergency Management' if discipline == 'em' else 'Public Health'
     result['score_provenance'] = {
-        'formula': f'{_disc_label} Quadratic Mean: √(Σ wᵢ × Riskᵢ²)',
+        'formula': 'Public Health Quadratic Mean: sqrt(sum(w_i * Risk_i^2))',
         'p': p,
         'domains': [
             {
@@ -1749,15 +1623,6 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
                 'data_sources': ['CDC NSSP Emergency Department Visits (weekly, vutn-jzwm)', 'WI DHS WIR County Immunization (annual)', 'County Health Rankings BRFSS (annual)', 'CDC PLACES (annual)'],
                 'aggregation': 'Composite from disease surveillance + vaccination rates'
             },
-            *([{
-                'name': 'Infectious Disease (EM Disease Awareness)',
-                'weight': weights.get('infectious_disease', 0.05),
-                'final_score': round(float(health_metrics_score), 4),
-                'weighted_contribution': round(weights.get('infectious_disease', 0.05) * (float(health_metrics_score) ** p), 4),
-                'svi_adjustment': 'None (same directly sourced signal as Health Metrics)',
-                'data_sources': ['Same acute infectious-disease composite as Health Metrics (health_risk)'],
-                'aggregation': 'EM-specific 5% disease-awareness weight (mass-care screening, shelter ops) applied to the same acute infectious-disease composite as Health Metrics, mirroring the WEM regional aggregator'
-            }] if discipline == 'em' else []),
             {
                 'name': 'Active Shooter',
                 'weight': weights['active_shooter'],
@@ -1809,20 +1674,7 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
                 'aggregation': 'EVR framework (incidence rate × land cover × climate × seasonal)'
             }
         ],
-        'supplementary_domains': [
-            {
-                'name': 'Utilities',
-                'final_score': round(float(utilities_category_score), 4),
-                'sub_components': {
-                    'electrical_outage': round(float(electrical_risk), 4),
-                    'utilities_disruption': round(float(utilities_risk), 4),
-                    'supply_chain': round(float(supply_chain_risk), 4),
-                    'fuel_shortage': round(float(fuel_shortage_risk), 4)
-                },
-                'data_sources': ['Census ACS 2022 (static)', 'CDC SVI housing/socioeconomic themes (annual cache)', 'County characteristics (static)'],
-                'not_in_phrat': True
-            }
-        ],
+        'supplementary_domains': [],
         'weighted_sum': round(float(weighted_sum), 6),
         'total_risk_score': (
             round(float(total_risk_score), 4)
@@ -1922,7 +1774,6 @@ def get_historical_risk_data(jurisdiction_id: str, start_year: int = 2020, end_y
         'health_risk': round(float(current_risk.get('health_risk', 0.5)), 2),
         'active_shooter_risk': round(float(current_risk.get('active_shooter_risk', 0.5)), 2),
         'extreme_heat_risk': round(float(current_risk.get('extreme_heat_risk', 0.5)), 2),
-        'utilities_risk': round(float(current_risk.get('utilities_risk', 0.5)), 2)
     }
     
     return [data_point]

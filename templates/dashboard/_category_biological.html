@@ -70,15 +70,7 @@
                        surveillance flags above remain visible in EM mode so EM
                        users still see outbreak awareness. See
                        utils/strategic_baseline.py. #}
-                    {% if active_discipline != 'em' %}
                     {% include 'dashboard/_strategic_baseline_panel.html' ignore missing %}
-                    {% endif %}
-                    {# EM mode: hide the per-disease activity breakdown table.
-                       The composite tile + active surveillance flags above are
-                       enough for EM situational awareness; the dense per-metric
-                       table is PH-flavored detail. PH mode renders the full
-                       table as before. #}
-                    {% if active_discipline != 'em' %}
                     {% call col.section('infectious-disease-activity', 'Disease Activity Breakdown', open=false) %}
                     <div class="table-responsive">
                         <table class="table table-sm">
@@ -159,14 +151,6 @@
                         </small>
                     </div>
                     {% endcall %}
-                    {% endif %}{# end EM-hide of disease-activity table #}
-                    {% if active_discipline == 'em' %}
-                    <div class="mt-2">
-                        <small class="text-muted">
-                            Streamlined for Emergency Management. Composite score and active surveillance flags shown; per-disease activity breakdown and Strategic Preparedness Baseline are visible in Public Health mode.
-                        </small>
-                    </div>
-                    {% endif %}
                 </div>
             </div>
         </div>

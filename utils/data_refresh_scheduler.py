@@ -58,9 +58,14 @@ def _build_default_scheduler_config() -> Dict[str, Any]:
       closest approximation to "first Monday of Jan/Apr/Jul/Oct".
     """
     from utils.source_registry import CANONICAL_SOURCES
+    from utils.snapshots import is_snapshot_source
 
     data_sources: Dict[str, Any] = {}
     for canonical_id, spec in CANONICAL_SOURCES.items():
+        # Yearly sources are frozen in dated snapshot files and refreshed
+        # by hand with scripts/refresh_snapshot.py, not by the scheduler.
+        if is_snapshot_source(canonical_id):
+            continue
         data_sources[canonical_id] = {
             "description": spec.description,
             "refresh_interval_hours": spec.refresh_interval_hours,
@@ -216,6 +221,13 @@ def load_scheduler_config() -> Dict[str, Any]:
         if key not in sources:
             sources[key] = spec
             added.append(key)
+
+    # Snapshot-managed yearly sources are never scheduled (see
+    # utils/snapshots.py); drop them if an older config still lists them.
+    from utils.snapshots import is_snapshot_source
+    for key in [k for k in sources if is_snapshot_source(k)]:
+        sources.pop(key, None)
+        migration_notes.append(f"{key} retired from scheduler (now a dated snapshot)")
 
     if migration_notes or added:
         try:

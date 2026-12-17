@@ -1,0 +1,451 @@
+{
+ "kind": "kv",
+ "meta": {
+  "dataset_version": "CHR 2025 analytic data (analytic_data2025_v3.csv), Wisconsin",
+  "display_name": "County Health Rankings",
+  "downloaded": "2026-12-16",
+  "exported_from": "CARA database cache via scripts/refresh_snapshot.py",
+  "publisher": "County Health Rankings and Roadmaps (UW PHI)",
+  "record_count": 1,
+  "refresh_function": "utils.data_source_refresher.refresh_all_county_health_rankings",
+  "release_cadence": "Yearly (March)",
+  "source_id": "chr",
+  "source_url": "https://www.countyhealthrankings.org/"
+ },
+ "records": {
+  "health_metrics_chr_wi_2025": {
+   "Adams": {
+    "flu_vax": 24.0,
+    "mental_health_days": 5.53,
+    "mhp_per_100k": 74.6,
+    "pc_per_100k": 9.6
+   },
+   "Ashland": {
+    "flu_vax": 53.0,
+    "mental_health_days": 5.69,
+    "mhp_per_100k": 410.5,
+    "pc_per_100k": 173.8
+   },
+   "Barron": {
+    "flu_vax": 33.0,
+    "mental_health_days": 5.54,
+    "mhp_per_100k": 102.5,
+    "pc_per_100k": 100.6
+   },
+   "Bayfield": {
+    "flu_vax": 52.0,
+    "mental_health_days": 5.58,
+    "mhp_per_100k": 238.5,
+    "pc_per_100k": 42.9
+   },
+   "Brown": {
+    "flu_vax": 56.0,
+    "mental_health_days": 5.06,
+    "mhp_per_100k": 262.0,
+    "pc_per_100k": 69.4
+   },
+   "Buffalo": {
+    "flu_vax": 40.0,
+    "mental_health_days": 5.64,
+    "mhp_per_100k": 14.9,
+    "pc_per_100k": 22.6
+   },
+   "Burnett": {
+    "flu_vax": 25.0,
+    "mental_health_days": 5.52,
+    "mhp_per_100k": 111.2,
+    "pc_per_100k": 17.9
+   },
+   "Calumet": {
+    "flu_vax": 53.0,
+    "mental_health_days": 5.09,
+    "mhp_per_100k": 33.8,
+    "pc_per_100k": 15.2
+   },
+   "Chippewa": {
+    "flu_vax": 52.0,
+    "mental_health_days": 5.32,
+    "mhp_per_100k": 101.5,
+    "pc_per_100k": 71.8
+   },
+   "Clark": {
+    "flu_vax": 29.0,
+    "mental_health_days": 5.59,
+    "mhp_per_100k": 63.3,
+    "pc_per_100k": 20.1
+   },
+   "Columbia": {
+    "flu_vax": 53.0,
+    "mental_health_days": 5.68,
+    "mhp_per_100k": 142.9,
+    "pc_per_100k": 39.3
+   },
+   "Crawford": {
+    "flu_vax": 41.0,
+    "mental_health_days": 5.68,
+    "mhp_per_100k": 119.2,
+    "pc_per_100k": 74.7
+   },
+   "Dane": {
+    "flu_vax": 69.0,
+    "mental_health_days": 5.13,
+    "mhp_per_100k": 508.0,
+    "pc_per_100k": 128.0
+   },
+   "Dodge": {
+    "flu_vax": 54.0,
+    "mental_health_days": 5.19,
+    "mhp_per_100k": 134.9,
+    "pc_per_100k": 57.1
+   },
+   "Door": {
+    "flu_vax": 32.0,
+    "mental_health_days": 5.07,
+    "mhp_per_100k": 127.6,
+    "pc_per_100k": 69.1
+   },
+   "Douglas": {
+    "flu_vax": 48.0,
+    "mental_health_days": 5.55,
+    "mhp_per_100k": 183.0,
+    "pc_per_100k": 24.9
+   },
+   "Dunn": {
+    "flu_vax": 53.0,
+    "mental_health_days": 5.64,
+    "mhp_per_100k": 227.1,
+    "pc_per_100k": 74.6
+   },
+   "Eau Claire": {
+    "flu_vax": 58.0,
+    "mental_health_days": 5.54,
+    "mhp_per_100k": 411.5,
+    "pc_per_100k": 141.8
+   },
+   "Florence": {
+    "flu_vax": 34.0,
+    "mental_health_days": 5.4,
+    "mhp_per_100k": 21.4,
+    "pc_per_100k": 65.3
+   },
+   "Fond du Lac": {
+    "flu_vax": 56.0,
+    "mental_health_days": 5.41,
+    "mhp_per_100k": 176.0,
+    "pc_per_100k": 47.9
+   },
+   "Forest": {
+    "flu_vax": 29.0,
+    "mental_health_days": 5.82,
+    "mhp_per_100k": 171.6,
+    "pc_per_100k": null
+   },
+   "Grant": {
+    "flu_vax": 42.0,
+    "mental_health_days": 5.35,
+    "mhp_per_100k": 177.0,
+    "pc_per_100k": 42.2
+   },
+   "Green": {
+    "flu_vax": 58.0,
+    "mental_health_days": 5.4,
+    "mhp_per_100k": 151.6,
+    "pc_per_100k": 73.0
+   },
+   "Green Lake": {
+    "flu_vax": 53.0,
+    "mental_health_days": 5.68,
+    "mhp_per_100k": 103.4,
+    "pc_per_100k": 83.2
+   },
+   "Iowa": {
+    "flu_vax": 46.0,
+    "mental_health_days": 5.33,
+    "mhp_per_100k": 79.3,
+    "pc_per_100k": 50.5
+   },
+   "Iron": {
+    "flu_vax": 33.0,
+    "mental_health_days": 5.39,
+    "mhp_per_100k": 160.6,
+    "pc_per_100k": 16.2
+   },
+   "Jackson": {
+    "flu_vax": 49.0,
+    "mental_health_days": 5.68,
+    "mhp_per_100k": 172.6,
+    "pc_per_100k": 90.0
+   },
+   "Jefferson": {
+    "flu_vax": 54.0,
+    "mental_health_days": 5.41,
+    "mhp_per_100k": 119.0,
+    "pc_per_100k": 38.8
+   },
+   "Juneau": {
+    "flu_vax": 29.0,
+    "mental_health_days": 5.75,
+    "mhp_per_100k": 221.9,
+    "pc_per_100k": 74.6
+   },
+   "Kenosha": {
+    "flu_vax": 54.0,
+    "mental_health_days": 5.77,
+    "mhp_per_100k": 176.7,
+    "pc_per_100k": 49.2
+   },
+   "Kewaunee": {
+    "flu_vax": 37.0,
+    "mental_health_days": 5.48,
+    "mhp_per_100k": 87.0,
+    "pc_per_100k": 53.5
+   },
+   "La Crosse": {
+    "flu_vax": 63.0,
+    "mental_health_days": 5.09,
+    "mhp_per_100k": 392.6,
+    "pc_per_100k": 139.5
+   },
+   "Lafayette": {
+    "flu_vax": 40.0,
+    "mental_health_days": 5.44,
+    "mhp_per_100k": 188.8,
+    "pc_per_100k": 23.8
+   },
+   "Langlade": {
+    "flu_vax": 33.0,
+    "mental_health_days": 5.58,
+    "mhp_per_100k": 113.4,
+    "pc_per_100k": 82.0
+   },
+   "Lincoln": {
+    "flu_vax": 46.0,
+    "mental_health_days": 5.7,
+    "mhp_per_100k": 70.4,
+    "pc_per_100k": 49.1
+   },
+   "Manitowoc": {
+    "flu_vax": 57.0,
+    "mental_health_days": 4.92,
+    "mhp_per_100k": 147.5,
+    "pc_per_100k": 46.6
+   },
+   "Marathon": {
+    "flu_vax": 52.0,
+    "mental_health_days": 5.24,
+    "mhp_per_100k": 243.1,
+    "pc_per_100k": 94.4
+   },
+   "Marinette": {
+    "flu_vax": 36.0,
+    "mental_health_days": 5.76,
+    "mhp_per_100k": 161.5,
+    "pc_per_100k": 57.3
+   },
+   "Marquette": {
+    "flu_vax": 46.0,
+    "mental_health_days": 5.7,
+    "mhp_per_100k": 82.1,
+    "pc_per_100k": 19.0
+   },
+   "Menominee": {
+    "flu_vax": 53.0,
+    "mental_health_days": 6.26,
+    "mhp_per_100k": 331.3,
+    "pc_per_100k": 93.3
+   },
+   "Milwaukee": {
+    "flu_vax": 53.0,
+    "mental_health_days": 5.68,
+    "mhp_per_100k": 390.4,
+    "pc_per_100k": 77.0
+   },
+   "Monroe": {
+    "flu_vax": 42.0,
+    "mental_health_days": 5.2,
+    "mhp_per_100k": 251.3,
+    "pc_per_100k": 62.8
+   },
+   "Oconto": {
+    "flu_vax": 33.0,
+    "mental_health_days": 5.25,
+    "mhp_per_100k": 52.8,
+    "pc_per_100k": 30.5
+   },
+   "Oneida": {
+    "flu_vax": 46.0,
+    "mental_health_days": 5.49,
+    "mhp_per_100k": 295.6,
+    "pc_per_100k": 70.6
+   },
+   "Outagamie": {
+    "flu_vax": 56.0,
+    "mental_health_days": 5.61,
+    "mhp_per_100k": 295.0,
+    "pc_per_100k": 90.3
+   },
+   "Ozaukee": {
+    "flu_vax": 60.0,
+    "mental_health_days": 4.94,
+    "mhp_per_100k": 307.1,
+    "pc_per_100k": 150.3
+   },
+   "Pepin": {
+    "flu_vax": 46.0,
+    "mental_health_days": 5.34,
+    "mhp_per_100k": 26.9,
+    "pc_per_100k": 67.9
+   },
+   "Pierce": {
+    "flu_vax": 53.0,
+    "mental_health_days": 5.12,
+    "mhp_per_100k": 81.3,
+    "pc_per_100k": 37.6
+   },
+   "Polk": {
+    "flu_vax": 22.0,
+    "mental_health_days": 5.19,
+    "mhp_per_100k": 216.3,
+    "pc_per_100k": 79.2
+   },
+   "Portage": {
+    "flu_vax": 56.0,
+    "mental_health_days": 5.39,
+    "mhp_per_100k": 166.1,
+    "pc_per_100k": 45.4
+   },
+   "Price": {
+    "flu_vax": 25.0,
+    "mental_health_days": 5.5,
+    "mhp_per_100k": 99.3,
+    "pc_per_100k": 14.2
+   },
+   "Racine": {
+    "flu_vax": 55.0,
+    "mental_health_days": 5.42,
+    "mhp_per_100k": 176.0,
+    "pc_per_100k": 43.2
+   },
+   "Richland": {
+    "flu_vax": 49.0,
+    "mental_health_days": 5.41,
+    "mhp_per_100k": 151.2,
+    "pc_per_100k": 75.5
+   },
+   "Rock": {
+    "flu_vax": 55.0,
+    "mental_health_days": 5.16,
+    "mhp_per_100k": 228.3,
+    "pc_per_100k": 51.1
+   },
+   "Rusk": {
+    "flu_vax": 24.0,
+    "mental_health_days": 5.56,
+    "mhp_per_100k": 70.7,
+    "pc_per_100k": 49.6
+   },
+   "Sauk": {
+    "flu_vax": 51.0,
+    "mental_health_days": 5.38,
+    "mhp_per_100k": 201.8,
+    "pc_per_100k": 100.5
+   },
+   "Sawyer": {
+    "flu_vax": 37.0,
+    "mental_health_days": 5.71,
+    "mhp_per_100k": 323.4,
+    "pc_per_100k": 76.5
+   },
+   "Shawano": {
+    "flu_vax": 38.0,
+    "mental_health_days": 5.85,
+    "mhp_per_100k": 177.6,
+    "pc_per_100k": 53.8
+   },
+   "Sheboygan": {
+    "flu_vax": 59.0,
+    "mental_health_days": 5.13,
+    "mhp_per_100k": 180.9,
+    "pc_per_100k": 61.1
+   },
+   "St. Croix": {
+    "flu_vax": 51.0,
+    "mental_health_days": 5.21,
+    "mhp_per_100k": 189.1,
+    "pc_per_100k": 52.6
+   },
+   "Taylor": {
+    "flu_vax": 22.0,
+    "mental_health_days": 5.23,
+    "mhp_per_100k": 124.6,
+    "pc_per_100k": 25.1
+   },
+   "Trempealeau": {
+    "flu_vax": 43.0,
+    "mental_health_days": 5.31,
+    "mhp_per_100k": 58.3,
+    "pc_per_100k": 26.0
+   },
+   "Vernon": {
+    "flu_vax": 36.0,
+    "mental_health_days": 5.52,
+    "mhp_per_100k": 173.2,
+    "pc_per_100k": 103.5
+   },
+   "Vilas": {
+    "flu_vax": 43.0,
+    "mental_health_days": 5.38,
+    "mhp_per_100k": 104.7,
+    "pc_per_100k": 72.3
+   },
+   "Walworth": {
+    "flu_vax": 57.0,
+    "mental_health_days": 5.07,
+    "mhp_per_100k": 149.3,
+    "pc_per_100k": 43.1
+   },
+   "Washburn": {
+    "flu_vax": 30.0,
+    "mental_health_days": 5.51,
+    "mhp_per_100k": 147.7,
+    "pc_per_100k": 95.5
+   },
+   "Washington": {
+    "flu_vax": 59.0,
+    "mental_health_days": 4.99,
+    "mhp_per_100k": 148.4,
+    "pc_per_100k": 58.3
+   },
+   "Waukesha": {
+    "flu_vax": 60.0,
+    "mental_health_days": 4.37,
+    "mhp_per_100k": 314.6,
+    "pc_per_100k": 140.2
+   },
+   "Waupaca": {
+    "flu_vax": 46.0,
+    "mental_health_days": 5.3,
+    "mhp_per_100k": 107.0,
+    "pc_per_100k": 58.2
+   },
+   "Waushara": {
+    "flu_vax": 48.0,
+    "mental_health_days": 5.52,
+    "mhp_per_100k": 156.4,
+    "pc_per_100k": 28.2
+   },
+   "Winnebago": {
+    "flu_vax": 56.0,
+    "mental_health_days": 5.56,
+    "mhp_per_100k": 299.3,
+    "pc_per_100k": 78.7
+   },
+   "Wood": {
+    "flu_vax": 39.0,
+    "mental_health_days": 5.36,
+    "mhp_per_100k": 198.8,
+    "pc_per_100k": 137.7
+   }
+  }
+ }
+}

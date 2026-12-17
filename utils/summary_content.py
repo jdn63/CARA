@@ -79,24 +79,14 @@ def _load_content() -> Dict[str, Any]:
         return {}
 
 
-def _normalize_discipline(discipline: Optional[str]) -> str:
-    if discipline == "em":
-        return "em"
-    return "public_health"
-
-
 def _safe_dict(value: Any) -> Dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
-def get_summary_page_meta(discipline: Optional[str]) -> Dict[str, str]:
+def get_summary_page_meta() -> Dict[str, str]:
     """Return page-level copy: purpose statement, scale note, draft banner."""
-    discipline = _normalize_discipline(discipline)
     page = _safe_dict(_load_content().get("page"))
-    if discipline == "em":
-        purpose = page.get("purpose_em") or page.get("purpose_public_health")
-    else:
-        purpose = page.get("purpose_public_health") or page.get("purpose_em")
+    purpose = page.get("purpose_public_health")
     return {
         "purpose": str(purpose).strip() if purpose else _FALLBACK_PAGE["purpose"],
         "scale_note": str(page.get("scale_note") or _FALLBACK_PAGE["scale_note"]).strip(),
@@ -104,8 +94,8 @@ def get_summary_page_meta(discipline: Optional[str]) -> Dict[str, str]:
     }
 
 
-def _resolve_domain_content(domain: str, discipline: str) -> Dict[str, Any]:
-    """Merge shared defaults with the discipline override block for a domain."""
+def _resolve_domain_content(domain: str) -> Dict[str, Any]:
+    """Merge shared defaults with the Public Health block for a domain."""
     domains = _safe_dict(_load_content().get("domains"))
     block = _safe_dict(domains.get(domain))
 
@@ -116,7 +106,7 @@ def _resolve_domain_content(domain: str, discipline: str) -> Dict[str, Any]:
     impacts = block.get("impacts")
     populations = block.get("populations")
 
-    override = _safe_dict(block.get(discipline))
+    override = _safe_dict(block.get("public_health"))
     if override.get("why"):
         why = override.get("why")
     if override.get("impacts"):
@@ -144,56 +134,17 @@ def _level_for(score: float) -> Dict[str, str]:
     return {"level": "Low", "badge": "success"}
 
 
-# Domains excluded from the EM top-risk ranking (v30.1, August 2026).
-# CARA's EM view is a long-term strategic planning lens rather than an
-# acute surveillance tracker, so the acute disease domains never rank in
-# the EM top-risk cards regardless of score. Their dashboard tiles and
-# detail panels remain fully visible; this only affects the ranked
-# Summary cards. 'health' is the key both the county display-score map
-# and the regional score map use for the acute infectious-disease
-# composite signal.
-EM_TOP_RISK_EXCLUDED_DOMAINS = frozenset({"health", "vector_borne_disease"})
-
-
 def build_top_risk_cards(
     scores: Dict[str, Any],
-    discipline: Optional[str],
     limit: int = 5,
     risk_data: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
-    """Rank the supplied domain scores and return plain-language risk cards.
-
-    Args:
-        scores: mapping of domain_key -> numeric score (0-1). Non-numeric
-            or null entries are ignored.
-        discipline: 'public_health' or 'em' (anything else is treated as
-            public health). Under 'em', domains in
-            EM_TOP_RISK_EXCLUDED_DOMAINS (infectious disease and
-            vector-borne disease) are skipped from the ranking entirely:
-            no weight setting can guarantee a score-ranked list stays
-            free of them, so the strategic-planning exclusion is explicit
-            here.
-        limit: how many top-ranked hazards to return.
-        risk_data: optional full jurisdiction or aggregated region risk_data
-            dict. When supplied, each card is enriched with locally derived
-            `drivers` (why it ranks here) and `local_populations` (groups the
-            local data flags as most exposed). Read-only; never changes a
-            score. When omitted, cards carry authored copy only.
-
-    Returns:
-        A list (highest score first) of template-ready dicts:
-            {key, label, score, score_2dp, score_pct, level, badge,
-             why, impacts, populations, note, drivers, local_populations}
-    """
-    discipline = _normalize_discipline(discipline)
-
+    """Rank the supplied domain scores and return plain-language risk cards."""
     ranked = []
     for key, raw in (scores or {}).items():
         if isinstance(raw, bool):
             continue
         if not isinstance(raw, (int, float)):
-            continue
-        if discipline == "em" and key in EM_TOP_RISK_EXCLUDED_DOMAINS:
             continue
         ranked.append((key, float(raw)))
 
@@ -201,7 +152,7 @@ def build_top_risk_cards(
 
     cards: List[Dict[str, Any]] = []
     for key, score in ranked[: max(0, limit)]:
-        content = _resolve_domain_content(key, discipline)
+        content = _resolve_domain_content(key)
         level = _level_for(score)
         drivers: List[str] = []
         local_populations: List[str] = []

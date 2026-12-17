@@ -86,31 +86,6 @@ class TestJurisdictionPrintSummary:
         assert _DASHBOARD_MARKER in body
 
 
-class TestEmCountyPrintSummary:
-    """/em-print-summary/<county_slug> -- Emergency Management county audience."""
-
-    URL = "/em-print-summary/adams"
-
-    def test_renders_real_summary(self, client):
-        resp, body = _body(client, self.URL)
-        _assert_real_summary(resp, body, self.URL)
-
-    def test_five_risk_cards(self, client):
-        _, body = _body(client, self.URL)
-        _assert_five_cards(body, self.URL)
-
-    def test_draft_banner_present(self, client):
-        _, body = _body(client, self.URL)
-        _assert_draft_banner(body, self.URL)
-
-    def test_cta_includes_action_plan(self, client):
-        _, body = _body(client, self.URL)
-        assert _ACTION_PLAN_MARKER in body, (
-            f"{self.URL} (EM county) should offer the Action Plan link"
-        )
-        assert _DASHBOARD_MARKER in body
-
-
 class TestHercRegionPrintSummary:
     """/herc-print-summary/<id> -- HERC region audience (Dashboard-only CTA)."""
 
@@ -133,32 +108,4 @@ class TestHercRegionPrintSummary:
         assert _DASHBOARD_MARKER in body
         assert _ACTION_PLAN_MARKER not in body, (
             f"{self.URL} (HERC region) must NOT offer an Action Plan link"
-        )
-
-
-class TestWemRegionPrintSummary:
-    """/wem-print-summary/<slug> -- WEM region audience (Dashboard-only CTA).
-
-    WEM region ids are slugs (e.g. "southeast", "northwest"), not numbers.
-    """
-
-    URL = "/wem-print-summary/southeast"
-
-    def test_renders_real_summary(self, client):
-        resp, body = _body(client, self.URL)
-        _assert_real_summary(resp, body, self.URL)
-
-    def test_five_risk_cards(self, client):
-        _, body = _body(client, self.URL)
-        _assert_five_cards(body, self.URL)
-
-    def test_draft_banner_present(self, client):
-        _, body = _body(client, self.URL)
-        _assert_draft_banner(body, self.URL)
-
-    def test_cta_is_dashboard_only(self, client):
-        _, body = _body(client, self.URL)
-        assert _DASHBOARD_MARKER in body
-        assert _ACTION_PLAN_MARKER not in body, (
-            f"{self.URL} (WEM region) must NOT offer an Action Plan link"
         )

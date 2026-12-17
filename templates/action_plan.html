@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="row mb-4">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2>{% if active_discipline == 'em' %}Preparedness and Mitigation Action Plan{% else %}Preparedness Action Plan{% endif %}</h2>
+                <h2>Preparedness Action Plan</h2>
                 <div class="btn-group">
                     <a href="/dashboard/{{ risk_data.jurisdiction_id }}" class="btn btn-primary">
                         Next: View Full Dashboard
@@ -40,32 +40,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 </button>
             </div>
 
-            {# Task #9: all domains now use the YAML-driven, source-cited,
-               discipline-tailored Action Plan content layer. EM mode shows
-               a draft banner because the EM-tailored content across all
-               domains is pending SME work-group review; PH mode shows a
-               quiet footnote because PH content is more mature but the
-               newly added source links are also pending review. Both link
-               to a feedback contact. #}
-            {% if active_discipline == 'em' %}
-            <div class="alert alert-warning mt-3 mb-0" role="alert">
-                <strong>Draft, pending expert review.</strong>
-                Emergency Management guidance now covers all domains
-                with researched, sourced preparedness and mitigation
-                activities aligned to FEMA Hazard Mitigation Plan
-                elements, FEMA Core Capabilities, and CISA Cybersecurity
-                Performance Goals as appropriate. All-domain EM content
-                is pending review by the project work group.
-                <a href="mailto:{{ action_plan_feedback_email }}?subject=CARA%20EM%20Action%20Plan%20Feedback%20({{ risk_data.location|urlencode }})" class="alert-link">Send feedback</a>
-                to help shape what ships next.
-            </div>
-            {% else %}
             <p class="small text-muted fst-italic mt-3 mb-0">
                 Source links across all domains are pending review by
                 the project work group.
                 <a href="mailto:{{ action_plan_feedback_email }}?subject=CARA%20PH%20Action%20Plan%20Feedback%20({{ risk_data.location|urlencode }})">Send feedback on sources or activities.</a>
             </p>
-            {% endif %}
         </div>
     </div>
 
@@ -75,15 +54,6 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="card">
                 <div class="card-body">
                     <h3 class="card-title">Executive Summary</h3>
-                    {% if active_discipline == 'em' %}
-                    <p>Based on the strategic risk assessment for {{ risk_data.location }}, this action plan provides structured guidance for your county emergency management agency's annual all-hazards preparedness and mitigation planning. Actions focus on emergency management roles including hazard mitigation, response coordination, continuity of operations, public warning, and community resilience. The plan aligns with FEMA Hazard Mitigation Plan elements, FEMA Core Capabilities, and CISA Cybersecurity Performance Goals as appropriate, and is intended to inform updates to your jurisdiction's hazard mitigation plan and emergency operations plan.</p>
-
-                    <div class="alert alert-primary small mb-3">
-                        <strong>Planning Mode:</strong> Actions prioritized for annual strategic planning using the Emergency Management weighting profile, which emphasizes natural-hazard exposure and infrastructure impact. All activities reflect county emergency management agency roles and responsibilities under the National Response Framework and Wisconsin Emergency Management coordination.
-                    </div>
-
-                    <h4 class="mt-3">Hazards Needing Attention</h4>
-                    {% else %}
                     <p>Based on the strategic risk assessment for {{ risk_data.location }}, this action plan provides structured guidance for your health department's annual public health preparedness planning. Actions focus on public health and human services roles including mass care, behavioral health, disease surveillance, health communications, medical countermeasure dispensing, and community health resilience. The plan aligns with CDC Public Health Emergency Preparedness and Response (PHEP) capability standards and supports Project Public Health Ready (PPHR) criteria.</p>
 
                     <div class="alert alert-primary small mb-3">
@@ -91,7 +61,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
 
                     <h4 class="mt-3">Areas Needing Attention</h4>
-                    {% endif %}
                     <table class="table table-sm table-bordered">
                         <thead class="table-light">
                             <tr>
@@ -130,15 +99,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         </tbody>
                     </table>
                     
-                    {% if active_discipline == 'em' %}
-                    <div class="alert alert-info mt-3">
-                        <strong>Readiness Level Guide:</strong> The table above shows your county's hazards ordered by readiness level under the Emergency Management weighting profile. The relative impact bars provide a visual indicator of where mitigation and preparedness development is needed to help focus resource allocation, hazard mitigation plan updates, and grant prioritization. This comprehensive view includes all identified hazards to support more effective all-hazards planning.
-                    </div>
-                    {% else %}
                     <div class="alert alert-info mt-3">
                         <strong>Readiness Level Guide:</strong> The table above shows your jurisdiction's risk areas ordered by readiness level. The relative impact bars provide a visual indicator of where preparedness development is needed to help focus resource allocation. This comprehensive view includes all identified risks to support more effective planning.
                     </div>
-                    {% endif %}
                 </div>
             </div>
         </div>
@@ -181,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 {% endfor %}
                             </ul>
                             {% else %}
-                            <h5>{% if active_discipline == 'em' %}FEMA Core Capabilities{% else %}PHEP Capabilities{% endif %}</h5>
+                            <h5>PHEP Capabilities</h5>
                             <ul>
                                 <li>Community Preparedness</li>
                                 <li>Emergency Public Information and Warning</li>
@@ -233,17 +196,10 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="row mt-4">
         <div class="col-12">
             <div class="alert alert-warning mt-2 small">
-                {% if active_discipline == 'em' %}
-                This action plan was generated using CARA (Comprehensive Automated Risk Assessment) <strong>v2.5</strong>, developed as a research project at Georgetown University in collaboration with Wisconsin health departments. Action items align with FEMA Hazard Mitigation Plan (HMP) elements, FEMA Core Capabilities, and CISA Cross-Sector Cybersecurity Performance Goals (CPGs). While this platform uses official data sources, users should verify critical information with their authoritative sources when making major decisions.
-                <div class="mt-2">
-                    <strong>Research Tool Notice:</strong> This platform is designed for strategic planning support and educational purposes. All recommendations should be validated through established emergency management planning protocols and local expertise before implementation.
-                </div>
-                {% else %}
                 This action plan was generated using CARA (Comprehensive Automated Risk Assessment) <strong>v2.5</strong>, developed as a research project at Georgetown University in collaboration with Wisconsin health departments. Action items align with CDC Public Health Emergency Preparedness and Response (PHEP) capability standards (October 2018) and support NACCHO Project Public Health Ready (PPHR) criteria. While this platform uses official data sources, users should verify critical information with their authoritative sources when making major decisions.
                 <div class="mt-2">
                     <strong>Research Tool Notice:</strong> This platform is designed for strategic planning support and educational purposes. All recommendations should be validated through established public health preparedness protocols and local expertise before implementation.
                 </div>
-                {% endif %}
             </div>
         </div>
     </div>

@@ -74,7 +74,6 @@ def export_all_data():
                 air_quality_risk = risk_data.get('air_quality_risk', 0.2)
                 dam_failure_risk = risk_data.get('dam_failure_risk', 0.1)
                 vbd_risk = risk_data.get('vector_borne_disease_risk', 0.1)
-                utilities_risk = risk_data.get('utilities', {}).get('overall', 0.2)
 
                 total_score = float(risk_data.get('total_risk_score', 0))
                 risk_level = _classify_risk_level(total_score)
@@ -93,7 +92,6 @@ def export_all_data():
                     'air_quality_risk': round(float(air_quality_risk or 0), 4),
                     'dam_failure_risk': round(float(dam_failure_risk or 0), 4),
                     'vector_borne_disease_risk': round(float(vbd_risk or 0), 4),
-                    'utilities_risk': round(float(utilities_risk or 0), 4),
                     'flood_risk': round(float(natural_hazards.get('flood', 0) if isinstance(natural_hazards, dict) else 0), 4),
                     'tornado_risk': round(float(natural_hazards.get('tornado', 0) if isinstance(natural_hazards, dict) else 0), 4),
                     'winter_storm_risk': round(float(natural_hazards.get('winter_storm', 0) if isinstance(natural_hazards, dict) else 0), 4),
@@ -310,8 +308,7 @@ def get_export_fields():
             'extreme_heat_risk': 'Heat-related health risk score',
             'air_quality_risk': 'Air pollution and quality risk',
             'dam_failure_risk': 'Dam failure risk score (EVR framework, WI DNR / NID inventory)',
-            'vector_borne_disease_risk': 'Vector-borne disease risk (Lyme + West Nile Virus, WI DHS surveillance)',
-            'utilities_risk': 'Critical infrastructure risk (supplementary — not in PHRAT)'
+            'vector_borne_disease_risk': 'Vector-borne disease risk (Lyme + West Nile Virus, WI DHS surveillance)'
         },
         'natural_hazard_subtypes': {
             'flood_risk': 'Flood EVR score — NRI 30%, storm events 20%, storm property damage 10%, water proximity 15%, terrain 5%, precipitation 5%, observed precip trend 5%; urban stormwater factor applied to SE WI counties',

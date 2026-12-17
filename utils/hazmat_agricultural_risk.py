@@ -102,7 +102,7 @@ def _exposure_score(county_name: str) -> Dict[str, Any]:
     }
 
 
-def _vulnerability_score(county_name: str, discipline: str) -> Dict[str, Any]:
+def _vulnerability_score(county_name: str) -> Dict[str, Any]:
     svi = get_svi_data(county_name) or {}
     socioeconomic = float(svi.get("socioeconomic", 0.5) or 0.5)
     housing_transport = float(svi.get("housing_transportation", 0.5) or 0.5)
@@ -118,23 +118,14 @@ def _vulnerability_score(county_name: str, discipline: str) -> Dict[str, Any]:
     # exposed farmworker households, fewer drift-buffer ordinances).
     rural_factor = min(1.0, max(0.0, 1.0 - (population / 300000.0)))
 
-    if discipline == "em":
-        vulnerability = (
-            rural_factor * 0.30
-            + housing_transport * 0.25
-            + minority * 0.20  # migrant farmworker household proxy
-            + socioeconomic * 0.15
-            + household * 0.10
-        )
-    else:
-        vulnerability = (
-            minority * 0.25       # farmworker / migrant household proxy
-            + socioeconomic * 0.20
-            + rural_factor * 0.20
-            + housing_transport * 0.15
-            + household * 0.10
-            + (1.0 - float(svi.get("overall", 0.5) or 0.5)) * 0.10
-        )
+    vulnerability = (
+        minority * 0.25       # farmworker / migrant household proxy
+        + socioeconomic * 0.20
+        + rural_factor * 0.20
+        + housing_transport * 0.15
+        + household * 0.10
+        + (1.0 - float(svi.get("overall", 0.5) or 0.5)) * 0.10
+    )
 
     return {
         "score": min(1.0, max(0.0, vulnerability)),
@@ -159,11 +150,11 @@ def _resilience_score(county_name: str) -> Dict[str, Any]:
 
 
 def calculate_hazmat_agricultural_risk(
-    county_name: str, discipline: str = "public_health"
+    county_name: str
 ) -> Dict[str, Any]:
     """Return the hazmat-agricultural EVR risk for the given county."""
     exposure = _exposure_score(county_name)
-    vulnerability = _vulnerability_score(county_name, discipline)
+    vulnerability = _vulnerability_score(county_name)
     resilience = _resilience_score(county_name)
 
     try:

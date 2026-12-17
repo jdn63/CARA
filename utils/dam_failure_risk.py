@@ -386,7 +386,7 @@ def _get_statewide_max_dams(county_name: str) -> int:
     return inventory.get('statewide_summary', {}).get('max_county_dam_count', 25)
 
 
-def calculate_dam_failure_risk(county_name: str, discipline: str = 'public_health') -> Dict[str, Any]:
+def calculate_dam_failure_risk(county_name: str) -> Dict[str, Any]:
     original_name = county_name
     if _is_tribal(county_name):
         county_name = _resolve_tribal_county(county_name)
@@ -421,48 +421,24 @@ def calculate_dam_failure_risk(county_name: str, discipline: str = 'public_healt
     downstream_result = _compute_downstream_population_exposure(county_name, census, dam_data)
     downstream_pop_exposure = downstream_result['pct_exposed']
 
-    if discipline == 'em':
-        infrastructure_density = census['pop_density_factor']
-        rural_isolation = max(0.0, min(1.0, 1.0 - census['pop_density_factor']))
-        vulnerability_score = min(1.0, (
-            (downstream_pop_exposure * 0.35) +
-            (svi['housing_transportation'] * 0.20) +
-            (svi['socioeconomic'] * 0.10) +
-            (infrastructure_density * 0.15) +
-            (rural_isolation * 0.10) +
-            (census['elderly_factor'] * 0.10)
-        ))
+    vulnerability_score = min(1.0, (
+        (downstream_pop_exposure * 0.30) +
+        (svi['socioeconomic'] * 0.20) +
+        (svi['household_composition'] * 0.15) +
+        (svi['housing_transportation'] * 0.15) +
+        (census['elderly_factor'] * 0.10) +
+        (svi['minority_status'] * 0.10)
+    ))
 
-        # EM dam-failure resilience: FEMA NRI Community Resilience (HVRI
-        # BRIC) plus a real per-dam credit for Emergency Action Plans (NID
-        # 'has_eap' field).  The former inverse-SVI base double-counted SVI
-        # themes already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
-        if dam_data.get('has_eap', False):
-            resilience_raw += 0.10
-        resilience_raw = max(0.1, min(0.9, resilience_raw))
-    else:
-        vulnerability_score = min(1.0, (
-            (downstream_pop_exposure * 0.30) +
-            (svi['socioeconomic'] * 0.20) +
-            (svi['household_composition'] * 0.15) +
-            (svi['housing_transportation'] * 0.15) +
-            (census['elderly_factor'] * 0.10) +
-            (svi['minority_status'] * 0.10)
-        ))
+    # Dam-failure resilience: FEMA NRI Community Resilience (HVRI
+    # BRIC) plus a real per-dam credit for Emergency Action Plans (NID
+    # 'has_eap' field).
+    resilience_raw = get_community_resilience(county_name)
 
-        # PH dam-failure resilience: FEMA NRI Community Resilience (HVRI
-        # BRIC) plus a real per-dam credit for Emergency Action Plans (NID
-        # 'has_eap' field).  The former inverse-SVI base double-counted SVI
-        # themes already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
+    if dam_data.get('has_eap', False):
+        resilience_raw += 0.15
 
-        if dam_data.get('has_eap', False):
-            resilience_raw += 0.15
-
-        resilience_raw = max(0.1, min(0.9, resilience_raw))
+    resilience_raw = max(0.1, min(0.9, resilience_raw))
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,

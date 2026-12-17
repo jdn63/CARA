@@ -98,10 +98,10 @@ def test_shipped_file_parses_to_expected_shape():
     )
 
 
-def test_page_block_has_authored_purpose_for_both_disciplines():
+def test_page_block_has_authored_purpose():
     data = _load_raw()
     page = data.get("page", {})
-    for key in ("purpose_public_health", "purpose_em", "scale_note", "draft_banner"):
+    for key in ("purpose_public_health", "scale_note", "draft_banner"):
         value = page.get(key)
         assert isinstance(value, str) and value.strip(), (
             f"page.{key} is missing or empty in the shipped Summary content."
@@ -109,107 +109,73 @@ def test_page_block_has_authored_purpose_for_both_disciplines():
 
 
 @pytest.mark.parametrize("domain", EXPECTED_DOMAINS)
-@pytest.mark.parametrize("discipline", sc.VALID_DISCIPLINES)
-def test_every_surfaced_domain_has_authored_copy(domain, discipline):
-    """Each surfaced domain must resolve to non-empty why/impacts/populations.
-
-    Goes through the same `_resolve_domain_content` the request path uses,
-    so a dropped shared default (with no discipline override to cover it)
-    fails here naming the exact domain and discipline.
-    """
-    content = sc._resolve_domain_content(domain, discipline)
+def test_every_surfaced_domain_has_authored_copy(domain):
+    """Each surfaced domain must resolve to non-empty why/impacts/populations."""
+    content = sc._resolve_domain_content(domain)
 
     assert content["why"], (
-        f"Missing authored 'why' for domain '{domain}' in discipline "
-        f"'{discipline}' (shipped Summary content)."
+        f"Missing authored 'why' for domain '{domain}' (shipped Summary content)."
     )
     assert content["impacts"], (
-        f"Missing authored 'impacts' for domain '{domain}' in discipline "
-        f"'{discipline}' (shipped Summary content)."
+        f"Missing authored 'impacts' for domain '{domain}' (shipped Summary content)."
     )
     assert content["populations"], (
-        f"Missing authored 'populations' for domain '{domain}' in discipline "
-        f"'{discipline}' (shipped Summary content)."
+        f"Missing authored 'populations' for domain '{domain}' (shipped Summary content)."
     )
 
 
 @pytest.mark.parametrize("domain", EXPECTED_DOMAINS)
-@pytest.mark.parametrize("discipline", sc.VALID_DISCIPLINES)
-def test_every_surfaced_domain_copy_is_substantive(domain, discipline):
-    """Authored copy must be real prose, not a one-character stub.
-
-    A non-empty check (see test_every_surfaced_domain_has_authored_copy)
-    passes for a value like "x" or "TBD". This raises the bar: the `why`
-    and `impacts` must each clear a minimum length, and each domain must
-    name at least two affected population groups, in BOTH disciplines.
-    """
-    content = sc._resolve_domain_content(domain, discipline)
+def test_every_surfaced_domain_copy_is_substantive(domain):
+    """Authored copy must be real prose, not a one-character stub."""
+    content = sc._resolve_domain_content(domain)
 
     why = content["why"]
     assert len(why) >= _MIN_PROSE_CHARS, (
-        f"'why' for domain '{domain}' in discipline '{discipline}' is too "
-        f"short to be real copy ({len(why)} chars, need >= {_MIN_PROSE_CHARS}): "
-        f"{why!r}"
+        f"'why' for domain '{domain}' is too short ({len(why)} chars, need >= {_MIN_PROSE_CHARS}): {why!r}"
     )
 
     impacts = content["impacts"]
     assert len(impacts) >= _MIN_PROSE_CHARS, (
-        f"'impacts' for domain '{domain}' in discipline '{discipline}' is too "
-        f"short to be real copy ({len(impacts)} chars, need >= "
-        f"{_MIN_PROSE_CHARS}): {impacts!r}"
+        f"'impacts' for domain '{domain}' is too short ({len(impacts)} chars, need >= {_MIN_PROSE_CHARS}): {impacts!r}"
     )
 
     populations = content["populations"]
     assert len(populations) >= _MIN_POPULATIONS, (
-        f"'populations' for domain '{domain}' in discipline '{discipline}' "
-        f"has only {len(populations)} entry/entries, need >= "
-        f"{_MIN_POPULATIONS}: {populations!r}"
+        f"'populations' for domain '{domain}' has only {len(populations)} entry/entries, need >= {_MIN_POPULATIONS}: {populations!r}"
     )
     for i, entry in enumerate(populations):
         assert len(entry) >= _MIN_POPULATION_ENTRY_CHARS, (
-            f"populations[{i}] for domain '{domain}' in discipline "
-            f"'{discipline}' is too short to be real copy ({len(entry)} "
-            f"chars, need >= {_MIN_POPULATION_ENTRY_CHARS}): {entry!r}"
+            f"populations[{i}] for domain '{domain}' is too short ({len(entry)} chars, need >= {_MIN_POPULATION_ENTRY_CHARS}): {entry!r}"
         )
 
 
 @pytest.mark.parametrize("domain", EXPECTED_DOMAINS)
-@pytest.mark.parametrize("discipline", sc.VALID_DISCIPLINES)
-def test_no_placeholder_markers_in_resolved_domain_copy(domain, discipline):
-    """Resolved domain copy must not contain placeholder/filler markers.
-
-    Goes through `_resolve_domain_content` (the request path) so a marker
-    in either a shared default or a discipline override is caught and the
-    failure names the exact domain, discipline, and field.
-    """
-    content = sc._resolve_domain_content(domain, discipline)
+def test_no_placeholder_markers_in_resolved_domain_copy(domain):
+    """Resolved domain copy must not contain placeholder/filler markers."""
+    content = sc._resolve_domain_content(domain)
 
     for field in ("label", "why", "impacts", "note"):
         value = content.get(field) or ""
         marker = _find_placeholder(value)
         assert marker is None, (
-            f"Placeholder marker '{marker}' found in '{field}' for domain "
-            f"'{domain}' in discipline '{discipline}': {value!r}"
+            f"Placeholder marker '{marker}' found in '{field}' for domain '{domain}': {value!r}"
         )
 
     for i, entry in enumerate(content["populations"]):
         marker = _find_placeholder(entry)
         assert marker is None, (
-            f"Placeholder marker '{marker}' found in populations[{i}] for "
-            f"domain '{domain}' in discipline '{discipline}': {entry!r}"
+            f"Placeholder marker '{marker}' found in populations[{i}] for domain '{domain}': {entry!r}"
         )
 
 
-@pytest.mark.parametrize("discipline", sc.VALID_DISCIPLINES)
-def test_no_placeholder_markers_in_page_block(discipline):
+def test_no_placeholder_markers_in_page_block():
     """Page-level copy (purpose, scale note, draft banner) must be real."""
-    meta = sc.get_summary_page_meta(discipline)
+    meta = sc.get_summary_page_meta()
     for key in ("purpose", "scale_note", "draft_banner"):
         value = meta.get(key) or ""
         marker = _find_placeholder(value)
         assert marker is None, (
-            f"Placeholder marker '{marker}' found in page '{key}' for "
-            f"discipline '{discipline}': {value!r}"
+            f"Placeholder marker '{marker}' found in page '{key}': {value!r}"
         )
 
 

@@ -1,11 +1,5 @@
 {
   "data_sources": {
-    "svi": {
-      "description": "County-level SVI percentiles (annual)",
-      "refresh_interval_hours": 8760,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_cdc_svi"
-    },
     "nri": {
       "description": "Annual county-level natural hazard risk indices",
       "refresh_interval_hours": 8760,
@@ -48,29 +42,11 @@
       "module": "utils.data_source_refresher",
       "function": "refresh_all_openfema_hma"
     },
-    "storm_events": {
-      "description": "Bulk historical severe weather events (weekly refresh)",
-      "refresh_interval_hours": 168,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_noaa_storm_events"
-    },
-    "dam_inventory": {
-      "description": "Wisconsin dams with hazard classifications (weekly refresh)",
-      "refresh_interval_hours": 168,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_nid_dam_inventory"
-    },
     "vbd": {
       "description": "County-level Lyme and WNV incidence (weekly CSV refresh)",
       "refresh_interval_hours": 168,
       "module": "utils.vbd_data_fetcher",
       "function": "refresh_all_dhs_vbd_surveillance"
-    },
-    "hvi": {
-      "description": "Block-group HVI aggregated to county (quarterly)",
-      "refresh_interval_hours": 2160,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_wi_dhs_hvi"
     },
     "nssp": {
       "description": "Weekly percent of ED visits for flu/COVID/RSV (Fridays)",
@@ -90,30 +66,6 @@
       "module": "utils.data_source_refresher",
       "function": "refresh_all_cdc_nhsn_hospital"
     },
-    "places_copd": {
-      "description": "Model-based BRFSS COPD prevalence per county (annual)",
-      "refresh_interval_hours": 8760,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_cdc_places_copd"
-    },
-    "places_mhlth": {
-      "description": "Model-based BRFSS frequent mental distress per county (annual)",
-      "refresh_interval_hours": 8760,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_cdc_places_mhlth"
-    },
-    "mmr": {
-      "description": "County MMR (1) coverage for 24-month olds (annual)",
-      "refresh_interval_hours": 720,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_wi_dhs_mmr"
-    },
-    "chr": {
-      "description": "Annual BRFSS-based county health metrics (March release)",
-      "refresh_interval_hours": 8760,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_county_health_rankings"
-    },
     "nndss_enteric": {
       "description": "Weekly NNDSS counts for enteric/waterborne diseases + Legionellosis",
       "refresh_interval_hours": 168,
@@ -125,24 +77,6 @@
       "refresh_interval_hours": 2160,
       "module": "utils.data_source_refresher",
       "function": "refresh_action_plan_source_verifier"
-    },
-    "epa_sdwis": {
-      "description": "Per-county water system counts and private-well reliance (annual)",
-      "refresh_interval_hours": 8760,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_epa_sdwis"
-    },
-    "census_cbp_fuel": {
-      "description": "Per-county gasoline station density, NAICS 447 (annual)",
-      "refresh_interval_hours": 8760,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_census_cbp_fuel"
-    },
-    "acs_broadband": {
-      "description": "Per-county household broadband subscription share, table B28002 (annual)",
-      "refresh_interval_hours": 8760,
-      "module": "utils.data_source_refresher",
-      "function": "refresh_all_acs_broadband"
     }
   }
 }

@@ -1,7 +1,15 @@
 {
   "clean_round": false,
-  "drift_count": 21,
+  "drift_count": 34,
   "drifted": [
+    {
+      "id": "cdc_phep",
+      "url": "https://www.cdc.gov/readiness/php/phep/index.html"
+    },
+    {
+      "id": "nws_heatrisk",
+      "url": "https://www.wpc.ncep.noaa.gov/heatrisk/"
+    },
     {
       "id": "epa_ehe_guidebook",
       "url": "https://www.epa.gov/heatislands/excessive-heat-events-guidebook"
@@ -35,6 +43,18 @@
       "url": "https://www.nctsn.org/resources/psychological-first-aid-pfa-field-operations-guide-2nd-edition"
     },
     {
+      "id": "cdc_nssp",
+      "url": "https://www.cdc.gov/nssp/index.html"
+    },
+    {
+      "id": "cdc_nndss",
+      "url": "https://www.cdc.gov/nndss/"
+    },
+    {
+      "id": "cdc_cerc",
+      "url": "https://emergency.cdc.gov/cerc/"
+    },
+    {
       "id": "wi_dhs_preparedness",
       "url": "https://www.dhs.wisconsin.gov/preparedness/index.htm"
     },
@@ -47,6 +67,14 @@
       "url": "https://www.dhs.wisconsin.gov/mosquito/index.htm"
     },
     {
+      "id": "cdc_lyme",
+      "url": "https://www.cdc.gov/lyme/index.html"
+    },
+    {
+      "id": "cdc_westnile",
+      "url": "https://www.cdc.gov/west-nile-virus/index.html"
+    },
+    {
       "id": "epa_airnow",
       "url": "https://www.airnow.gov/"
     },
@@ -55,12 +83,36 @@
       "url": "https://www.epa.gov/smoke-ready-toolbox-wildfires"
     },
     {
+      "id": "cdc_carbon_monoxide",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+    },
+    {
+      "id": "cdc_floods_health",
+      "url": "https://www.cdc.gov/floods/about/index.html"
+    },
+    {
+      "id": "cdc_lightning",
+      "url": "https://www.cdc.gov/disasters/lightning/index.html"
+    },
+    {
+      "id": "cdc_violence_prevention",
+      "url": "https://www.cdc.gov/violence-prevention/index.html"
+    },
+    {
       "id": "stop_the_bleed",
       "url": "https://www.stopthebleed.org/"
     },
     {
       "id": "nist_csf_2",
       "url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "alerrt",
+      "url": "https://www.alerrt.org/"
+    },
+    {
+      "id": "noaa_wrn",
+      "url": "https://www.weather.gov/wrn/"
     },
     {
       "id": "nws_stormready",
@@ -90,6 +142,18 @@
   "failed": [
     {
       "error": null,
+      "id": "cdc_brace",
+      "status": 403,
+      "url": "https://www.cdc.gov/climate-health/php/brace/index.html"
+    },
+    {
+      "error": null,
+      "id": "cdc_phep",
+      "status": 403,
+      "url": "https://www.cdc.gov/readiness/php/phep/index.html"
+    },
+    {
+      "error": null,
       "id": "heat_gov",
       "status": 403,
       "url": "https://www.heat.gov/"
@@ -110,7 +174,7 @@
       "error": null,
       "id": "fema_hma_guide_v2_1",
       "status": 403,
-      "url": "https://www.fema.gov/grants/mitigation/hazard-mitigation-assistance-guide"
+      "url": "https://www.fema.gov/grants/mitigation/learn/hazard-mitigation-assistance-guidance"
     },
     {
       "error": null,
@@ -120,51 +184,87 @@
     },
     {
       "error": null,
-      "id": "cdc_han",
-      "status": 404,
-      "url": "https://emergency.cdc.gov/han/"
-    },
-    {
-      "error": "SSLError: HTTPSConnectionPool(host='aspr.hhs.gov', port=443): Max retries exceeded with url: /MRC/Pages/default.aspx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1016)')))",
-      "id": "mrc_program",
-      "status": null,
-      "url": "https://aspr.hhs.gov/MRC/Pages/default.aspx"
+      "id": "cdc_nssp",
+      "status": 403,
+      "url": "https://www.cdc.gov/nssp/index.html"
     },
     {
       "error": null,
-      "id": "wi_dhs_communicable",
+      "id": "cdc_nndss",
       "status": 403,
-      "url": "https://www.dhs.wisconsin.gov/disease/communicable.htm"
+      "url": "https://www.cdc.gov/nndss/"
+    },
+    {
+      "error": null,
+      "id": "cdc_han",
+      "status": 403,
+      "url": "https://www.cdc.gov/han/php/about/index.html"
+    },
+    {
+      "error": null,
+      "id": "cdc_cerc",
+      "status": 403,
+      "url": "https://emergency.cdc.gov/cerc/"
+    },
+    {
+      "error": null,
+      "id": "cdc_lyme",
+      "status": 403,
+      "url": "https://www.cdc.gov/lyme/index.html"
+    },
+    {
+      "error": null,
+      "id": "cdc_westnile",
+      "status": 403,
+      "url": "https://www.cdc.gov/west-nile-virus/index.html"
     },
     {
       "error": null,
       "id": "cdc_vector_borne",
-      "status": 404,
+      "status": 403,
       "url": "https://www.cdc.gov/ncezid/dvbd/index.html"
     },
     {
       "error": null,
       "id": "cdc_wildfire_smoke",
-      "status": 404,
-      "url": "https://www.cdc.gov/wildfires/safety/wildfire-smoke-and-your-health.html"
+      "status": 403,
+      "url": "https://www.cdc.gov/wildfires/risk-factors/index.html"
+    },
+    {
+      "error": null,
+      "id": "cdc_carbon_monoxide",
+      "status": 403,
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
     },
     {
       "error": null,
       "id": "cdc_winter_weather",
-      "status": 404,
+      "status": 403,
       "url": "https://www.cdc.gov/disasters/winter/index.html"
     },
     {
       "error": null,
+      "id": "cdc_floods_health",
+      "status": 403,
+      "url": "https://www.cdc.gov/floods/about/index.html"
+    },
+    {
+      "error": null,
       "id": "cdc_tornado_health",
-      "status": 404,
+      "status": 403,
       "url": "https://www.cdc.gov/disasters/tornadoes/index.html"
     },
     {
       "error": null,
-      "id": "samhsa_mass_violence",
-      "status": 404,
-      "url": "https://www.samhsa.gov/mental-health/mass-violence"
+      "id": "cdc_lightning",
+      "status": 403,
+      "url": "https://www.cdc.gov/disasters/lightning/index.html"
+    },
+    {
+      "error": null,
+      "id": "cdc_violence_prevention",
+      "status": 403,
+      "url": "https://www.cdc.gov/violence-prevention/index.html"
     },
     {
       "error": null,
@@ -206,7 +306,7 @@
       "error": null,
       "id": "fema_p_1000",
       "status": 403,
-      "url": "https://www.fema.gov/emergency-managers/risk-management/earthquake/training/p-1000"
+      "url": "https://www.fema.gov/emergency-managers/risk-management/earthquake/training/fema-p-1000"
     },
     {
       "error": null,
@@ -257,24 +357,6 @@
       "url": "https://www.fema.gov/floodplain-management"
     },
     {
-      "error": "SSLError: HTTPSConnectionPool(host='aspr.hhs.gov', port=443): Max retries exceeded with url: /CHEMPACK/Pages/default.aspx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1016)')))",
-      "id": "cdc_chempack",
-      "status": null,
-      "url": "https://aspr.hhs.gov/CHEMPACK/Pages/default.aspx"
-    },
-    {
-      "error": "SSLError: HTTPSConnectionPool(host='aspr.hhs.gov', port=443): Max retries exceeded with url: /SNS/Pages/default.aspx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1016)')))",
-      "id": "cdc_sns",
-      "status": null,
-      "url": "https://aspr.hhs.gov/SNS/Pages/default.aspx"
-    },
-    {
-      "error": "SSLError: HTTPSConnectionPool(host='aspr.hhs.gov', port=443): Max retries exceeded with url: /MCM/Pages/default.aspx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1016)')))",
-      "id": "aspr_mcm",
-      "status": null,
-      "url": "https://aspr.hhs.gov/MCM/Pages/default.aspx"
-    },
-    {
       "error": null,
       "id": "dot_erg",
       "status": 403,
@@ -288,25 +370,21 @@
     },
     {
       "error": null,
+      "id": "niosh_ag",
+      "status": 403,
+      "url": "https://www.cdc.gov/niosh/agriculture/"
+    },
+    {
+      "error": null,
       "id": "fema_debris_management",
       "status": 403,
-      "url": "https://www.fema.gov/sites/default/files/documents/fema_325_public-assistance-debris-management-guide_06-30-2021.pdf"
+      "url": "https://www.fema.gov/sites/default/files/2020-07/fema_325_public-assistance-debris-mgmt-plan_Guide_6-1-2007.pdf"
     }
   ],
-  "failed_count": 34,
-  "last_run_at": "2026-05-22T04:04:29.391139",
-  "last_run_date": "2026-05-22",
-  "link_check": {
-    "bot_challenged": [
-      "heat_gov"
-    ],
-    "checked_at": "2026-07-24T03:25:26.271705+00:00",
-    "failed_count": 0,
-    "link_failed": [],
-    "ok_count": 81,
-    "total": 81
-  },
-  "ok_count": 47,
-  "total_sources": 81,
+  "failed_count": 40,
+  "last_run_at": "2026-09-18T20:44:09.988259",
+  "last_run_date": "2026-09-18",
+  "ok_count": 43,
+  "total_sources": 83,
   "verified_dates_bumped": false
 }

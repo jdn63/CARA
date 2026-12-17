@@ -12,8 +12,6 @@ from datetime import datetime
 from flask import Blueprint, render_template, send_from_directory, request, redirect, url_for, flash
 from utils.data_processor import get_wi_jurisdictions
 from utils.herc_data import get_all_herc_regions
-from utils.wem_data import get_all_wem_regions
-from utils.em_counties import get_wi_counties_for_em
 from utils.api_responses import api_not_found
 from core import db
 
@@ -55,35 +53,42 @@ def index():
         herc_regions = get_all_herc_regions()
         logger.info(f"Loaded {len(herc_regions)} HERC regions")
 
-        logger.info("Fetching WEM regions for index page")
-        try:
-            wem_regions = get_all_wem_regions()
-            logger.info(f"Loaded {len(wem_regions)} WEM regions")
-        except Exception as wem_err:
-            logger.warning(f"Failed to load WEM regions: {wem_err}")
-            wem_regions = []
-
-        # EM county list (72 counties). Always provided; template only
-        # uses it when active_discipline == 'em'.
-        try:
-            em_counties = get_wi_counties_for_em()
-            logger.info(f"Loaded {len(em_counties)} Wisconsin counties for EM picker")
-        except Exception as em_err:
-            logger.warning(f"Failed to load EM counties: {em_err}")
-            em_counties = []
-
         return render_template('index.html',
                               jurisdictions=sorted_jurisdictions,
-                              herc_regions=herc_regions,
-                              wem_regions=wem_regions,
-                              em_counties=em_counties)
+                              herc_regions=herc_regions)
     except Exception as e:
         logger.error(f"Error fetching jurisdictions: {str(e)}")
         return render_template('index.html', 
                               jurisdictions=[],
                               herc_regions=[], 
-                              em_counties=[],
                               error="Failed to load jurisdictions. Please try again later.")
+
+
+# Retired Emergency Management and WEM region routes (v30.3, 2026-12).
+# Redirect old bookmarks cleanly to the home page with a short notice.
+_EM_RETIRED_NOTICE = (
+    "Emergency Management mode has been retired. CARA now uses a single "
+    "Public Health risk assessment across all Wisconsin health departments "
+    "and HERC regions."
+)
+
+
+@public_bp.route('/em-dashboard')
+@public_bp.route('/em-dashboard/')
+@public_bp.route('/em-dashboard/<path:county_slug>')
+@public_bp.route('/em-print-summary/<path:county_slug>')
+@public_bp.route('/wem-dashboard')
+@public_bp.route('/wem-dashboard/')
+@public_bp.route('/wem-dashboard/<path:wem_id>')
+@public_bp.route('/wem-region')
+@public_bp.route('/wem-region/')
+@public_bp.route('/wem-region/<path:wem_id>')
+@public_bp.route('/wem-print-summary/<path:wem_id>')
+@public_bp.route('/em-comparison-export')
+def retired_em_redirect(county_slug=None, wem_id=None):
+    """Redirect retired EM/WEM links to the home page with a notice."""
+    flash(_EM_RETIRED_NOTICE, "info")
+    return redirect(url_for('public.index'))
 
 
 @public_bp.route('/methodology')
@@ -95,6 +100,18 @@ def methodology():
         logger.error(f"Error loading methodology page: {str(e)}")
         return render_template('error.html', 
                            message="An error occurred while loading the methodology page. Please try again.")
+
+
+@public_bp.route('/data-snapshots')
+def data_snapshots():
+    """Display the dated yearly data snapshots inventory and refresh guide"""
+    try:
+        from utils.snapshots import inventory
+        return render_template('data_snapshots.html', snapshot_inventory=inventory())
+    except Exception as e:
+        logger.error(f"Error loading data snapshots page: {str(e)}")
+        return render_template('error.html',
+                           message="An error occurred while loading the data snapshots page. Please try again.")
 
 
 @public_bp.route('/gis-export')

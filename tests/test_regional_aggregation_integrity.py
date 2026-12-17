@@ -126,22 +126,6 @@ class TestMultiCountyJurisdictionCoverage:
         assert get_counties_for_jurisdiction('16') == ['Dane']
         assert get_counties_for_jurisdiction('does-not-exist') == []
 
-    def test_every_wem_county_has_jurisdiction_coverage(self):
-        import json
-        from utils.jurisdiction_mapping_code import get_counties_for_jurisdiction
-        from utils.data_processor import get_wi_jurisdictions
-        covered = set()
-        for j in get_wi_jurisdictions():
-            covered.update(get_counties_for_jurisdiction(j['id']))
-        with open('data/wem/wem_regions.json') as f:
-            regions = json.load(f)
-        for region in regions:
-            missing = set(region['counties']) - covered
-            assert not missing, (
-                f"WEM region {region['id']} counties without any covering "
-                f"jurisdiction: {sorted(missing)}"
-            )
-
     def test_every_herc_county_has_jurisdiction_coverage(self):
         from utils.jurisdiction_mapping_code import get_counties_for_jurisdiction
         from utils.data_processor import get_wi_jurisdictions

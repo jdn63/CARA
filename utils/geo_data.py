@@ -241,14 +241,3 @@ def get_herc_region_boundaries() -> Dict:
     except Exception as e:
         logger.error(f"Error getting HERC region boundaries: {str(e)}")
         return generate_simplified_boundaries('HERC')
-
-def get_wem_region_boundaries() -> Dict:
-    """
-    Get WEM region boundary data for Wisconsin.
-    Returns GeoJSON data for WEM regions.
-    """
-    try:
-        return load_boundary_data('WEM')
-    except Exception as e:
-        logger.error(f"Error getting WEM region boundaries: {str(e)}")
-        return generate_simplified_boundaries('WEM')

@@ -88,6 +88,17 @@ def get_from_persistent_cache(key: str, max_age_days: int = MAX_CACHE_FILE_AGE) 
     Returns:
         The cached value, or None if not found or expired.
     """
+    # Yearly inputs live in dated snapshot files committed to the project
+    # (utils/snapshots.py). A snapshot owns its keys and never expires
+    # here; its age is surfaced by the freshness badges instead.
+    try:
+        from utils.snapshots import lookup_kv
+        found, value = lookup_kv(key)
+        if found:
+            return value
+    except Exception as e:
+        logger.error(f"Snapshot lookup failed for key '{key}': {e}")
+
     session = _get_db_session()
     if session is None:
         # No app/DB context (e.g. a stand-alone script). Use the file cache.

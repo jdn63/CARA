@@ -179,7 +179,7 @@ def _exposure_score(county_name: str) -> Dict[str, Any]:
     }
 
 
-def _vulnerability_score(county_name: str, discipline: str) -> Dict[str, Any]:
+def _vulnerability_score(county_name: str) -> Dict[str, Any]:
     svi = get_svi_data(county_name) or {}
     socioeconomic = float(svi.get("socioeconomic", 0.5) or 0.5)
     housing_transport = float(svi.get("housing_transportation", 0.5) or 0.5)
@@ -196,29 +196,15 @@ def _vulnerability_score(county_name: str, discipline: str) -> Dict[str, Any]:
     elderly_factor = min(1.0, max(0.05, (elderly_pct - 10.0) / 25.0))
     pop_density_factor = min(1.0, population / 300000.0)  # urbanization proxy
 
-    if discipline == "em":
-        # Infrastructure-leaning: housing/transport corridor exposure and
-        # population density dominate consequence size for a fixed-site
-        # release plume.
-        vulnerability = (
-            housing_transport * 0.35
-            + pop_density_factor * 0.25
-            + socioeconomic * 0.15
-            + minority * 0.10
-            + household * 0.10
-            + elderly_factor * 0.05
-        )
-    else:
-        # Public Health-leaning: emphasizes population sensitivity and
-        # access-to-care barriers (socioeconomic + minority status).
-        vulnerability = (
-            socioeconomic * 0.25
-            + housing_transport * 0.20
-            + elderly_factor * 0.15
-            + household * 0.15
-            + minority * 0.15
-            + pop_density_factor * 0.10
-        )
+    # Population sensitivity and access-to-care barriers.
+    vulnerability = (
+        socioeconomic * 0.25
+        + housing_transport * 0.20
+        + elderly_factor * 0.15
+        + household * 0.15
+        + minority * 0.15
+        + pop_density_factor * 0.10
+    )
 
     return {
         "score": min(1.0, vulnerability),
@@ -249,11 +235,11 @@ def _resilience_score(county_name: str) -> Dict[str, Any]:
 
 
 def calculate_hazmat_industrial_risk(
-    county_name: str, discipline: str = "public_health"
+    county_name: str
 ) -> Dict[str, Any]:
     """Return the hazmat-industrial EVR risk for the given county."""
     exposure = _exposure_score(county_name)
-    vulnerability = _vulnerability_score(county_name, discipline)
+    vulnerability = _vulnerability_score(county_name)
     resilience = _resilience_score(county_name)
 
     try:

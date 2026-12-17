@@ -184,17 +184,6 @@ def create_app(config_overrides=None):
     # Register blueprints with routes (routes moved from app.py to blueprints)
     register_blueprints(app)
 
-    # Discipline context processor: injects active_discipline + discipline_label
-    # into every template. URL ?discipline=em pins the choice for the session.
-    @app.context_processor
-    def _inject_discipline():
-        try:
-            from utils.discipline import get_active_discipline, discipline_label
-            d = get_active_discipline()
-            return {'active_discipline': d, 'discipline_label': discipline_label(d)}
-        except Exception:
-            return {'active_discipline': 'public_health', 'discipline_label': 'Public Health'}
-    
     # Only start background services (scheduler, export worker) on the first
     # gunicorn worker to avoid duplicate schedulers and excess DB connections.
     # In development (no GUNICORN_WORKER_ID set) or on worker 1, start services.
@@ -379,8 +368,6 @@ def register_blueprints(app):
     from routes.dashboard import dashboard_bp
     from routes.api import api_bp
     from routes.herc import herc_bp
-    from routes.wem import wem_bp
-    from routes.em import em_bp
     from routes.gis_export import gis_export_bp
     
     # Register all blueprints with the app
@@ -388,8 +375,6 @@ def register_blueprints(app):
     app.register_blueprint(dashboard_bp)   # Routes: /dashboard/*, /print-summary/*, etc.
     app.register_blueprint(api_bp)         # Routes: /api/*
     app.register_blueprint(herc_bp)        # Routes: /herc-dashboard/*, /herc-kp-hva-export/*
-    app.register_blueprint(wem_bp)         # Routes: /wem-dashboard/*, /wem-print-summary/* (EM discipline)
-    app.register_blueprint(em_bp)          # Routes: /em-dashboard/<county_slug>, /em-print-summary/<county_slug>
     app.register_blueprint(gis_export_bp)  # Routes: /api/gis/*, GIS export functionality
 
     # Proxy /__mockup/ to the Vite mockup sandbox dev server (port 3001).

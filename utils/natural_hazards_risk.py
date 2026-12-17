@@ -285,21 +285,6 @@ TRIBAL_KEYWORDS = ['Ho-Chunk', 'HoChunk', 'Menominee', 'Oneida', 'Lac du Flambea
                    'Bad River', 'Red Cliff', 'Potawatomi', 'St. Croix', 'Sokaogon',
                    'Lac Courte Oreilles']
 
-NORTHERN_TREE_COUNTIES = ['Bayfield', 'Ashland', 'Iron', 'Vilas', 'Forest',
-                          'Florence', 'Marinette', 'Oconto', 'Langlade']
-
-
-def _calculate_em_resilience(svi: Dict[str, float], census: Dict[str, float],
-                             county_name: str) -> float:
-    # Resilience is sourced from the FEMA NRI Community Resilience score
-    # (HVRI BRIC index), a published capacity measure distinct from SVI.
-    # Earlier versions derived this from inverse SVI socioeconomic and
-    # housing scores, but those same SVI themes also raise the
-    # Vulnerability term, so the one signal amplified risk twice in
-    # Risk = E x V x (1.5 - R) (external review finding, resolved).
-    # The svi and census arguments are retained for signature stability.
-    return get_community_resilience(county_name)
-
 
 def _resolve_tribal_county(county_name: str) -> str:
     for tribal_name, mapped in TRIBAL_COUNTY_MAPPING.items():
@@ -430,7 +415,7 @@ def get_census_demographics(county_name: str) -> Dict[str, float]:
     }
 
 
-def calculate_enhanced_flood_risk(county_name: str, discipline: str = 'public_health') -> Dict[str, Any]:
+def calculate_enhanced_flood_risk(county_name: str) -> Dict[str, Any]:
     original_name = county_name
     if _is_tribal(county_name):
         county_name = _resolve_tribal_county(county_name)
@@ -529,39 +514,17 @@ def calculate_enhanced_flood_risk(county_name: str, discipline: str = 'public_he
         components_for_weighting, weights, additive_boost=urban_boost
     )
 
-    if discipline == 'em':
-        infrastructure_density = census['pop_density_factor']
-        rural_isolation = max(0.0, min(1.0, 1.0 - census['pop_density_factor']))
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.35) +
-            (svi['socioeconomic'] * 0.10) +
-            (svi['household_composition'] * 0.05) +
-            (svi['minority_status'] * 0.05) +
-            (infrastructure_density * 0.15) +
-            (census['mobile_home_factor'] * 0.10) +
-            (census['elderly_factor'] * 0.05) +
-            (rural_isolation * 0.15)
-        ))
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI proxy that double-counted SVI themes
-        # already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
-    else:
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.30) +
-            (svi['socioeconomic'] * 0.20) +
-            (svi['household_composition'] * 0.15) +
-            (svi['minority_status'] * 0.10) +
-            (census['elderly_factor'] * 0.15) +
-            (census['mobile_home_factor'] * 0.10)
-        ))
+    vulnerability_score = min(1.0, (
+        (svi['housing_transportation'] * 0.30) +
+        (svi['socioeconomic'] * 0.20) +
+        (svi['household_composition'] * 0.15) +
+        (svi['minority_status'] * 0.10) +
+        (census['elderly_factor'] * 0.15) +
+        (census['mobile_home_factor'] * 0.10)
+    ))
 
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI proxy that double-counted SVI themes
-        # already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
+    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
+    resilience_raw = get_community_resilience(county_name)
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -634,7 +597,7 @@ def calculate_enhanced_flood_risk(county_name: str, discipline: str = 'public_he
     }
 
 
-def calculate_enhanced_tornado_risk(county_name: str, discipline: str = 'public_health') -> Dict[str, Any]:
+def calculate_enhanced_tornado_risk(county_name: str) -> Dict[str, Any]:
     original_name = county_name
     if _is_tribal(county_name):
         county_name = _resolve_tribal_county(county_name)
@@ -688,35 +651,18 @@ def calculate_enhanced_tornado_risk(county_name: str, discipline: str = 'public_
         components_for_weighting, weights
     )
 
-    if discipline == 'em':
-        infrastructure_density = census['pop_density_factor']
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.30) +
-            (svi['socioeconomic'] * 0.10) +
-            (svi['household_composition'] * 0.05) +
-            (svi['minority_status'] * 0.05) +
-            (infrastructure_density * 0.15) +
-            (census['mobile_home_factor'] * 0.25) +
-            (census['elderly_factor'] * 0.05) +
-            (census['pop_density_factor'] * 0.05)
-        ))
-        resilience_raw = _calculate_em_resilience(svi, census, county_name)
-    else:
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.25) +
-            (svi['socioeconomic'] * 0.15) +
-            (svi['household_composition'] * 0.10) +
-            (svi['minority_status'] * 0.10) +
-            (census['mobile_home_factor'] * 0.25) +
-            (census['elderly_factor'] * 0.10) +
-            (census['pop_density_factor'] * 0.05)
-        ))
+    vulnerability_score = min(1.0, (
+        (svi['housing_transportation'] * 0.25) +
+        (svi['socioeconomic'] * 0.15) +
+        (svi['household_composition'] * 0.10) +
+        (svi['minority_status'] * 0.10) +
+        (census['mobile_home_factor'] * 0.25) +
+        (census['elderly_factor'] * 0.10) +
+        (census['pop_density_factor'] * 0.05)
+    ))
 
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI proxy that double-counted SVI themes
-        # already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
+    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
+    resilience_raw = get_community_resilience(county_name)
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -793,7 +739,7 @@ def calculate_enhanced_tornado_risk(county_name: str, discipline: str = 'public_
     }
 
 
-def calculate_enhanced_winter_storm_risk(county_name: str, discipline: str = 'public_health') -> Dict[str, Any]:
+def calculate_enhanced_winter_storm_risk(county_name: str) -> Dict[str, Any]:
     original_name = county_name
     if _is_tribal(county_name):
         county_name = _resolve_tribal_county(county_name)
@@ -874,39 +820,19 @@ def calculate_enhanced_winter_storm_risk(county_name: str, discipline: str = 'pu
                           'Shawano', 'Waupaca', 'Clark', 'Marathon']:
         rural_isolation = 0.5
 
-    if discipline == 'em':
-        em_power_grid_vuln = svi['housing_transportation']
-        if county_name in rural_counties or county_name in moderate_grid_counties:
-            em_power_grid_vuln = min(1.0, em_power_grid_vuln + 0.15)
-        em_rural_isolation = max(0.0, min(1.0, 1.0 - census['pop_density_factor']))
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.25) +
-            (svi['socioeconomic'] * 0.05) +
-            (svi['household_composition'] * 0.05) +
-            (svi['minority_status'] * 0.05) +
-            (em_power_grid_vuln * 0.25) +
-            (em_rural_isolation * 0.20) +
-            (census['mobile_home_factor'] * 0.05) +
-            (census['elderly_factor'] * 0.10)
-        ))
-        resilience_raw = _calculate_em_resilience(svi, census, county_name)
-    else:
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.20) +
-            (svi['socioeconomic'] * 0.10) +
-            (svi['household_composition'] * 0.15) +
-            (svi['minority_status'] * 0.05) +
-            (census['elderly_factor'] * 0.20) +
-            (census['mobile_home_factor'] * 0.05) +
-            (power_grid_vuln * 0.15) +
-            (rural_isolation * 0.10)
-        ))
+    vulnerability_score = min(1.0, (
+        (svi['housing_transportation'] * 0.20) +
+        (svi['socioeconomic'] * 0.10) +
+        (svi['household_composition'] * 0.15) +
+        (svi['minority_status'] * 0.05) +
+        (census['elderly_factor'] * 0.20) +
+        (census['mobile_home_factor'] * 0.05) +
+        (power_grid_vuln * 0.15) +
+        (rural_isolation * 0.10)
+    ))
 
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI proxy that double-counted SVI themes
-        # already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
+    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
+    resilience_raw = get_community_resilience(county_name)
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -975,7 +901,7 @@ def calculate_enhanced_winter_storm_risk(county_name: str, discipline: str = 'pu
     }
 
 
-def calculate_enhanced_thunderstorm_risk(county_name: str, discipline: str = 'public_health') -> Dict[str, Any]:
+def calculate_enhanced_thunderstorm_risk(county_name: str) -> Dict[str, Any]:
     original_name = county_name
     if _is_tribal(county_name):
         county_name = _resolve_tribal_county(county_name)
@@ -1048,38 +974,19 @@ def calculate_enhanced_thunderstorm_risk(county_name: str, discipline: str = 'pu
     elif county_name in moderate_tree_counties:
         tree_coverage = 0.6
 
-    if discipline == 'em':
-        infrastructure_density = census['pop_density_factor']
-        em_tree_coverage = 0.4 if county_name in NORTHERN_TREE_COUNTIES else 0.25
-        em_flood_suscept = flood_suscept if flood_suscept != 0.4 else 0.3
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.30) +
-            (svi['socioeconomic'] * 0.05) +
-            (svi['household_composition'] * 0.05) +
-            (svi['minority_status'] * 0.05) +
-            (infrastructure_density * 0.15) +
-            (em_tree_coverage * 0.15) +
-            (em_flood_suscept * 0.15) +
-            (census['mobile_home_factor'] * 0.10)
-        ))
-        resilience_raw = _calculate_em_resilience(svi, census, county_name)
-    else:
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.25) +
-            (svi['socioeconomic'] * 0.10) +
-            (svi['household_composition'] * 0.10) +
-            (svi['minority_status'] * 0.05) +
-            (census['elderly_factor'] * 0.10) +
-            (census['mobile_home_factor'] * 0.10) +
-            (flood_suscept * 0.15) +
-            (tree_coverage * 0.15)
-        ))
+    vulnerability_score = min(1.0, (
+        (svi['housing_transportation'] * 0.25) +
+        (svi['socioeconomic'] * 0.10) +
+        (svi['household_composition'] * 0.10) +
+        (svi['minority_status'] * 0.05) +
+        (census['elderly_factor'] * 0.10) +
+        (census['mobile_home_factor'] * 0.10) +
+        (flood_suscept * 0.15) +
+        (tree_coverage * 0.15)
+    ))
 
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI proxy that double-counted SVI themes
-        # already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
+    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
+    resilience_raw = get_community_resilience(county_name)
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -1139,8 +1046,7 @@ def calculate_enhanced_thunderstorm_risk(county_name: str, discipline: str = 'pu
     }
 
 
-def calculate_enhanced_straight_line_wind_risk(county_name: str,
-                                               discipline: str = 'public_health') -> Dict[str, Any]:
+def calculate_enhanced_straight_line_wind_risk(county_name: str) -> Dict[str, Any]:
     """Damaging non-tornadic convective wind (incl. derechos).
 
     Split from the legacy thunderstorm domain in v28.6. Uses the same
@@ -1225,36 +1131,19 @@ def calculate_enhanced_straight_line_wind_risk(county_name: str,
                           (1.0 - census['pop_density_factor']) * 0.5)
     rural_isolation = max(0.0, 1.0 - census['pop_density_factor'])
 
-    if discipline == 'em':
-        em_tree = 0.4 if county_name in NORTHERN_TREE_COUNTIES else 0.25
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.25) +
-            (svi['socioeconomic'] * 0.05) +
-            (svi['household_composition'] * 0.05) +
-            (svi['minority_status'] * 0.05) +
-            (census['pop_density_factor'] * 0.15) +
-            (em_tree * 0.15) +
-            (census['mobile_home_factor'] * 0.20) +
-            (rural_isolation * 0.10)
-        ))
-        resilience_raw = _calculate_em_resilience(svi, census, county_name)
-    else:
-        vulnerability_score = min(1.0, (
-            (svi['housing_transportation'] * 0.20) +
-            (svi['socioeconomic'] * 0.10) +
-            (svi['household_composition'] * 0.10) +
-            (svi['minority_status'] * 0.05) +
-            (census['mobile_home_factor'] * 0.25) +
-            (tree_coverage * 0.15) +
-            (power_grid_vuln * 0.10) +
-            (rural_isolation * 0.05)
-        ))
+    vulnerability_score = min(1.0, (
+        (svi['housing_transportation'] * 0.20) +
+        (svi['socioeconomic'] * 0.10) +
+        (svi['household_composition'] * 0.10) +
+        (svi['minority_status'] * 0.05) +
+        (census['mobile_home_factor'] * 0.25) +
+        (tree_coverage * 0.15) +
+        (power_grid_vuln * 0.10) +
+        (rural_isolation * 0.05)
+    ))
 
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI proxy that double-counted SVI themes
-        # already present in the Vulnerability term (external review
-        # finding, resolved). See get_community_resilience docstring.
-        resilience_raw = get_community_resilience(county_name)
+    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
+    resilience_raw = get_community_resilience(county_name)
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,

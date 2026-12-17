@@ -56,8 +56,8 @@ def test_hazmat_exposure_uses_real_pipeline_signal():
         from utils.hazmat_industrial_risk import (
             calculate_hazmat_industrial_risk,
         )
-        douglas = calculate_hazmat_industrial_risk("Douglas", "public_health")
-        vilas = calculate_hazmat_industrial_risk("Vilas", "public_health")
+        douglas = calculate_hazmat_industrial_risk("Douglas")
+        vilas = calculate_hazmat_industrial_risk("Vilas")
     for result in (douglas, vilas):
         ef = result["exposure_factors"]
         assert ef["using_real_pipeline"] is True
@@ -96,10 +96,8 @@ def test_hazmat_agricultural_uses_real_census():
         from utils.hazmat_agricultural_risk import (
             calculate_hazmat_agricultural_risk,
         )
-        dane = calculate_hazmat_agricultural_risk("Dane", "public_health")
-        menominee = calculate_hazmat_agricultural_risk(
-            "Menominee", "public_health"
-        )
+        dane = calculate_hazmat_agricultural_risk("Dane")
+        menominee = calculate_hazmat_agricultural_risk("Menominee")
     assert dane["exposure_factors"]["using_real_ag_census"] is True
     assert dane["components"]["exposure"] > 0.9
     # Floor exposure, never a fabricated tier.

@@ -28,7 +28,6 @@ from utils.regional_aggregation import (
     aggregate_detail_blocks,
     build_regional_provenance,
     build_regional_data_quality,
-    UTILITIES_SUBKEYS,
 )
 
 logger = logging.getLogger(__name__)
@@ -45,7 +44,7 @@ _herc_cache_ttl = 3600  # 1 hour in seconds
 # to 2 when the infectious-disease portfolio was trimmed, lowering the
 # strategic-baseline floor that feeds the regional health_metrics domain
 # (parallels the dashboard_full version-key bump in utils/dashboard_warmer.py).
-HERC_METHODOLOGY_VERSION = 8
+HERC_METHODOLOGY_VERSION = 9
 
 # Cache for individual jurisdiction risk data (TTL: 30 minutes)
 _jurisdiction_cache: Dict[str, Dict[str, Any]] = {}
@@ -171,7 +170,7 @@ class HERCRiskAggregator:
             DOMAINS = (
                 'natural_hazards', 'health_metrics', 'active_shooter',
                 'extreme_heat', 'air_quality',
-                'utilities', 'dam_failure', 'vector_borne_disease',
+                'dam_failure', 'vector_borne_disease',
             )
             NH_COMPONENTS = ('flood', 'tornado', 'winter_storm', 'thunderstorm', 'straight_line_wind')
             TEMPORAL_HAZARDS = (
@@ -238,7 +237,6 @@ class HERCRiskAggregator:
                             'active_shooter': risk_data.get('active_shooter_risk'),
                             'extreme_heat': risk_data.get('extreme_heat_risk'),
                             'air_quality': risk_data.get('air_quality_risk'),
-                            'utilities': (risk_data.get('utilities') or {}).get('overall'),
                             'dam_failure': risk_data.get('dam_failure_risk'),
                             'vector_borne_disease': risk_data.get('vector_borne_disease_risk'),
                         }
@@ -312,7 +310,6 @@ class HERCRiskAggregator:
             active_shooter_avg = _two_stage_mean(domain_by_county, 'active_shooter')
             extreme_heat_avg = _two_stage_mean(domain_by_county, 'extreme_heat')
             air_quality_avg = _two_stage_mean(domain_by_county, 'air_quality')
-            utilities_avg = _two_stage_mean(domain_by_county, 'utilities')
             dam_failure_avg = _two_stage_mean(domain_by_county, 'dam_failure')
             vector_borne_disease_avg = _two_stage_mean(domain_by_county, 'vector_borne_disease')
 
@@ -386,7 +383,6 @@ class HERCRiskAggregator:
                 'active_shooter_risk': active_shooter_avg,
                 'extreme_heat_risk': extreme_heat_avg,
                 'air_quality_risk': air_quality_avg,
-                'utilities_risk': utilities_avg,
                 'dam_failure_risk': dam_failure_avg,
                 'vector_borne_disease_risk': vector_borne_disease_avg,
 
@@ -455,12 +451,6 @@ class HERCRiskAggregator:
             # the aggregated domain scores; regional totals are linear, not
             # the per-jurisdiction PHRAT quadratic mean).
             try:
-                utilities_block = aggregated_risk.get('utilities') or {}
-                utilities_sub_scores = {
-                    k: utilities_block[k]
-                    for k in UTILITIES_SUBKEYS
-                    if isinstance(utilities_block.get(k), (int, float))
-                } or None
                 aggregated_risk['score_provenance'] = build_regional_provenance(
                     {
                         'natural_hazards': natural_hazards_avg,
@@ -470,7 +460,6 @@ class HERCRiskAggregator:
                         'air_quality': air_quality_avg,
                         'dam_failure': dam_failure_avg,
                         'vector_borne_disease': vector_borne_disease_avg,
-                        'utilities': utilities_avg,
                     },
                     weights=weights,
                     discipline_label='Public Health',
@@ -483,7 +472,6 @@ class HERCRiskAggregator:
                         'thunderstorm': thunderstorm_avg,
                         'straight_line_wind': straight_line_wind_avg,
                     },
-                    utilities_sub_components=utilities_sub_scores,
                 )
                 # The provenance builder is the single source of truth for the
                 # composite total, so the headline score can never diverge from

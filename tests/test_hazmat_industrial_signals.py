@@ -18,7 +18,7 @@ def _calc(county):
         from utils.hazmat_industrial_risk import (
             calculate_hazmat_industrial_risk,
         )
-        return calculate_hazmat_industrial_risk(county, "public_health")
+        return calculate_hazmat_industrial_risk(county)
 
 
 def test_no_chempack_signal_in_output():

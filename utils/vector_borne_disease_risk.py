@@ -169,7 +169,7 @@ def get_census_demographics(county_name: str) -> Dict[str, float]:
     }
 
 
-def calculate_vector_borne_disease_risk(county_name: str, discipline: str = 'public_health') -> Dict[str, Any]:
+def calculate_vector_borne_disease_risk(county_name: str) -> Dict[str, Any]:
     original_name = county_name
     if _is_tribal(county_name):
         county_name = _resolve_tribal_county(county_name)
@@ -351,38 +351,17 @@ def calculate_vector_borne_disease_risk(county_name: str, discipline: str = 'pub
         (exposure_factors['climate_trend'] * 0.15)
     ))
 
-    if discipline == 'em':
-        vulnerability_score = min(1.0, (
-            (outdoor_workforce_factor * 0.25) +
-            (census['elderly_factor'] * 0.20) +
-            (census['rural_factor'] * 0.20) +
-            (svi['socioeconomic'] * 0.15) +
-            (svi['household_composition'] * 0.10) +
-            (svi['minority_status'] * 0.10)
-        ))
+    vulnerability_score = min(1.0, (
+        (outdoor_workforce_factor * 0.20) +
+        (census['elderly_factor'] * 0.20) +
+        (census['rural_factor'] * 0.15) +
+        (svi['socioeconomic'] * 0.20) +
+        (svi['household_composition'] * 0.15) +
+        (svi['minority_status'] * 0.10)
+    ))
 
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI / inverse-rural proxy that double-counted
-        # signals already present in the Vulnerability term, plus a
-        # hard-coded surveillance-county list not backed by a cited dataset
-        # (external review finding, resolved).
-        resilience_raw = get_community_resilience(county_name)
-    else:
-        vulnerability_score = min(1.0, (
-            (outdoor_workforce_factor * 0.20) +
-            (census['elderly_factor'] * 0.20) +
-            (census['rural_factor'] * 0.15) +
-            (svi['socioeconomic'] * 0.20) +
-            (svi['household_composition'] * 0.15) +
-            (svi['minority_status'] * 0.10)
-        ))
-
-        # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing
-        # the former inverse-SVI / inverse-rural proxy that double-counted
-        # signals already present in the Vulnerability term, plus a
-        # hard-coded well-resourced-county list not backed by a cited
-        # dataset (external review finding, resolved).
-        resilience_raw = get_community_resilience(county_name)
+    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
+    resilience_raw = get_community_resilience(county_name)
 
     # Use the vector_borne_disease health-impact factor (1.2 default), NOT the
     # flood HIF that was used previously by mistake. VBD health consequences

@@ -1,0 +1,1313 @@
+{
+ "kind": "per_county",
+ "meta": {
+  "dataset_version": "NID public feature service, Wisconsin county summaries",
+  "display_name": "USACE NID / WI DNR Dam Inventory",
+  "downloaded": "2026-12-16",
+  "exported_from": "CARA database cache via scripts/refresh_snapshot.py",
+  "publisher": "USACE National Inventory of Dams, with WI DNR dam layer",
+  "record_count": 72,
+  "refresh_function": "utils.data_source_refresher.refresh_all_nid_dam_inventory",
+  "release_cadence": "About once a year",
+  "source_id": "dam_inventory",
+  "source_url": "https://geospatial.sec.usace.army.mil/dls/rest/services/NID/National_Inventory_of_Dams_Public_Service/FeatureServer/0"
+ },
+ "records": {
+  "adams": {
+   "data_source": "NID",
+   "eap_count": 15,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 50,
+   "max_dam_height_ft": 44.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 56,
+   "total_storage_acre_ft": 345028.0,
+   "undetermined_hazard": 0
+  },
+  "ashland": {
+   "data_source": "NID",
+   "eap_count": 5,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 23,
+   "max_dam_height_ft": 57.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 26,
+   "total_storage_acre_ft": 14126.0,
+   "undetermined_hazard": 0
+  },
+  "barron": {
+   "data_source": "NID",
+   "eap_count": 8,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 67,
+   "max_dam_height_ft": 39.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 70,
+   "total_storage_acre_ft": 148780.2,
+   "undetermined_hazard": 0
+  },
+  "bayfield": {
+   "data_source": "NID",
+   "eap_count": 7,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 37,
+   "max_dam_height_ft": 29.0,
+   "significant_hazard": 3,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 41,
+   "total_storage_acre_ft": 64865.0,
+   "undetermined_hazard": 0
+  },
+  "brown": {
+   "data_source": "NID",
+   "eap_count": 5,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 40,
+   "max_dam_height_ft": 40.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 43,
+   "total_storage_acre_ft": 13731.7,
+   "undetermined_hazard": 0
+  },
+  "buffalo": {
+   "data_source": "NID",
+   "eap_count": 9,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 53,
+   "max_dam_height_ft": 42.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 57,
+   "total_storage_acre_ft": 1026565.5,
+   "undetermined_hazard": 0
+  },
+  "burnett": {
+   "data_source": "NID",
+   "eap_count": 20,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 72,
+   "max_dam_height_ft": 45.0,
+   "significant_hazard": 5,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 80,
+   "total_storage_acre_ft": 144590.6,
+   "undetermined_hazard": 0
+  },
+  "calumet": {
+   "data_source": "NID",
+   "eap_count": 4,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 15,
+   "max_dam_height_ft": 18.9,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 19,
+   "total_storage_acre_ft": 993.3,
+   "undetermined_hazard": 0
+  },
+  "chippewa": {
+   "data_source": "NID",
+   "eap_count": 20,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 41,
+   "max_dam_height_ft": 65.0,
+   "significant_hazard": 4,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 49,
+   "total_storage_acre_ft": 298751.6,
+   "undetermined_hazard": 0
+  },
+  "clark": {
+   "data_source": "NID",
+   "eap_count": 10,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 79,
+   "max_dam_height_ft": 28.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 81,
+   "total_storage_acre_ft": 17279.8,
+   "undetermined_hazard": 0
+  },
+  "columbia": {
+   "data_source": "NID",
+   "eap_count": 11,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 57,
+   "max_dam_height_ft": 61.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 62,
+   "total_storage_acre_ft": 47354.2,
+   "undetermined_hazard": 0
+  },
+  "crawford": {
+   "data_source": "NID",
+   "eap_count": 3,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 62,
+   "max_dam_height_ft": 47.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 64,
+   "total_storage_acre_ft": 270839.7,
+   "undetermined_hazard": 0
+  },
+  "dane": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 37,
+   "max_dam_height_ft": 33.5,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 40,
+   "total_storage_acre_ft": 231988.2,
+   "undetermined_hazard": 0
+  },
+  "dodge": {
+   "data_source": "NID",
+   "eap_count": 13,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 58,
+   "max_dam_height_ft": 24.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 62,
+   "total_storage_acre_ft": 138418.2,
+   "undetermined_hazard": 0
+  },
+  "door": {
+   "data_source": "NID",
+   "eap_count": 1,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 16,
+   "max_dam_height_ft": 10.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 16,
+   "total_storage_acre_ft": 8561.2,
+   "undetermined_hazard": 0
+  },
+  "douglas": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 29,
+   "max_dam_height_ft": 20.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 31,
+   "total_storage_acre_ft": 28299.8,
+   "undetermined_hazard": 0
+  },
+  "dunn": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 49,
+   "max_dam_height_ft": 65.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 53,
+   "total_storage_acre_ft": 62754.4,
+   "undetermined_hazard": 0
+  },
+  "eau claire": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 23,
+   "max_dam_height_ft": 44.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 25,
+   "total_storage_acre_ft": 50659.7,
+   "undetermined_hazard": 0
+  },
+  "florence": {
+   "data_source": "NID",
+   "eap_count": 7,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 28,
+   "max_dam_height_ft": 75.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 31,
+   "total_storage_acre_ft": 41805.6,
+   "undetermined_hazard": 0
+  },
+  "fond du lac": {
+   "data_source": "NID",
+   "eap_count": 8,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 50,
+   "max_dam_height_ft": 41.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 52,
+   "total_storage_acre_ft": 16411.7,
+   "undetermined_hazard": 0
+  },
+  "forest": {
+   "data_source": "NID",
+   "eap_count": 4,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 25,
+   "max_dam_height_ft": 14.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 27,
+   "total_storage_acre_ft": 85801.0,
+   "undetermined_hazard": 0
+  },
+  "grant": {
+   "data_source": "NID",
+   "eap_count": 1,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 72,
+   "max_dam_height_ft": 43.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 74,
+   "total_storage_acre_ft": 457077.6,
+   "undetermined_hazard": 0
+  },
+  "green": {
+   "data_source": "NID",
+   "eap_count": 4,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 26,
+   "max_dam_height_ft": 29.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 29,
+   "total_storage_acre_ft": 3256.8,
+   "undetermined_hazard": 0
+  },
+  "green lake": {
+   "data_source": "NID",
+   "eap_count": 5,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 30,
+   "max_dam_height_ft": 22.2,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 34,
+   "total_storage_acre_ft": 66367.6,
+   "undetermined_hazard": 0
+  },
+  "iowa": {
+   "data_source": "NID",
+   "eap_count": 9,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 91,
+   "max_dam_height_ft": 58.4,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 93,
+   "total_storage_acre_ft": 25323.1,
+   "undetermined_hazard": 0
+  },
+  "iron": {
+   "data_source": "NID",
+   "eap_count": 12,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 27,
+   "max_dam_height_ft": 37.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 30,
+   "total_storage_acre_ft": 285806.3,
+   "undetermined_hazard": 0
+  },
+  "jackson": {
+   "data_source": "NID",
+   "eap_count": 18,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 177,
+   "max_dam_height_ft": 58.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 181,
+   "total_storage_acre_ft": 41647.2,
+   "undetermined_hazard": 0
+  },
+  "jefferson": {
+   "data_source": "NID",
+   "eap_count": 10,
+   "has_eap": true,
+   "high_hazard": 5,
+   "low_hazard": 19,
+   "max_dam_height_ft": 25.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 25,
+   "total_storage_acre_ft": 39265.5,
+   "undetermined_hazard": 0
+  },
+  "juneau": {
+   "data_source": "NID",
+   "eap_count": 26,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 112,
+   "max_dam_height_ft": 50.0,
+   "significant_hazard": 6,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 119,
+   "total_storage_acre_ft": 613894.5,
+   "undetermined_hazard": 0
+  },
+  "kenosha": {
+   "data_source": "NID",
+   "eap_count": 4,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 22,
+   "max_dam_height_ft": 21.5,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 26,
+   "total_storage_acre_ft": 7850.0,
+   "undetermined_hazard": 0
+  },
+  "kewaunee": {
+   "data_source": "NID",
+   "eap_count": 1,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 16,
+   "max_dam_height_ft": 28.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 17,
+   "total_storage_acre_ft": 216.5,
+   "undetermined_hazard": 0
+  },
+  "la crosse": {
+   "data_source": "NID",
+   "eap_count": 3,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 97,
+   "max_dam_height_ft": 46.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 100,
+   "total_storage_acre_ft": 114437.5,
+   "undetermined_hazard": 0
+  },
+  "lafayette": {
+   "data_source": "NID",
+   "eap_count": 3,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 49,
+   "max_dam_height_ft": 40.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 52,
+   "total_storage_acre_ft": 8921.3,
+   "undetermined_hazard": 0
+  },
+  "langlade": {
+   "data_source": "NID",
+   "eap_count": 15,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 55,
+   "max_dam_height_ft": 25.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 57,
+   "total_storage_acre_ft": 25643.5,
+   "undetermined_hazard": 0
+  },
+  "lincoln": {
+   "data_source": "NID",
+   "eap_count": 15,
+   "has_eap": true,
+   "high_hazard": 9,
+   "low_hazard": 30,
+   "max_dam_height_ft": 61.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 39,
+   "total_storage_acre_ft": 155625.0,
+   "undetermined_hazard": 0
+  },
+  "manitowoc": {
+   "data_source": "NID",
+   "eap_count": 7,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 36,
+   "max_dam_height_ft": 18.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 37,
+   "total_storage_acre_ft": 10140.9,
+   "undetermined_hazard": 0
+  },
+  "marathon": {
+   "data_source": "NID",
+   "eap_count": 11,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 108,
+   "max_dam_height_ft": 42.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 111,
+   "total_storage_acre_ft": 184206.7,
+   "undetermined_hazard": 0
+  },
+  "marinette": {
+   "data_source": "NID",
+   "eap_count": 19,
+   "has_eap": true,
+   "high_hazard": 10,
+   "low_hazard": 46,
+   "max_dam_height_ft": 99.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 57,
+   "total_storage_acre_ft": 118857.5,
+   "undetermined_hazard": 0
+  },
+  "marquette": {
+   "data_source": "NID",
+   "eap_count": 12,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 33,
+   "max_dam_height_ft": 35.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 37,
+   "total_storage_acre_ft": 67020.2,
+   "undetermined_hazard": 0
+  },
+  "menominee": {
+   "data_source": "NID",
+   "eap_count": 3,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 5,
+   "max_dam_height_ft": 22.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 8,
+   "total_storage_acre_ft": 42702.0,
+   "undetermined_hazard": 0
+  },
+  "milwaukee": {
+   "data_source": "NID",
+   "eap_count": 4,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 15,
+   "max_dam_height_ft": 32.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 16,
+   "total_storage_acre_ft": 1592.1,
+   "undetermined_hazard": 0
+  },
+  "monroe": {
+   "data_source": "NID",
+   "eap_count": 7,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 133,
+   "max_dam_height_ft": 57.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 138,
+   "total_storage_acre_ft": 14233.5,
+   "undetermined_hazard": 0
+  },
+  "oconto": {
+   "data_source": "NID",
+   "eap_count": 9,
+   "has_eap": true,
+   "high_hazard": 5,
+   "low_hazard": 39,
+   "max_dam_height_ft": 44.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 45,
+   "total_storage_acre_ft": 48119.0,
+   "undetermined_hazard": 0
+  },
+  "oneida": {
+   "data_source": "NID",
+   "eap_count": 12,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 41,
+   "max_dam_height_ft": 35.0,
+   "significant_hazard": 4,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 49,
+   "total_storage_acre_ft": 357850.0,
+   "undetermined_hazard": 0
+  },
+  "outagamie": {
+   "data_source": "NID",
+   "eap_count": 14,
+   "has_eap": true,
+   "high_hazard": 9,
+   "low_hazard": 44,
+   "max_dam_height_ft": 30.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 55,
+   "total_storage_acre_ft": 34129.3,
+   "undetermined_hazard": 0
+  },
+  "ozaukee": {
+   "data_source": "NID",
+   "eap_count": 5,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 15,
+   "max_dam_height_ft": 28.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 18,
+   "total_storage_acre_ft": 3035.7,
+   "undetermined_hazard": 0
+  },
+  "pepin": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 57,
+   "max_dam_height_ft": 44.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 58,
+   "total_storage_acre_ft": 990.9,
+   "undetermined_hazard": 0
+  },
+  "pierce": {
+   "data_source": "NID",
+   "eap_count": 4,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 77,
+   "max_dam_height_ft": 122.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 81,
+   "total_storage_acre_ft": 417607.0,
+   "undetermined_hazard": 0
+  },
+  "polk": {
+   "data_source": "NID",
+   "eap_count": 15,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 70,
+   "max_dam_height_ft": 60.0,
+   "significant_hazard": 4,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 77,
+   "total_storage_acre_ft": 89566.4,
+   "undetermined_hazard": 0
+  },
+  "portage": {
+   "data_source": "NID",
+   "eap_count": 10,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 60,
+   "max_dam_height_ft": 37.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 66,
+   "total_storage_acre_ft": 125884.2,
+   "undetermined_hazard": 0
+  },
+  "price": {
+   "data_source": "NID",
+   "eap_count": 26,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 97,
+   "max_dam_height_ft": 29.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 101,
+   "total_storage_acre_ft": 77448.0,
+   "undetermined_hazard": 0
+  },
+  "racine": {
+   "data_source": "NID",
+   "eap_count": 4,
+   "has_eap": true,
+   "high_hazard": 0,
+   "low_hazard": 16,
+   "max_dam_height_ft": 20.0,
+   "significant_hazard": 3,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 19,
+   "total_storage_acre_ft": 22915.4,
+   "undetermined_hazard": 0
+  },
+  "richland": {
+   "data_source": "NID",
+   "eap_count": 15,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 118,
+   "max_dam_height_ft": 47.0,
+   "significant_hazard": 4,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 126,
+   "total_storage_acre_ft": 3614.0,
+   "undetermined_hazard": 0
+  },
+  "rock": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 20,
+   "max_dam_height_ft": 38.3,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 22,
+   "total_storage_acre_ft": 115980.5,
+   "undetermined_hazard": 0
+  },
+  "rusk": {
+   "data_source": "NID",
+   "eap_count": 10,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 36,
+   "max_dam_height_ft": 81.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 40,
+   "total_storage_acre_ft": 97835.0,
+   "undetermined_hazard": 0
+  },
+  "sauk": {
+   "data_source": "NID",
+   "eap_count": 17,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 136,
+   "max_dam_height_ft": 60.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 138,
+   "total_storage_acre_ft": 226166.1,
+   "undetermined_hazard": 0
+  },
+  "sawyer": {
+   "data_source": "NID",
+   "eap_count": 13,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 44,
+   "max_dam_height_ft": 46.0,
+   "significant_hazard": 5,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 52,
+   "total_storage_acre_ft": 506369.3,
+   "undetermined_hazard": 0
+  },
+  "shawano": {
+   "data_source": "NID",
+   "eap_count": 13,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 37,
+   "max_dam_height_ft": 44.0,
+   "significant_hazard": 3,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 41,
+   "total_storage_acre_ft": 15530.9,
+   "undetermined_hazard": 0
+  },
+  "sheboygan": {
+   "data_source": "NID",
+   "eap_count": 5,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 24,
+   "max_dam_height_ft": 18.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 27,
+   "total_storage_acre_ft": 7303.5,
+   "undetermined_hazard": 0
+  },
+  "st. croix": {
+   "data_source": "NID",
+   "eap_count": 13,
+   "has_eap": true,
+   "high_hazard": 8,
+   "low_hazard": 51,
+   "max_dam_height_ft": 64.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 61,
+   "total_storage_acre_ft": 18089.6,
+   "undetermined_hazard": 0
+  },
+  "taylor": {
+   "data_source": "NID",
+   "eap_count": 31,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 84,
+   "max_dam_height_ft": 30.4,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 89,
+   "total_storage_acre_ft": 64536.9,
+   "undetermined_hazard": 0
+  },
+  "trempealeau": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 5,
+   "low_hazard": 97,
+   "max_dam_height_ft": 41.0,
+   "significant_hazard": 6,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 108,
+   "total_storage_acre_ft": 59897.7,
+   "undetermined_hazard": 0
+  },
+  "vernon": {
+   "data_source": "NID",
+   "eap_count": 24,
+   "has_eap": true,
+   "high_hazard": 7,
+   "low_hazard": 101,
+   "max_dam_height_ft": 73.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 110,
+   "total_storage_acre_ft": 219348.4,
+   "undetermined_hazard": 0
+  },
+  "vilas": {
+   "data_source": "NID",
+   "eap_count": 10,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 54,
+   "max_dam_height_ft": 25.0,
+   "significant_hazard": 6,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 62,
+   "total_storage_acre_ft": 233627.4,
+   "undetermined_hazard": 0
+  },
+  "walworth": {
+   "data_source": "NID",
+   "eap_count": 18,
+   "has_eap": true,
+   "high_hazard": 5,
+   "low_hazard": 40,
+   "max_dam_height_ft": 28.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 45,
+   "total_storage_acre_ft": 95981.1,
+   "undetermined_hazard": 0
+  },
+  "washburn": {
+   "data_source": "NID",
+   "eap_count": 11,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 31,
+   "max_dam_height_ft": 36.0,
+   "significant_hazard": 4,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 38,
+   "total_storage_acre_ft": 117307.0,
+   "undetermined_hazard": 0
+  },
+  "washington": {
+   "data_source": "NID",
+   "eap_count": 5,
+   "has_eap": true,
+   "high_hazard": 1,
+   "low_hazard": 55,
+   "max_dam_height_ft": 25.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 57,
+   "total_storage_acre_ft": 12220.0,
+   "undetermined_hazard": 0
+  },
+  "waukesha": {
+   "data_source": "NID",
+   "eap_count": 24,
+   "has_eap": true,
+   "high_hazard": 8,
+   "low_hazard": 60,
+   "max_dam_height_ft": 22.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 70,
+   "total_storage_acre_ft": 89467.3,
+   "undetermined_hazard": 0
+  },
+  "waupaca": {
+   "data_source": "NID",
+   "eap_count": 10,
+   "has_eap": true,
+   "high_hazard": 4,
+   "low_hazard": 54,
+   "max_dam_height_ft": 26.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 60,
+   "total_storage_acre_ft": 13518.9,
+   "undetermined_hazard": 0
+  },
+  "waushara": {
+   "data_source": "NID",
+   "eap_count": 10,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 28,
+   "max_dam_height_ft": 27.0,
+   "significant_hazard": 2,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 33,
+   "total_storage_acre_ft": 9325.9,
+   "undetermined_hazard": 0
+  },
+  "winnebago": {
+   "data_source": "NID",
+   "eap_count": 3,
+   "has_eap": true,
+   "high_hazard": 2,
+   "low_hazard": 20,
+   "max_dam_height_ft": 16.0,
+   "significant_hazard": 0,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 22,
+   "total_storage_acre_ft": 2404717.8,
+   "undetermined_hazard": 0
+  },
+  "wood": {
+   "data_source": "NID",
+   "eap_count": 6,
+   "has_eap": true,
+   "high_hazard": 3,
+   "low_hazard": 97,
+   "max_dam_height_ft": 42.0,
+   "significant_hazard": 1,
+   "statewide_meta": {
+    "api_source": "WI DNR Dam Safety Database (ArcGIS FeatureServer)",
+    "fetch_time": "2026-12-16T22:26:41.726732",
+    "max_county_dam_count": 181,
+    "total_dams_fetched": 4150
+   },
+   "total_dams": 101,
+   "total_storage_acre_ft": 54729.6,
+   "undetermined_hazard": 0
+  }
+ }
+}

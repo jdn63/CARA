@@ -8,7 +8,7 @@
                 <h2 class="h4 mb-0">Comprehensive Automated Risk Assessment</h2>
             </div>
             <div class="card-body">
-                <p class="lead">A risk assessment tool for Wisconsin's public health and emergency management agencies. CARA continuously gathers authoritative federal and state data and turns it into jurisdiction-level scores. This helps local and Tribal practitioners identify, prioritize, and mitigate the most significant risks affecting their communities.</p>
+                <p class="lead">A risk assessment tool for Wisconsin's public health agencies. CARA continuously gathers authoritative federal and state data and turns it into jurisdiction-level scores. This helps local and Tribal practitioners identify, prioritize, and mitigate the most significant risks affecting their communities.</p>
             </div>
         </div>
     </div>
@@ -28,52 +28,20 @@
                 </div>
                 {% endif %}
 
-                {# Discipline-aware tab visibility: HERC tab shows only in PH mode, WEM tab shows only in EM mode. #}
                 <ul class="nav nav-tabs mb-3" id="selectionTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="jurisdiction-tab" data-bs-toggle="tab" data-bs-target="#jurisdiction-content" type="button" role="tab" aria-controls="jurisdiction-content" aria-selected="true">Jurisdiction</button>
                     </li>
-                    {% if active_discipline != 'em' %}
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="herc-tab" data-bs-toggle="tab" data-bs-target="#herc-content" type="button" role="tab" aria-controls="herc-content" aria-selected="false">HERC Regions</button>
                     </li>
-                    {% endif %}
-                    {% if active_discipline == 'em' %}
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="wem-tab" data-bs-toggle="tab" data-bs-target="#wem-content" type="button" role="tab" aria-controls="wem-content" aria-selected="false">WEM Regions</button>
-                    </li>
-                    {% endif %}
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="gis-export-tab" data-bs-toggle="tab" data-bs-target="#gis-export-content" type="button" role="tab" aria-controls="gis-export-content" aria-selected="false">Download Data</button>
                     </li>
                 </ul>
 
                 <div class="tab-content" id="selectionTabsContent">
-                    {# Jurisdiction Selection Tab. In Public Health mode the dropdown lists 84 LHDs and lands on /print-summary/<id> first (Summary -> Action Plan -> Dashboard). In Emergency Management mode the same tab swaps to a 72-county dropdown that lands on /em-print-summary/<county_slug>; EM users think and plan at the county level. #}
                     <div class="tab-pane fade show active" id="jurisdiction-content" role="tabpanel" aria-labelledby="jurisdiction-tab">
-                        {% if active_discipline == 'em' %}
-                        <form id="emCountyForm" action="/em-print-summary/" method="GET">
-                            <div class="mb-3">
-                                <label for="em_county" class="form-label">Select Wisconsin County</label>
-                                <select class="form-select" id="em_county" name="county_slug" required onchange="selectEmCounty(this.value, this.options[this.selectedIndex].text);">
-                                    <option value="">Choose a county...</option>
-                                    {% if em_counties %}
-                                        {% for county in em_counties %}
-                                        <option value="{{ county.id }}">{{ county.name }}</option>
-                                        {% endfor %}
-                                    {% else %}
-                                        <option value="" disabled>No counties available</option>
-                                    {% endif %}
-                                </select>
-                                {% if not em_counties %}
-                                <small class="text-muted">Unable to load counties. Please try again later.</small>
-                                {% endif %}
-                                <div class="form-text mt-2">
-                                    Select from 72 Wisconsin counties. Risk scores use EM weights (infrastructure-focused vulnerability and resilience).
-                                </div>
-                            </div>
-                        </form>
-                        {% else %}
                         <form id="riskAssessmentForm" action="/print-summary/" method="GET">
                             <div class="mb-3">
                                 <label for="jurisdiction" class="form-label">Select Public Health Jurisdiction</label>
@@ -95,11 +63,9 @@
                                 </div>
                             </div>
                         </form>
-                        {% endif %}
                     </div>
                     
-                    {% if active_discipline != 'em' %}
-                    <!-- HERC Selection Tab (Public Health discipline) -->
+                    <!-- HERC Selection Tab -->
                     <div class="tab-pane fade" id="herc-content" role="tabpanel" aria-labelledby="herc-tab">
                         <form id="hercAssessmentForm" action="/herc-print-summary/" method="GET">
                             <div class="mb-3">
@@ -123,32 +89,6 @@
                             </div>
                         </form>
                     </div>
-                    
-                    {% endif %}
-
-                    {% if active_discipline == 'em' %}
-                    <!-- WEM Selection Tab (Emergency Management discipline) -->
-                    <div class="tab-pane fade" id="wem-content" role="tabpanel" aria-labelledby="wem-tab">
-                        <form id="wemAssessmentForm" action="/wem-print-summary/" method="GET">
-                            <div class="mb-3">
-                                <label for="wem_region" class="form-label">Select WEM Region</label>
-                                <select class="form-select" id="wem_region" name="wem_id" required onchange="selectWemRegion(this.value, this.options[this.selectedIndex].text);">
-                                    <option value="">Choose a WEM region...</option>
-                                    {% if wem_regions %}
-                                        {% for region in wem_regions %}
-                                        <option value="{{ region.id }}">{{ region.name }}</option>
-                                        {% endfor %}
-                                    {% else %}
-                                        <option value="" disabled>No WEM regions available</option>
-                                    {% endif %}
-                                </select>
-                                <div class="form-text mt-2">
-                                    Select from 6 Wisconsin Emergency Management regions. Risk scores use EM weights (infrastructure-focused vulnerability and resilience).
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                    {% endif %}
 
                     <!-- GIS Export Tab -->
                     <div class="tab-pane fade" id="gis-export-content" role="tabpanel" aria-labelledby="gis-export-tab">
@@ -168,19 +108,6 @@
                                                 <button id="exportCsvBtn" class="btn btn-success btn-sm">
                                                     <i class="fas fa-download me-1"></i>Export CSV
                                                 </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="card h-100">
-                                            <div class="card-body text-center">
-                                                <i class="fas fa-balance-scale fa-2x text-primary mb-2"></i>
-                                                <h6>PH vs EM Comparison</h6>
-                                                <p class="small">Side-by-side Public Health and Emergency Management risk scores for interagency planning</p>
-                                                <a href="/em-comparison-export" class="btn btn-primary btn-sm" id="emExportBtn" onclick="this.innerHTML='<span class=\'spinner-border spinner-border-sm me-1\'></span>Generating...'; this.classList.add('disabled');">
-                                                    <i class="fas fa-download me-1"></i>Export Excel
-                                                </a>
-                                                <div class="form-text mt-1"><small>First download may take 2-3 minutes while scores are computed</small></div>
                                             </div>
                                         </div>
                                     </div>
@@ -297,24 +224,6 @@
                             
                             // Land on the HERC summary first (Summary -> Dashboard)
                             window.location.href = `/herc-print-summary/${hercId}`;
-                        }
-                    }
-
-                    function selectWemRegion(wemId, wemName) {
-                        if (wemId) {
-                            localStorage.setItem('selectedWemId', wemId);
-                            localStorage.setItem('selectedWemName', wemName);
-                            // Land on the WEM summary first (Summary -> Dashboard)
-                            window.location.href = `/wem-print-summary/${wemId}`;
-                        }
-                    }
-
-                    function selectEmCounty(countySlug, countyName) {
-                        if (countySlug) {
-                            localStorage.setItem('selectedEmCountySlug', countySlug);
-                            localStorage.setItem('selectedEmCountyName', countyName);
-                            // Land on the EM county summary first (Summary -> Action Plan -> Dashboard)
-                            window.location.href = `/em-print-summary/${countySlug}`;
                         }
                     }
                     

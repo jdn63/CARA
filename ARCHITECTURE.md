@@ -54,12 +54,15 @@ Sections:
   disease) with weighted calculations and geographic scaling. Includes
   historical analysis, predictive modeling, and detailed logging of variable
   contributions.
-- Multi-Discipline Support: Public Health and Emergency Management
-  perspectives use the same data sources but different vulnerability and
-  resilience weights (population health outcomes for PH; critical
-  infrastructure impacts for EM). See "Discipline toggle and WEM Regions
-  (Phase 1, 2026-05-20)" below for the active surface, cache-key shape,
-  and Phase 2/3 roadmap.
+- Single Public Health Scoring Method: CARA uses one Public Health scoring
+  method across all 84 local public health agencies and 7 HERC regions.
+  Emergency Management (EM) mode, the EM weight set, WEM regional views,
+  and the PH-vs-EM comparison export were retired in December 2026 (v30.3).
+  In December 2026 (v30.4), 9 unused utility modules, the unscored
+  Utilities supplementary panel, and the predictive/historical endpoints
+  were also retired (old snapshot/historical/predictive links redirect to
+  the matching dashboard), while preserving the seasonal trend visual and
+  the Kaiser Permanente HVA Excel export.
 - Data Integration Layer: scheduler-driven, with all external data
   pre-fetched and stored in the Postgres cache. User requests never make
   external HTTP calls (see Cache-only request path below).
@@ -68,7 +71,7 @@ Sections:
 - Administrative Features: scheduler management, feedback analytics, system
   status monitoring.
 - Data Export: Kaiser Permanente HVA-compatible Excel reports for HERC
-  regions and individual jurisdictions; PH-versus-EM comparison Excel export.
+  regions and individual jurisdictions, plus CSV export.
 
 ### Risk Methodologies
 
@@ -1385,3 +1388,37 @@ stale pre-hazmat-split PH table was corrected in the same pass) and
 discloses the EM top-risk exclusion. Cache invalidation:
 `dashboard_full_v19` -> `dashboard_full_v20` at all warm/read sites;
 HERC composites are untouched (PH weights).
+
+Dated yearly data snapshots and scoring notebook (v30.2, 2026-12)
+
+Yearly-changing data inputs are frozen as dated JSON snapshot files
+committed under `data/snapshots/<source_id>/<YYYY-MM-DD>.json` and read
+by `utils/snapshots.py`. The 11 snapshot-managed sources are `svi`,
+`storm_events`, `dam_inventory`, `places_copd`, `places_mhlth`, `chr`,
+`mmr`, `hvi`, `epa_sdwis`, `census_cbp_fuel`, and `acs_broadband`.
+Each file records `meta` (publisher, dataset version, source URL,
+release cadence, download date, record count), `kind` (`per_county` or
+`kv`), and `records`.
+
+Both `utils/data_cache_manager.get_cached_data()` and
+`utils/persistent_cache.get_from_persistent_cache()` consult
+`utils/snapshots.py` first for snapshot-owned sources and keys,
+returning defensive copies so callers cannot mutate memoized data.
+`utils/data_freshness.get_all_freshness_reports()` scores snapshot-backed
+sources against their snapshot download date using a 400-day window.
+`utils/data_refresh_scheduler.py` excludes snapshot-managed sources from
+`data/config/scheduler_config.json`, keeping background scheduling only
+for daily/weekly live feeds (`airnow`, `nssp`, `nndss`, `nndss_enteric`,
+`nhsn`, `vbd`, `nws_heat`, `fema_declarations`, `fema_hma`,
+`dhs_health`) plus internal maintenance (`herc_risk_cache`, `nri` local
+file freshness check, `action_plan_source_verifier`). Setting
+`CARA_DISABLE_SNAPSHOTS=1` disables the snapshot layer for debugging.
+
+`scripts/refresh_snapshot.py` pulls fresh data with `--fetch` and writes
+a new dated file without deleting prior years. `scripts/score_from_snapshots.py`
+is a readable scoring script that recomputes every Wisconsin
+jurisdiction's domain and overall PHRAT scores from the snapshots and
+verifies exact agreement with `process_risk_data()` (`--verify`,
+tolerance 1e-9). The full data inventory and yearly refresh guide live
+in `docs/DATA_SNAPSHOTS.md` and on `/data-snapshots` (linked from
+`/methodology`). Scores are unchanged by this release.

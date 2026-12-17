@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Data Snapshots and Yearly Refresh Guide - CARA{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+            <h1 class="h3 mb-1">Data Snapshots and Yearly Refresh Guide</h1>
+            <p class="text-muted mb-0">How CARA freezes yearly inputs so every county score can be checked and reproduced.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/methodology" class="btn btn-outline-primary">Back to Methodology</a>
+            <a href="/" class="btn btn-outline-secondary">Home</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Why Yearly Inputs Are Frozen as Snapshots</h2>
+        </div>
+        <div class="card-body">
+            <p>Many of the datasets behind CARA change only once a year or every two years (for example CDC SVI, County Health Rankings, CDC PLACES, Census ACS and CBP tables, WI DHS immunization and heat vulnerability data, EPA SDWIS, USACE dam summaries, and NOAA Storm Events summaries). Storing each yearly release as a dated file in the project means anyone can re-run the scoring script later and get the exact same numbers.</p>
+            <p class="mb-0">Live scheduled refreshes stay active only for sources that genuinely change daily or weekly (EPA AirNow, CDC NSSP, CDC NNDSS, CDC NHSN, WI DHS vector-borne surveillance, NWS heat advisories, and OpenFEMA disaster declarations).</p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Active Dated Snapshots</h2>
+        </div>
+        <div class="card-body">
+            <p>Each file lives under <code>data/snapshots/&lt;source&gt;/&lt;YYYY-MM-DD&gt;.json</code>. CARA automatically reads the newest dated file for each source.</p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Source</th>
+                            <th>Publisher</th>
+                            <th>Dataset Version</th>
+                            <th>Downloaded</th>
+                            <th>Records</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sid, meta in snapshot_inventory.items() %}
+                        <tr>
+                            <td><code>{{ sid }}</code><br><small class="text-muted">{{ meta.get('display_name', sid) }}</small></td>
+                            <td>{{ meta.get('publisher', 'Unknown') }}</td>
+                            <td>
+                                {{ meta.get('dataset_version', 'Not recorded') }}
+                                {% if meta.get('source_url') %}
+                                <br><a href="{{ meta.get('source_url') }}" target="_blank" rel="noopener" class="small">Source link</a>
+                                {% endif %}
+                            </td>
+                            <td>{{ meta.get('downloaded', 'Missing') }}</td>
+                            <td>{{ meta.get('record_count', 0) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">How to Refresh a Snapshot Each Year</h2>
+        </div>
+        <div class="card-body">
+            <ol class="mb-3">
+                <li class="mb-2"><strong>Check current snapshots:</strong> run <code>python scripts/refresh_snapshot.py --list</code> from the project root to see each source's download date and version.</li>
+                <li class="mb-2"><strong>Download and freeze the new release:</strong> run <code>python scripts/refresh_snapshot.py &lt;source&gt; --fetch --version "&lt;new version label&gt;"</code>. This writes a new dated JSON file under <code>data/snapshots/&lt;source&gt;/</code> while keeping older files intact for audit history.</li>
+                <li class="mb-2"><strong>Recompute and verify all county scores:</strong> run <code>python scripts/score_from_snapshots.py --verify</code> to confirm the standalone scoring script and the web app match on every jurisdiction.</li>
+                <li class="mb-2"><strong>Run the test suite and restart:</strong> run <code>pytest -q</code>, restart the app so the new snapshot is loaded, and commit the new snapshot file.</li>
+            </ol>
+            <p class="mb-0 text-muted">Full inventory (including bundled static CSV/JSON files and live scheduled feeds) is documented in <code>docs/DATA_SNAPSHOTS.md</code>.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

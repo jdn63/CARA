@@ -49,11 +49,6 @@ overall_risk_weights:
   # relative to natural hazards while preserving a distinct PH-vs-EM action
   # plan voice (PH on MCM, EM on EPCRA/NFPA 470/WEM SERB).
 
-# Supplementary Domains (modeled from proxy indicators, NOT included in PHRAT score)
-# These are displayed separately on the dashboard for planning context
-supplementary_domains:
-  utilities: supplementary       # Modeled from proxy indicators (county characteristics + SVI)
-
 # SVI Adjustment Factors
 # Controls how much CDC Social Vulnerability Index themes adjust risk scores.
 # Each value is a maximum multiplier increase (e.g., 0.25 = up to 25% increase).
@@ -250,114 +245,8 @@ contribution_logging:
   # Include normalized values in logs
   include_normalized_values: true
 
-# =============================================================================
-# EMERGENCY MANAGEMENT DISCIPLINE CONFIGURATION
-# =============================================================================
-# The following sections define alternative weights for Emergency Management (EM)
-# assessments. EM uses the SAME exposure scores and data sources as Public Health,
-# but adjusts vulnerability and resilience weights to emphasize critical
-# infrastructure impacts rather than population health outcomes.
-#
-# WEIGHT RATIONALE (EM):
-# Weights reflect emergency management priorities informed by:
-#   - FEMA Comprehensive Preparedness Guide (CPG) 201
-#   - Wisconsin Emergency Management (WEM) hazard mitigation planning guidance
-#   - National Infrastructure Protection Plan (NIPP) framework
-#   - EMAP (Emergency Management Accreditation Program) standards
-#
-# Key differences from Public Health weights:
-#   - Natural Hazards increased (32%): Infrastructure damage is the primary EM concern
-#   - Natural Hazards elevated (32%): Infrastructure damage from natural disasters is core EM
-#   - Utilities elevated (12%): Critical infrastructure disruption is core EM
-#   - Dam Failure elevated (10%): EM prioritizes infrastructure failure scenarios
-#   - Disease/health family reduced to 8% combined (v30.1): CARA's EM view is a
-#     long-term strategic planning lens, not an acute surveillance tracker.
-#     Infectious and vector-borne disease stay scored and visible on their
-#     tiles, but carry minimal composite weight and are excluded from the EM
-#     top-5 risk ranking (see utils/summary_content.py).
-#   - Active Shooter (11%): EM focuses on response, not prevention
-#   - Air Quality (8%): Less direct infrastructure impact
-
-em_overall_risk_weights:
-  natural_hazards: 0.32    # 32% - Infrastructure damage from natural disasters (was 28%; v30.1 EM strategic reweight)
-  health_metrics: 0.04     # 4% - Healthcare system capacity/surge (was 9%; v30.1 disease deemphasis)
-  active_shooter: 0.11     # 11% - Mass casualty incident response
-  extreme_heat: 0.10       # 10% - Power grid stress, infrastructure degradation (was 11%; v30.1)
-  air_quality: 0.08        # 8% - Shelter-in-place, HVAC system impacts
-  utilities: 0.12          # 12% - Critical infrastructure disruption (was 9%; v30.1)
-  dam_failure: 0.10        # 10% - Dam/levee failure infrastructure impact (was 7%; v30.1)
-  vector_borne_disease: 0.02  # 2% - Environmental health monitoring (was 6%; v30.1 disease deemphasis)
-  infectious_disease: 0.02  # 2% - EM-relevant disease awareness (mass-care screening, shelter ops; was 5%)
-  hazmat_industrial: 0.045  # 4.5% - Fixed-site industrial hazmat (EPCRA Tier II, NFPA 470, DOT ERG, CISA Chemical Sector, WEM SERB Regional Hazmat Teams). EM voice emphasizes response posture, hazmat team mutual aid, and HMP integration.
-  hazmat_agricultural: 0.045  # 4.5% - Agricultural hazmat (anhydrous ammonia, pesticide retailers, manure-pit H2S, agricultural transportation incidents). EM voice emphasizes county fire/EMS rural response capability and WI DATCP coordination.
-  # Total = 1.00. v30.1 EM strategic reweight (August 2026): the disease and
-  # health family (health_metrics + infectious_disease + vector_borne_disease)
-  # is cut to 8% combined and the freed weight moved onto core EM
-  # infrastructure domains, because CARA's EM view is a long-term strategic
-  # planning tool rather than an acute surveillance tracker. EM hazmat weights
-  # (4.5% each) now intentionally exceed the PH hazmat weights (3% each).
-
-# EM Vulnerability Weights within EVR Natural Hazards
-# Shifts emphasis from population health to critical infrastructure
-em_natural_hazards_svi_vulnerability_weights:
-  flood:
-    housing_transportation: 0.35   # Critical infrastructure in flood zones
-    socioeconomic: 0.10            # Recovery funding capacity
-    household_composition: 0.05    # Reduced — less EM-specific
-    minority_status: 0.05          # Warning/communication access
-    infrastructure_density: 0.15   # Roads, bridges, utilities in flood plains
-    mobile_home_factor: 0.10       # Temporary housing/shelter needs
-    elderly_factor: 0.05           # Evacuation logistics
-    rural_isolation: 0.15          # Access/response time challenges
-  tornado:
-    housing_transportation: 0.30   # Structural vulnerability of buildings
-    socioeconomic: 0.10            # Debris removal, recovery resources
-    household_composition: 0.05    # Reduced — less EM-specific
-    minority_status: 0.05          # Warning access
-    infrastructure_density: 0.15   # Power lines, cell towers, critical facilities
-    mobile_home_factor: 0.25       # Highest structural risk
-    elderly_factor: 0.05           # Shelter logistics
-    pop_density: 0.05              # Scale of impact
-  winter_storm:
-    housing_transportation: 0.25   # Road clearance, transportation networks
-    socioeconomic: 0.05            # Reduced — less EM-specific
-    household_composition: 0.05    # Reduced
-    minority_status: 0.05          # Communication barriers
-    power_grid_vulnerability: 0.25 # Grid failure, heating systems
-    rural_isolation: 0.20          # Road access, emergency response time
-    mobile_home_factor: 0.05       # Heating vulnerability
-    elderly_factor: 0.10           # Welfare check logistics
-  thunderstorm:
-    housing_transportation: 0.30   # Structural damage, tree coverage
-    socioeconomic: 0.05            # Recovery resources
-    household_composition: 0.05    # Reduced
-    minority_status: 0.05          # Warning access
-    infrastructure_density: 0.15   # Power lines, communication towers
-    tree_coverage: 0.15            # Debris, power line damage
-    flood_susceptibility: 0.15     # Flash flooding from storms
-    mobile_home_factor: 0.10       # Structural vulnerability
-  straight_line_wind:
-    housing_transportation: 0.25   # Roof loss, envelope failure, garage doors
-    socioeconomic: 0.05            # Recovery resources
-    household_composition: 0.05    # Reduced
-    minority_status: 0.05          # Warning access
-    infrastructure_density: 0.15   # Overhead distribution lines, cell towers
-    tree_coverage: 0.15            # Tree-fall on lines/structures, debris fields
-    mobile_home_factor: 0.20       # Highest non-tornadic wind structural risk
-    rural_isolation: 0.10          # Long restoration times, response distance
-
-# EM Resilience Component Inputs
-# Emphasizes infrastructure preparedness and mutual aid over social resilience
-em_resilience_inputs:
-  all_hazards:
-    socioeconomic_inverse: 0.10        # Reduced from PH (0.20) — less direct relevance
-    housing_inverse: 0.15              # Increased — infrastructure quality proxy
-    infrastructure_preparedness: 0.25  # EM-specific: mutual aid, equipment, plans
-    response_capacity: 0.25            # EM-specific: staffing, vehicles, EOC capability
-    communication_systems: 0.15        # Warning systems, backup communications
-    backup_power: 0.10                 # Generator coverage, grid redundancy
-
-# =============================================================================
+# Emergency Management discipline weights were retired in v30.3 (December 2026).
+# CARA now uses a single Public Health risk assessment method.
 
 # Disease Alert Thresholds (NNDSS-derived heuristics)
 # These thresholds gate the boolean "elevated" outbreak flags in

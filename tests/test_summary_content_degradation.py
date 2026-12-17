@@ -50,14 +50,14 @@ class TestMissingFile:
 
     def test_page_meta_uses_fallbacks(self, content_file):
         content_file(None)  # path does not exist
-        meta = sc.get_summary_page_meta("public_health")
+        meta = sc.get_summary_page_meta()
         assert meta["purpose"] == sc._FALLBACK_PAGE["purpose"]
         assert meta["scale_note"] == sc._FALLBACK_PAGE["scale_note"]
         assert meta["draft_banner"] == sc._FALLBACK_PAGE["draft_banner"]
 
     def test_cards_use_generated_labels_and_empty_content(self, content_file):
         content_file(None)
-        cards = sc.build_top_risk_cards({"extreme_heat": 0.8}, "public_health")
+        cards = sc.build_top_risk_cards({"extreme_heat": 0.8})
         assert len(cards) == 1
         card = cards[0]
         assert card["label"] == "Extreme Heat"  # generated from the key
@@ -73,23 +73,23 @@ class TestMalformedYaml:
 
     def test_invalid_syntax_falls_back(self, content_file):
         content_file("::: this is : not [ valid yaml")
-        meta = sc.get_summary_page_meta("em")
+        meta = sc.get_summary_page_meta()
         assert meta["purpose"] == sc._FALLBACK_PAGE["purpose"]
-        cards = sc.build_top_risk_cards({"flood": 0.5}, "em")
+        cards = sc.build_top_risk_cards({"flood": 0.5})
         assert cards[0]["label"] == "Flood"
         assert cards[0]["why"] == ""
 
     def test_non_dict_top_level_falls_back(self, content_file):
         content_file("just a bare string")  # parses to a str, not a dict
-        meta = sc.get_summary_page_meta("public_health")
+        meta = sc.get_summary_page_meta()
         assert meta["purpose"] == sc._FALLBACK_PAGE["purpose"]
-        assert sc.build_top_risk_cards({"tornado": 0.9}, "public_health")[0][
+        assert sc.build_top_risk_cards({"tornado": 0.9})[0][
             "label"
         ] == "Tornado"
 
     def test_empty_file_falls_back(self, content_file):
         content_file("")  # parses to None -> {}
-        meta = sc.get_summary_page_meta("public_health")
+        meta = sc.get_summary_page_meta()
         assert meta["scale_note"] == sc._FALLBACK_PAGE["scale_note"]
 
 
@@ -112,7 +112,7 @@ class TestDomainWithNoAuthoredCopy:
 
     def test_unauthored_domain_degrades(self, content_file):
         content_file(self.YAML)
-        cards = sc.build_top_risk_cards({"cybersecurity": 0.7}, "public_health")
+        cards = sc.build_top_risk_cards({"cybersecurity": 0.7})
         card = cards[0]
         assert card["label"] == "Cybersecurity"  # generated from the key
         assert card["why"] == ""
@@ -122,7 +122,7 @@ class TestDomainWithNoAuthoredCopy:
 
     def test_authored_domain_still_resolves(self, content_file):
         content_file(self.YAML)
-        cards = sc.build_top_risk_cards({"flood": 0.7}, "public_health")
+        cards = sc.build_top_risk_cards({"flood": 0.7})
         card = cards[0]
         assert card["label"] == "Flooding"
         assert card["why"] == "Flood why."
@@ -135,25 +135,24 @@ class TestEmptyScores:
 
     def test_empty_dict(self, content_file):
         content_file(None)
-        assert sc.build_top_risk_cards({}, "public_health") == []
+        assert sc.build_top_risk_cards({}) == []
 
     def test_none_scores(self, content_file):
         content_file(None)
-        assert sc.build_top_risk_cards(None, "em") == []
+        assert sc.build_top_risk_cards(None) == []
 
     def test_non_numeric_scores_are_dropped(self, content_file):
         content_file(None)
         scores = {"flood": "high", "tornado": None, "winter_storm": True}
-        assert sc.build_top_risk_cards(scores, "public_health") == []
+        assert sc.build_top_risk_cards(scores) == []
 
 
 class TestDisciplineOverrideResolution:
-    """public_health vs em override blocks resolve to the right copy."""
+    """Public Health override blocks resolve to the right copy."""
 
     YAML = """
         page:
           purpose_public_health: Public health purpose.
-          purpose_em: Emergency management purpose.
           scale_note: Scale note.
           draft_banner: Draft banner.
         domains:
@@ -165,36 +164,17 @@ class TestDisciplineOverrideResolution:
               - Shared population
             public_health:
               impacts: Public health impacts.
-            em:
-              impacts: Emergency management impacts.
-              populations:
-                - EM-specific population
     """
 
-    def test_page_purpose_is_discipline_specific(self, content_file):
+    def test_page_purpose_resolves_public_health(self, content_file):
         content_file(self.YAML)
-        assert sc.get_summary_page_meta("public_health")["purpose"] == (
+        assert sc.get_summary_page_meta()["purpose"] == (
             "Public health purpose."
-        )
-        assert sc.get_summary_page_meta("em")["purpose"] == (
-            "Emergency management purpose."
         )
 
     def test_public_health_override_resolves(self, content_file):
         content_file(self.YAML)
-        card = sc.build_top_risk_cards({"flood": 0.5}, "public_health")[0]
+        card = sc.build_top_risk_cards({"flood": 0.5})[0]
         assert card["impacts"] == "Public health impacts."
         assert card["why"] == "Shared why."  # no override -> shared default
         assert card["populations"] == ["Shared population"]  # not overridden
-
-    def test_em_override_resolves(self, content_file):
-        content_file(self.YAML)
-        card = sc.build_top_risk_cards({"flood": 0.5}, "em")[0]
-        assert card["impacts"] == "Emergency management impacts."
-        assert card["why"] == "Shared why."  # no override -> shared default
-        assert card["populations"] == ["EM-specific population"]  # overridden
-
-    def test_unknown_discipline_defaults_to_public_health(self, content_file):
-        content_file(self.YAML)
-        card = sc.build_top_risk_cards({"flood": 0.5}, "something_else")[0]
-        assert card["impacts"] == "Public health impacts."
