@@ -157,16 +157,15 @@
                         <li><span class="badge bg-danger">0.7 - 1.0: High</span> - Significant risk; prioritized preparedness action is warranted.</li>
                     </ul>
                     
-                    <h3 class="h5">Risk Score Calculation (EVR Framework)</h3>
-                    <p>Individual domain risk scores are calculated using the Exposure-Vulnerability-Resilience (EVR) formula:</p>
-                    <p><strong>Residual Risk = (Exposure &times; Vulnerability) &times; (2.0 &minus; Resilience) &times; Health Impact Factor</strong></p>
+                    <h3 class="h5">Baseline Risk (Exposure and Vulnerability)</h3>
+                    <p>Individual domain risk scores measure <strong>Baseline Risk</strong> from standardized public datasets:</p>
+                    <p><strong>Baseline Risk = Exposure &times; Vulnerability</strong> (then placed on the 72-county Wisconsin midpoint percentile scale)</p>
                     <p>Where:</p>
                     <ul>
-                        <li><strong>Exposure (0&ndash;1)</strong> - Hazard likelihood based on historical data and geographic factors</li>
-                        <li><strong>Vulnerability (0&ndash;1)</strong> - Population and infrastructure susceptibility, including CDC SVI themes and Census demographics</li>
-                        <li><strong>Resilience (0&ndash;1)</strong> - Community adaptive capacity; acts as an amplifier: low resilience (0.1) yields a 1.9&times; multiplier, high resilience (0.9) yields a 1.1&times; multiplier</li>
-                        <li><strong>Health Impact Factor (0.8&ndash;1.5)</strong> - Derived from FEMA NRI data; adjusts for the specific health consequences of each hazard</li>
+                        <li><strong>Exposure (0&ndash;1)</strong> - Hazard likelihood, intensity, or geographic presence based on historical federal and state data</li>
+                        <li><strong>Vulnerability (0&ndash;1)</strong> - Physical and demographic susceptibility (with CDC Social Vulnerability Index applied once at the overall composite layer at 15% weight)</li>
                     </ul>
+                    <p class="small text-muted"><em>Note on local resilience:</em> CARA reports baseline risk rather than true residual risk because local agency plans, staffing, exercises, and mitigation capacity are best assessed by local practitioners (for example, alongside CARA's Kaiser Permanente HVA export). Practitioner-entered local resilience is planned as a future enhancement.</p>
                     
                     <h3 class="h5">Temporal Assessment (BSTA Framework)</h3>
                     <p>Risk is evaluated across four timeframes:</p>

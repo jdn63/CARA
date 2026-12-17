@@ -1,0 +1,1836 @@
+{
+  "counties": {
+    "Adams": {
+      "county": "Adams",
+      "health_percentile": 0.9375,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.8681,
+        "flu_vaccination_gap": 0.9577,
+        "mmr_vaccination_gap": 0.5069,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.9929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.0,
+        "chd_pct": 6.4,
+        "copd_pct": 7.0,
+        "diabetes_pct": 11.2,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 24.0,
+        "mmr_rate_pct": 77.5,
+        "places_year": "2023",
+        "primary_care_per_100k": 9.6
+      },
+      "raw_health_score": 0.7853
+    },
+    "Ashland": {
+      "county": "Ashland",
+      "health_percentile": 0.4514,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.9653,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.0903,
+        "older_adult_share_65plus": 0.6944,
+        "primary_care_gap": 0.0071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.6,
+        "chd_pct": 6.2,
+        "copd_pct": 6.9,
+        "diabetes_pct": 10.8,
+        "elderly_65plus_pct": 21.0,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 84.6,
+        "places_year": "2023",
+        "primary_care_per_100k": 173.8
+      },
+      "raw_health_score": 0.4618
+    },
+    "Barron": {
+      "county": "Barron",
+      "health_percentile": 0.5486,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.6111,
+        "flu_vaccination_gap": 0.8169,
+        "mmr_vaccination_gap": 0.8264,
+        "older_adult_share_65plus": 0.3819,
+        "primary_care_gap": 0.1214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 5.7,
+        "copd_pct": 6.3,
+        "diabetes_pct": 9.8,
+        "elderly_65plus_pct": 19.0,
+        "flu_vax_pct": 33.0,
+        "mmr_rate_pct": 65.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 100.6
+      },
+      "raw_health_score": 0.5527
+    },
+    "Bayfield": {
+      "county": "Bayfield",
+      "health_percentile": 0.6042,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3958,
+        "flu_vaccination_gap": 0.4014,
+        "mmr_vaccination_gap": 0.6875,
+        "older_adult_share_65plus": 0.7708,
+        "primary_care_gap": 0.7357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.5,
+        "copd_pct": 5.4,
+        "diabetes_pct": 9.2,
+        "elderly_65plus_pct": 22.0,
+        "flu_vax_pct": 52.0,
+        "mmr_rate_pct": 74.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 42.9
+      },
+      "raw_health_score": 0.5792
+    },
+    "Brown": {
+      "county": "Brown",
+      "health_percentile": 0.1042,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.2431,
+        "flu_vaccination_gap": 0.169,
+        "mmr_vaccination_gap": 0.0347,
+        "older_adult_share_65plus": 0.1389,
+        "primary_care_gap": 0.4214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.3,
+        "copd_pct": 5.4,
+        "diabetes_pct": 9.3,
+        "elderly_65plus_pct": 16.6,
+        "flu_vax_pct": 56.0,
+        "mmr_rate_pct": 86.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 69.4
+      },
+      "raw_health_score": 0.2103
+    },
+    "Buffalo": {
+      "county": "Buffalo",
+      "health_percentile": 0.5903,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.4514,
+        "flu_vaccination_gap": 0.6761,
+        "mmr_vaccination_gap": 0.2292,
+        "older_adult_share_65plus": 0.6944,
+        "primary_care_gap": 0.8929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.9,
+        "chd_pct": 5.5,
+        "copd_pct": 6.0,
+        "diabetes_pct": 9.4,
+        "elderly_65plus_pct": 21.0,
+        "flu_vax_pct": 40.0,
+        "mmr_rate_pct": 81.6,
+        "places_year": "2023",
+        "primary_care_per_100k": 22.6
+      },
+      "raw_health_score": 0.5654
+    },
+    "Burnett": {
+      "county": "Burnett",
+      "health_percentile": 0.9236,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7986,
+        "flu_vaccination_gap": 0.9296,
+        "mmr_vaccination_gap": 0.6736,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.9357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 5.9,
+        "copd_pct": 6.6,
+        "diabetes_pct": 10.0,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 25.0,
+        "mmr_rate_pct": 75.0,
+        "places_year": "2023",
+        "primary_care_per_100k": 17.9
+      },
+      "raw_health_score": 0.7821
+    },
+    "Calumet": {
+      "county": "Calumet",
+      "health_percentile": 0.1597,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.0764,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.1042,
+        "older_adult_share_65plus": 0.0486,
+        "primary_care_gap": 0.9643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.0,
+        "copd_pct": 5.0,
+        "diabetes_pct": 8.5,
+        "elderly_65plus_pct": 15.0,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 84.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 15.2
+      },
+      "raw_health_score": 0.2925
+    },
+    "Chippewa": {
+      "county": "Chippewa",
+      "health_percentile": 0.4792,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.5486,
+        "flu_vaccination_gap": 0.4014,
+        "mmr_vaccination_gap": 0.5625,
+        "older_adult_share_65plus": 0.4236,
+        "primary_care_gap": 0.3929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.6,
+        "copd_pct": 5.9,
+        "diabetes_pct": 9.4,
+        "elderly_65plus_pct": 19.1,
+        "flu_vax_pct": 52.0,
+        "mmr_rate_pct": 76.8,
+        "places_year": "2023",
+        "primary_care_per_100k": 71.8
+      },
+      "raw_health_score": 0.4794
+    },
+    "Clark": {
+      "county": "Clark",
+      "health_percentile": 0.9931,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.9514,
+        "flu_vaccination_gap": 0.8944,
+        "mmr_vaccination_gap": 0.9792,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.9071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.5,
+        "chd_pct": 6.4,
+        "copd_pct": 7.5,
+        "diabetes_pct": 10.2,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 29.0,
+        "mmr_rate_pct": 53.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 20.1
+      },
+      "raw_health_score": 0.8781
+    },
+    "Columbia": {
+      "county": "Columbia",
+      "health_percentile": 0.4236,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.2708,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.6319,
+        "older_adult_share_65plus": 0.2708,
+        "primary_care_gap": 0.7643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.9,
+        "chd_pct": 5.3,
+        "copd_pct": 5.6,
+        "diabetes_pct": 9.0,
+        "elderly_65plus_pct": 18.3,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 76.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 39.3
+      },
+      "raw_health_score": 0.4497
+    },
+    "Crawford": {
+      "county": "Crawford",
+      "health_percentile": 0.7292,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7708,
+        "flu_vaccination_gap": 0.6549,
+        "mmr_vaccination_gap": 0.9236,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.3214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 6.0,
+        "copd_pct": 6.6,
+        "diabetes_pct": 10.1,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 41.0,
+        "mmr_rate_pct": 62.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 74.7
+      },
+      "raw_health_score": 0.6597
+    },
+    "Dane": {
+      "county": "Dane",
+      "health_percentile": 0.0069,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.0208,
+        "flu_vaccination_gap": 0.007,
+        "mmr_vaccination_gap": 0.0486,
+        "older_adult_share_65plus": 0.0069,
+        "primary_care_gap": 0.0929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 9.9,
+        "chd_pct": 4.7,
+        "copd_pct": 4.3,
+        "diabetes_pct": 8.1,
+        "elderly_65plus_pct": 12.5,
+        "flu_vax_pct": 69.0,
+        "mmr_rate_pct": 85.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 128.0
+      },
+      "raw_health_score": 0.0366
+    },
+    "Dodge": {
+      "county": "Dodge",
+      "health_percentile": 0.2847,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3403,
+        "flu_vaccination_gap": 0.2465,
+        "mmr_vaccination_gap": 0.3681,
+        "older_adult_share_65plus": 0.3819,
+        "primary_care_gap": 0.55
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.8,
+        "chd_pct": 5.5,
+        "copd_pct": 5.8,
+        "diabetes_pct": 9.2,
+        "elderly_65plus_pct": 19.0,
+        "flu_vax_pct": 54.0,
+        "mmr_rate_pct": 79.6,
+        "places_year": "2023",
+        "primary_care_per_100k": 57.1
+      },
+      "raw_health_score": 0.38
+    },
+    "Door": {
+      "county": "Door",
+      "health_percentile": 0.3819,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.1181,
+        "flu_vaccination_gap": 0.8521,
+        "mmr_vaccination_gap": 0.1597,
+        "older_adult_share_65plus": 0.9444,
+        "primary_care_gap": 0.4357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.8,
+        "chd_pct": 5.1,
+        "copd_pct": 5.1,
+        "diabetes_pct": 8.6,
+        "elderly_65plus_pct": 25.0,
+        "flu_vax_pct": 32.0,
+        "mmr_rate_pct": 82.8,
+        "places_year": "2023",
+        "primary_care_per_100k": 69.1
+      },
+      "raw_health_score": 0.424
+    },
+    "Douglas": {
+      "county": "Douglas",
+      "health_percentile": 0.5764,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.4792,
+        "flu_vaccination_gap": 0.493,
+        "mmr_vaccination_gap": 0.4653,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.8643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 5.5,
+        "copd_pct": 5.7,
+        "diabetes_pct": 9.4,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 48.0,
+        "mmr_rate_pct": 78.4,
+        "places_year": "2023",
+        "primary_care_per_100k": 24.9
+      },
+      "raw_health_score": 0.5649
+    },
+    "Dunn": {
+      "county": "Dunn",
+      "health_percentile": 0.3264,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.4167,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.7014,
+        "older_adult_share_65plus": 0.1111,
+        "primary_care_gap": 0.3429
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.9,
+        "chd_pct": 5.5,
+        "copd_pct": 5.9,
+        "diabetes_pct": 9.3,
+        "elderly_65plus_pct": 16.0,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 74.0,
+        "places_year": "2023",
+        "primary_care_per_100k": 74.6
+      },
+      "raw_health_score": 0.3991
+    },
+    "Eau Claire": {
+      "county": "Eau Claire",
+      "health_percentile": 0.0764,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.1597,
+        "flu_vaccination_gap": 0.0986,
+        "mmr_vaccination_gap": 0.5486,
+        "older_adult_share_65plus": 0.0486,
+        "primary_care_gap": 0.0357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.2,
+        "copd_pct": 5.4,
+        "diabetes_pct": 8.9,
+        "elderly_65plus_pct": 15.0,
+        "flu_vax_pct": 58.0,
+        "mmr_rate_pct": 77.0,
+        "places_year": "2023",
+        "primary_care_per_100k": 141.8
+      },
+      "raw_health_score": 0.1869
+    },
+    "Florence": {
+      "county": "Florence",
+      "health_percentile": 0.6181,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3819,
+        "flu_vaccination_gap": 0.7817,
+        "mmr_vaccination_gap": 0.7708,
+        "older_adult_share_65plus": 0.8681,
+        "primary_care_gap": 0.4643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.0,
+        "chd_pct": 5.5,
+        "copd_pct": 5.7,
+        "diabetes_pct": 9.2,
+        "elderly_65plus_pct": 24.0,
+        "flu_vax_pct": 34.0,
+        "mmr_rate_pct": 70.4,
+        "places_year": "2023",
+        "primary_care_per_100k": 65.3
+      },
+      "raw_health_score": 0.6091
+    },
+    "Fond du Lac": {
+      "county": "Fond du Lac",
+      "health_percentile": 0.1875,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3681,
+        "flu_vaccination_gap": null,
+        "mmr_vaccination_gap": 0.1389,
+        "older_adult_share_65plus": 0.3819,
+        "primary_care_gap": null
+      },
+      "indicators_available": 3,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 5.3,
+        "copd_pct": 5.7,
+        "diabetes_pct": 9.3,
+        "elderly_65plus_pct": 19.0,
+        "flu_vax_pct": null,
+        "mmr_rate_pct": 83.1,
+        "places_year": "2023",
+        "primary_care_per_100k": null
+      },
+      "raw_health_score": 0.3007
+    },
+    "Forest": {
+      "county": "Forest",
+      "health_percentile": 0.8264,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.9792,
+        "flu_vaccination_gap": 0.8944,
+        "mmr_vaccination_gap": 0.0069,
+        "older_adult_share_65plus": 0.8681,
+        "primary_care_gap": null
+      },
+      "indicators_available": 4,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 12.5,
+        "chd_pct": 6.6,
+        "copd_pct": 7.6,
+        "diabetes_pct": 12.0,
+        "elderly_65plus_pct": 24.0,
+        "flu_vax_pct": 29.0,
+        "mmr_rate_pct": 88.7,
+        "places_year": "2023",
+        "primary_care_per_100k": null
+      },
+      "raw_health_score": 0.6994
+    },
+    "Grant": {
+      "county": "Grant",
+      "health_percentile": 0.8542,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7292,
+        "flu_vaccination_gap": 0.6338,
+        "mmr_vaccination_gap": 0.8681,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.75
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 5.9,
+        "copd_pct": 6.5,
+        "diabetes_pct": 10.3,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 42.0,
+        "mmr_rate_pct": 63.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 42.2
+      },
+      "raw_health_score": 0.7187
+    },
+    "Green": {
+      "county": "Green",
+      "health_percentile": 0.1181,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.1389,
+        "flu_vaccination_gap": 0.0986,
+        "mmr_vaccination_gap": 0.25,
+        "older_adult_share_65plus": 0.3125,
+        "primary_care_gap": 0.3643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.2,
+        "copd_pct": 5.4,
+        "diabetes_pct": 8.7,
+        "elderly_65plus_pct": 18.5,
+        "flu_vax_pct": 58.0,
+        "mmr_rate_pct": 81.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 73.0
+      },
+      "raw_health_score": 0.2262
+    },
+    "Green Lake": {
+      "county": "Green Lake",
+      "health_percentile": 0.6319,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.8264,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.9653,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.2214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 5.9,
+        "copd_pct": 6.7,
+        "diabetes_pct": 10.1,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 57.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 83.2
+      },
+      "raw_health_score": 0.6151
+    },
+    "Iowa": {
+      "county": "Iowa",
+      "health_percentile": 0.2708,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.0903,
+        "flu_vaccination_gap": 0.5493,
+        "mmr_vaccination_gap": 0.3125,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.6214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.6,
+        "chd_pct": 5.2,
+        "copd_pct": 5.3,
+        "diabetes_pct": 8.6,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 46.0,
+        "mmr_rate_pct": 80.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 50.5
+      },
+      "raw_health_score": 0.3775
+    },
+    "Iron": {
+      "county": "Iron",
+      "health_percentile": 0.8958,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.6111,
+        "flu_vaccination_gap": 0.8169,
+        "mmr_vaccination_gap": 0.5764,
+        "older_adult_share_65plus": 0.9444,
+        "primary_care_gap": 0.95
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.7,
+        "copd_pct": 6.1,
+        "diabetes_pct": 9.6,
+        "elderly_65plus_pct": 25.0,
+        "flu_vax_pct": 33.0,
+        "mmr_rate_pct": 76.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 16.2
+      },
+      "raw_health_score": 0.7528
+    },
+    "Jackson": {
+      "county": "Jackson",
+      "health_percentile": 0.6875,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.8958,
+        "flu_vaccination_gap": 0.4648,
+        "mmr_vaccination_gap": 0.8889,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.2071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 6.2,
+        "copd_pct": 6.8,
+        "diabetes_pct": 10.6,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 49.0,
+        "mmr_rate_pct": 63.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 90.0
+      },
+      "raw_health_score": 0.6389
+    },
+    "Jefferson": {
+      "county": "Jefferson",
+      "health_percentile": 0.2153,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.2292,
+        "flu_vaccination_gap": 0.2465,
+        "mmr_vaccination_gap": 0.1875,
+        "older_adult_share_65plus": 0.2222,
+        "primary_care_gap": 0.7786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.9,
+        "chd_pct": 5.3,
+        "copd_pct": 5.4,
+        "diabetes_pct": 8.9,
+        "elderly_65plus_pct": 18.0,
+        "flu_vax_pct": 54.0,
+        "mmr_rate_pct": 82.0,
+        "places_year": "2023",
+        "primary_care_per_100k": 38.8
+      },
+      "raw_health_score": 0.3323
+    },
+    "Juneau": {
+      "county": "Juneau",
+      "health_percentile": 0.6458,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.9236,
+        "flu_vaccination_gap": 0.8944,
+        "mmr_vaccination_gap": 0.3403,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.3429
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 6.3,
+        "copd_pct": 7.2,
+        "diabetes_pct": 10.9,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 29.0,
+        "mmr_rate_pct": 80.5,
+        "places_year": "2023",
+        "primary_care_per_100k": 74.6
+      },
+      "raw_health_score": 0.6291
+    },
+    "Kenosha": {
+      "county": "Kenosha",
+      "health_percentile": 0.3403,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.5069,
+        "flu_vaccination_gap": 0.2465,
+        "mmr_vaccination_gap": 0.4097,
+        "older_adult_share_65plus": 0.0764,
+        "primary_care_gap": 0.65
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.0,
+        "chd_pct": 5.5,
+        "copd_pct": 5.7,
+        "diabetes_pct": 10.0,
+        "elderly_65plus_pct": 15.5,
+        "flu_vax_pct": 54.0,
+        "mmr_rate_pct": 79.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 49.2
+      },
+      "raw_health_score": 0.4125
+    },
+    "Kewaunee": {
+      "county": "Kewaunee",
+      "health_percentile": 0.5069,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3056,
+        "flu_vaccination_gap": 0.7324,
+        "mmr_vaccination_gap": 0.6528,
+        "older_adult_share_65plus": 0.3819,
+        "primary_care_gap": 0.5786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.4,
+        "copd_pct": 5.7,
+        "diabetes_pct": 9.2,
+        "elderly_65plus_pct": 19.0,
+        "flu_vax_pct": 37.0,
+        "mmr_rate_pct": 75.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 53.5
+      },
+      "raw_health_score": 0.5051
+    },
+    "La Crosse": {
+      "county": "La Crosse",
+      "health_percentile": 0.0625,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3542,
+        "flu_vaccination_gap": 0.0211,
+        "mmr_vaccination_gap": 0.2014,
+        "older_adult_share_65plus": 0.1111,
+        "primary_care_gap": 0.0643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.3,
+        "copd_pct": 5.5,
+        "diabetes_pct": 9.3,
+        "elderly_65plus_pct": 16.0,
+        "flu_vax_pct": 63.0,
+        "mmr_rate_pct": 81.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 139.5
+      },
+      "raw_health_score": 0.1792
+    },
+    "Lafayette": {
+      "county": "Lafayette",
+      "health_percentile": 0.8819,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.6458,
+        "flu_vaccination_gap": 0.6761,
+        "mmr_vaccination_gap": 0.9514,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.8786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.0,
+        "chd_pct": 5.8,
+        "copd_pct": 6.4,
+        "diabetes_pct": 9.8,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 40.0,
+        "mmr_rate_pct": 60.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 23.8
+      },
+      "raw_health_score": 0.7424
+    },
+    "Langlade": {
+      "county": "Langlade",
+      "health_percentile": 0.6736,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.8403,
+        "flu_vaccination_gap": 0.8169,
+        "mmr_vaccination_gap": 0.4931,
+        "older_adult_share_65plus": 0.7431,
+        "primary_care_gap": 0.2357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 6.0,
+        "copd_pct": 6.8,
+        "diabetes_pct": 10.0,
+        "elderly_65plus_pct": 21.9,
+        "flu_vax_pct": 33.0,
+        "mmr_rate_pct": 77.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 82.0
+      },
+      "raw_health_score": 0.6318
+    },
+    "Lincoln": {
+      "county": "Lincoln",
+      "health_percentile": 0.7153,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.6319,
+        "flu_vaccination_gap": 0.5493,
+        "mmr_vaccination_gap": 0.6042,
+        "older_adult_share_65plus": 0.8681,
+        "primary_care_gap": 0.6643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 5.8,
+        "copd_pct": 6.4,
+        "diabetes_pct": 9.5,
+        "elderly_65plus_pct": 24.0,
+        "flu_vax_pct": 46.0,
+        "mmr_rate_pct": 76.4,
+        "places_year": "2023",
+        "primary_care_per_100k": 49.1
+      },
+      "raw_health_score": 0.6559
+    },
+    "Manitowoc": {
+      "county": "Manitowoc",
+      "health_percentile": 0.2569,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3264,
+        "flu_vaccination_gap": 0.1268,
+        "mmr_vaccination_gap": 0.0764,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.6786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.8,
+        "chd_pct": 5.4,
+        "copd_pct": 5.9,
+        "diabetes_pct": 9.2,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 57.0,
+        "mmr_rate_pct": 85.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 46.6
+      },
+      "raw_health_score": 0.3492
+    },
+    "Marathon": {
+      "county": "Marathon",
+      "health_percentile": 0.1458,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.1806,
+        "flu_vaccination_gap": 0.4014,
+        "mmr_vaccination_gap": 0.3125,
+        "older_adult_share_65plus": 0.2708,
+        "primary_care_gap": 0.1643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.3,
+        "chd_pct": 5.4,
+        "copd_pct": 5.5,
+        "diabetes_pct": 8.8,
+        "elderly_65plus_pct": 18.3,
+        "flu_vax_pct": 52.0,
+        "mmr_rate_pct": 80.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 94.4
+      },
+      "raw_health_score": 0.2504
+    },
+    "Marinette": {
+      "county": "Marinette",
+      "health_percentile": 0.7986,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.6875,
+        "flu_vaccination_gap": 0.7606,
+        "mmr_vaccination_gap": 0.6528,
+        "older_adult_share_65plus": 0.8194,
+        "primary_care_gap": 0.5357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.8,
+        "copd_pct": 6.3,
+        "diabetes_pct": 9.9,
+        "elderly_65plus_pct": 23.0,
+        "flu_vax_pct": 36.0,
+        "mmr_rate_pct": 75.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 57.3
+      },
+      "raw_health_score": 0.6809
+    },
+    "Marquette": {
+      "county": "Marquette",
+      "health_percentile": 0.9653,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.8125,
+        "flu_vaccination_gap": 0.5493,
+        "mmr_vaccination_gap": 0.9097,
+        "older_adult_share_65plus": 0.6944,
+        "primary_care_gap": 0.9214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 6.0,
+        "copd_pct": 6.8,
+        "diabetes_pct": 10.1,
+        "elderly_65plus_pct": 21.0,
+        "flu_vax_pct": 46.0,
+        "mmr_rate_pct": 62.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 19.0
+      },
+      "raw_health_score": 0.7965
+    },
+    "Menominee": {
+      "county": "Menominee",
+      "health_percentile": 0.3958,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.9931,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.0625,
+        "older_adult_share_65plus": 0.2222,
+        "primary_care_gap": 0.1786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 14.1,
+        "chd_pct": 7.0,
+        "copd_pct": 7.5,
+        "diabetes_pct": 15.3,
+        "elderly_65plus_pct": 18.0,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 85.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 93.3
+      },
+      "raw_health_score": 0.4281
+    },
+    "Milwaukee": {
+      "county": "Milwaukee",
+      "health_percentile": 0.3125,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.8542,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.1389,
+        "older_adult_share_65plus": 0.0208,
+        "primary_care_gap": 0.2786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.8,
+        "chd_pct": 5.8,
+        "copd_pct": 6.3,
+        "diabetes_pct": 12.4,
+        "elderly_65plus_pct": 13.3,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 83.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 77.0
+      },
+      "raw_health_score": 0.3915
+    },
+    "Monroe": {
+      "county": "Monroe",
+      "health_percentile": 0.8403,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.9097,
+        "flu_vaccination_gap": 0.6338,
+        "mmr_vaccination_gap": 0.8403,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.4786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 6.1,
+        "copd_pct": 6.8,
+        "diabetes_pct": 10.4,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 42.0,
+        "mmr_rate_pct": 65.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 62.8
+      },
+      "raw_health_score": 0.713
+    },
+    "Oconto": {
+      "county": "Oconto",
+      "health_percentile": 0.7847,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.5625,
+        "flu_vaccination_gap": 0.8169,
+        "mmr_vaccination_gap": 0.5208,
+        "older_adult_share_65plus": 0.7986,
+        "primary_care_gap": 0.8071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.6,
+        "copd_pct": 6.0,
+        "diabetes_pct": 9.4,
+        "elderly_65plus_pct": 22.5,
+        "flu_vax_pct": 33.0,
+        "mmr_rate_pct": 77.4,
+        "places_year": "2023",
+        "primary_care_per_100k": 30.5
+      },
+      "raw_health_score": 0.6767
+    },
+    "Oneida": {
+      "county": "Oneida",
+      "health_percentile": 0.4653,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.3056,
+        "flu_vaccination_gap": 0.5493,
+        "mmr_vaccination_gap": 0.3958,
+        "older_adult_share_65plus": 0.9444,
+        "primary_care_gap": 0.4071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.4,
+        "copd_pct": 5.6,
+        "diabetes_pct": 9.3,
+        "elderly_65plus_pct": 25.0,
+        "flu_vax_pct": 46.0,
+        "mmr_rate_pct": 79.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 70.6
+      },
+      "raw_health_score": 0.4763
+    },
+    "Outagamie": {
+      "county": "Outagamie",
+      "health_percentile": 0.0486,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.1042,
+        "flu_vaccination_gap": 0.169,
+        "mmr_vaccination_gap": 0.2847,
+        "older_adult_share_65plus": 0.0903,
+        "primary_care_gap": 0.1929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.6,
+        "chd_pct": 5.1,
+        "copd_pct": 5.2,
+        "diabetes_pct": 8.9,
+        "elderly_65plus_pct": 15.6,
+        "flu_vax_pct": 56.0,
+        "mmr_rate_pct": 81.0,
+        "places_year": "2023",
+        "primary_care_per_100k": 90.3
+      },
+      "raw_health_score": 0.1657
+    },
+    "Ozaukee": {
+      "county": "Ozaukee",
+      "health_percentile": 0.0208,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.0069,
+        "flu_vaccination_gap": 0.0423,
+        "mmr_vaccination_gap": 0.0208,
+        "older_adult_share_65plus": 0.3819,
+        "primary_care_gap": 0.0214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.3,
+        "chd_pct": 4.5,
+        "copd_pct": 4.2,
+        "diabetes_pct": 7.8,
+        "elderly_65plus_pct": 19.0,
+        "flu_vax_pct": 60.0,
+        "mmr_rate_pct": 86.6,
+        "places_year": "2023",
+        "primary_care_per_100k": 150.3
+      },
+      "raw_health_score": 0.0742
+    },
+    "Pepin": {
+      "county": "Pepin",
+      "health_percentile": 0.4931,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.2569,
+        "flu_vaccination_gap": 0.5493,
+        "mmr_vaccination_gap": 0.8542,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.45
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.8,
+        "chd_pct": 5.3,
+        "copd_pct": 5.6,
+        "diabetes_pct": 9.0,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 46.0,
+        "mmr_rate_pct": 64.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 67.9
+      },
+      "raw_health_score": 0.5016
+    },
+    "Pierce": {
+      "county": "Pierce",
+      "health_percentile": 0.2986,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.1389,
+        "flu_vaccination_gap": 0.3239,
+        "mmr_vaccination_gap": 0.5347,
+        "older_adult_share_65plus": 0.2222,
+        "primary_care_gap": 0.7929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.2,
+        "copd_pct": 5.3,
+        "diabetes_pct": 8.9,
+        "elderly_65plus_pct": 18.0,
+        "flu_vax_pct": 53.0,
+        "mmr_rate_pct": 77.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 37.6
+      },
+      "raw_health_score": 0.3891
+    },
+    "Polk": {
+      "county": "Polk",
+      "health_percentile": 0.5208,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.2847,
+        "flu_vaccination_gap": 0.9859,
+        "mmr_vaccination_gap": 0.7153,
+        "older_adult_share_65plus": 0.6944,
+        "primary_care_gap": 0.25
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.9,
+        "chd_pct": 5.3,
+        "copd_pct": 5.6,
+        "diabetes_pct": 9.2,
+        "elderly_65plus_pct": 21.0,
+        "flu_vax_pct": 22.0,
+        "mmr_rate_pct": 73.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 79.2
+      },
+      "raw_health_score": 0.5305
+    },
+    "Portage": {
+      "county": "Portage",
+      "health_percentile": 0.2431,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.2153,
+        "flu_vaccination_gap": 0.169,
+        "mmr_vaccination_gap": 0.4236,
+        "older_adult_share_65plus": 0.2222,
+        "primary_care_gap": 0.6929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.4,
+        "copd_pct": 5.5,
+        "diabetes_pct": 8.7,
+        "elderly_65plus_pct": 18.0,
+        "flu_vax_pct": 56.0,
+        "mmr_rate_pct": 79.0,
+        "places_year": "2023",
+        "primary_care_per_100k": 45.4
+      },
+      "raw_health_score": 0.3466
+    },
+    "Price": {
+      "county": "Price",
+      "health_percentile": 0.9792,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7431,
+        "flu_vaccination_gap": 0.9296,
+        "mmr_vaccination_gap": 0.8889,
+        "older_adult_share_65plus": 0.9444,
+        "primary_care_gap": 0.9786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 6.0,
+        "copd_pct": 6.7,
+        "diabetes_pct": 10.0,
+        "elderly_65plus_pct": 25.0,
+        "flu_vax_pct": 25.0,
+        "mmr_rate_pct": 63.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 14.2
+      },
+      "raw_health_score": 0.8775
+    },
+    "Racine": {
+      "county": "Racine",
+      "health_percentile": 0.3681,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.5903,
+        "flu_vaccination_gap": 0.2113,
+        "mmr_vaccination_gap": 0.2153,
+        "older_adult_share_65plus": 0.1875,
+        "primary_care_gap": 0.7071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 5.4,
+        "copd_pct": 5.6,
+        "diabetes_pct": 10.4,
+        "elderly_65plus_pct": 17.5,
+        "flu_vax_pct": 55.0,
+        "mmr_rate_pct": 81.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 43.2
+      },
+      "raw_health_score": 0.4214
+    },
+    "Richland": {
+      "county": "Richland",
+      "health_percentile": 0.7014,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7847,
+        "flu_vaccination_gap": 0.4648,
+        "mmr_vaccination_gap": 0.7986,
+        "older_adult_share_65plus": 0.7708,
+        "primary_care_gap": 0.3071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 6.0,
+        "copd_pct": 6.8,
+        "diabetes_pct": 10.1,
+        "elderly_65plus_pct": 22.0,
+        "flu_vax_pct": 49.0,
+        "mmr_rate_pct": 68.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 75.5
+      },
+      "raw_health_score": 0.6419
+    },
+    "Rock": {
+      "county": "Rock",
+      "health_percentile": 0.4375,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.6597,
+        "flu_vaccination_gap": 0.2113,
+        "mmr_vaccination_gap": 0.3125,
+        "older_adult_share_65plus": 0.3125,
+        "primary_care_gap": 0.6071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.5,
+        "copd_pct": 5.8,
+        "diabetes_pct": 10.3,
+        "elderly_65plus_pct": 18.5,
+        "flu_vax_pct": 55.0,
+        "mmr_rate_pct": 80.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 51.1
+      },
+      "raw_health_score": 0.4604
+    },
+    "Rusk": {
+      "county": "Rusk",
+      "health_percentile": 0.9097,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.9375,
+        "flu_vaccination_gap": 0.9577,
+        "mmr_vaccination_gap": 0.4444,
+        "older_adult_share_65plus": 0.8681,
+        "primary_care_gap": 0.6357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 6.3,
+        "copd_pct": 7.2,
+        "diabetes_pct": 10.6,
+        "elderly_65plus_pct": 24.0,
+        "flu_vax_pct": 24.0,
+        "mmr_rate_pct": 78.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 49.6
+      },
+      "raw_health_score": 0.7712
+    },
+    "Sauk": {
+      "county": "Sauk",
+      "health_percentile": 0.3542,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.4167,
+        "flu_vaccination_gap": 0.4366,
+        "mmr_vaccination_gap": 0.7431,
+        "older_adult_share_65plus": 0.3403,
+        "primary_care_gap": 0.1357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.9,
+        "chd_pct": 5.4,
+        "copd_pct": 5.7,
+        "diabetes_pct": 9.8,
+        "elderly_65plus_pct": 18.7,
+        "flu_vax_pct": 51.0,
+        "mmr_rate_pct": 71.9,
+        "places_year": "2023",
+        "primary_care_per_100k": 100.5
+      },
+      "raw_health_score": 0.4173
+    },
+    "Sawyer": {
+      "county": "Sawyer",
+      "health_percentile": 0.8681,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.8819,
+        "flu_vaccination_gap": 0.7324,
+        "mmr_vaccination_gap": 0.7569,
+        "older_adult_share_65plus": 0.9444,
+        "primary_care_gap": 0.2929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.4,
+        "chd_pct": 6.0,
+        "copd_pct": 6.6,
+        "diabetes_pct": 10.4,
+        "elderly_65plus_pct": 25.0,
+        "flu_vax_pct": 37.0,
+        "mmr_rate_pct": 71.5,
+        "places_year": "2023",
+        "primary_care_per_100k": 76.5
+      },
+      "raw_health_score": 0.7261
+    },
+    "Shawano": {
+      "county": "Shawano",
+      "health_percentile": 0.8125,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7153,
+        "flu_vaccination_gap": 0.7113,
+        "mmr_vaccination_gap": 0.7847,
+        "older_adult_share_65plus": 0.6944,
+        "primary_care_gap": 0.5643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.4,
+        "chd_pct": 5.8,
+        "copd_pct": 6.4,
+        "diabetes_pct": 9.7,
+        "elderly_65plus_pct": 21.0,
+        "flu_vax_pct": 38.0,
+        "mmr_rate_pct": 70.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 53.8
+      },
+      "raw_health_score": 0.6952
+    },
+    "Sheboygan": {
+      "county": "Sheboygan",
+      "health_percentile": 0.1319,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.1806,
+        "flu_vaccination_gap": 0.0704,
+        "mmr_vaccination_gap": 0.1736,
+        "older_adult_share_65plus": 0.2708,
+        "primary_care_gap": 0.4929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.3,
+        "chd_pct": 5.3,
+        "copd_pct": 5.3,
+        "diabetes_pct": 9.3,
+        "elderly_65plus_pct": 18.3,
+        "flu_vax_pct": 59.0,
+        "mmr_rate_pct": 82.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 61.1
+      },
+      "raw_health_score": 0.2386
+    },
+    "St. Croix": {
+      "county": "St. Croix",
+      "health_percentile": 0.2014,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.0486,
+        "flu_vaccination_gap": 0.4366,
+        "mmr_vaccination_gap": 0.6181,
+        "older_adult_share_65plus": 0.0486,
+        "primary_care_gap": 0.5929
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.4,
+        "chd_pct": 4.8,
+        "copd_pct": 4.7,
+        "diabetes_pct": 8.1,
+        "elderly_65plus_pct": 15.0,
+        "flu_vax_pct": 51.0,
+        "mmr_rate_pct": 76.2,
+        "places_year": "2023",
+        "primary_care_per_100k": 52.6
+      },
+      "raw_health_score": 0.3296
+    },
+    "Taylor": {
+      "county": "Taylor",
+      "health_percentile": 0.9514,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.5278,
+        "flu_vaccination_gap": 0.9859,
+        "mmr_vaccination_gap": 0.9375,
+        "older_adult_share_65plus": 0.8681,
+        "primary_care_gap": 0.85
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.8,
+        "chd_pct": 5.8,
+        "copd_pct": 6.5,
+        "diabetes_pct": 9.5,
+        "elderly_65plus_pct": 24.0,
+        "flu_vax_pct": 22.0,
+        "mmr_rate_pct": 60.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 25.1
+      },
+      "raw_health_score": 0.7939
+    },
+    "Trempealeau": {
+      "county": "Trempealeau",
+      "health_percentile": 0.5625,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.4931,
+        "flu_vaccination_gap": 0.6056,
+        "mmr_vaccination_gap": 0.3819,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.8357
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.7,
+        "chd_pct": 5.7,
+        "copd_pct": 6.1,
+        "diabetes_pct": 9.8,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 43.0,
+        "mmr_rate_pct": 79.5,
+        "places_year": "2023",
+        "primary_care_per_100k": 26.0
+      },
+      "raw_health_score": 0.5635
+    },
+    "Vernon": {
+      "county": "Vernon",
+      "health_percentile": 0.7431,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7569,
+        "flu_vaccination_gap": 0.7606,
+        "mmr_vaccination_gap": 0.9931,
+        "older_adult_share_65plus": 0.6944,
+        "primary_care_gap": 0.1071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 6.0,
+        "copd_pct": 6.7,
+        "diabetes_pct": 9.7,
+        "elderly_65plus_pct": 21.0,
+        "flu_vax_pct": 36.0,
+        "mmr_rate_pct": 42.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 103.5
+      },
+      "raw_health_score": 0.6654
+    },
+    "Vilas": {
+      "county": "Vilas",
+      "health_percentile": 0.5347,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.4375,
+        "flu_vaccination_gap": 0.6056,
+        "mmr_vaccination_gap": 0.4444,
+        "older_adult_share_65plus": 0.9931,
+        "primary_care_gap": 0.3786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 5.5,
+        "copd_pct": 5.6,
+        "diabetes_pct": 8.9,
+        "elderly_65plus_pct": 30.0,
+        "flu_vax_pct": 43.0,
+        "mmr_rate_pct": 78.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 72.3
+      },
+      "raw_health_score": 0.5357
+    },
+    "Walworth": {
+      "county": "Walworth",
+      "health_percentile": 0.2292,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.2014,
+        "flu_vaccination_gap": 0.1268,
+        "mmr_vaccination_gap": 0.4792,
+        "older_adult_share_65plus": 0.1736,
+        "primary_care_gap": 0.7214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.5,
+        "chd_pct": 5.4,
+        "copd_pct": 5.4,
+        "diabetes_pct": 9.2,
+        "elderly_65plus_pct": 17.1,
+        "flu_vax_pct": 57.0,
+        "mmr_rate_pct": 78.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 43.1
+      },
+      "raw_health_score": 0.3456
+    },
+    "Washburn": {
+      "county": "Washburn",
+      "health_percentile": 0.7708,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.7014,
+        "flu_vaccination_gap": 0.8662,
+        "mmr_vaccination_gap": 0.8125,
+        "older_adult_share_65plus": 0.9444,
+        "primary_care_gap": 0.15
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.3,
+        "chd_pct": 5.8,
+        "copd_pct": 6.3,
+        "diabetes_pct": 9.7,
+        "elderly_65plus_pct": 25.0,
+        "flu_vax_pct": 30.0,
+        "mmr_rate_pct": 66.7,
+        "places_year": "2023",
+        "primary_care_per_100k": 95.5
+      },
+      "raw_health_score": 0.6745
+    },
+    "Washington": {
+      "county": "Washington",
+      "health_percentile": 0.0903,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.0625,
+        "flu_vaccination_gap": 0.0704,
+        "mmr_vaccination_gap": 0.25,
+        "older_adult_share_65plus": 0.1597,
+        "primary_care_gap": 0.5071
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.6,
+        "chd_pct": 4.9,
+        "copd_pct": 4.7,
+        "diabetes_pct": 8.1,
+        "elderly_65plus_pct": 17.0,
+        "flu_vax_pct": 59.0,
+        "mmr_rate_pct": 81.3,
+        "places_year": "2023",
+        "primary_care_per_100k": 58.3
+      },
+      "raw_health_score": 0.2047
+    },
+    "Waukesha": {
+      "county": "Waukesha",
+      "health_percentile": 0.0347,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.0347,
+        "flu_vaccination_gap": 0.0423,
+        "mmr_vaccination_gap": 0.1181,
+        "older_adult_share_65plus": 0.3125,
+        "primary_care_gap": 0.05
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.3,
+        "chd_pct": 4.6,
+        "copd_pct": 4.1,
+        "diabetes_pct": 8.2,
+        "elderly_65plus_pct": 18.5,
+        "flu_vax_pct": 60.0,
+        "mmr_rate_pct": 83.6,
+        "places_year": "2023",
+        "primary_care_per_100k": 140.2
+      },
+      "raw_health_score": 0.0972
+    },
+    "Waupaca": {
+      "county": "Waupaca",
+      "health_percentile": 0.6597,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.6736,
+        "flu_vaccination_gap": 0.5493,
+        "mmr_vaccination_gap": 0.5903,
+        "older_adult_share_65plus": 0.8194,
+        "primary_care_gap": 0.5214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.2,
+        "chd_pct": 5.6,
+        "copd_pct": 6.1,
+        "diabetes_pct": 10.0,
+        "elderly_65plus_pct": 23.0,
+        "flu_vax_pct": 46.0,
+        "mmr_rate_pct": 76.5,
+        "places_year": "2023",
+        "primary_care_per_100k": 58.2
+      },
+      "raw_health_score": 0.6297
+    },
+    "Waushara": {
+      "county": "Waushara",
+      "health_percentile": 0.7569,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.5764,
+        "flu_vaccination_gap": 0.493,
+        "mmr_vaccination_gap": 0.7292,
+        "older_adult_share_65plus": 0.7708,
+        "primary_care_gap": 0.8214
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 10.6,
+        "chd_pct": 5.9,
+        "copd_pct": 6.3,
+        "diabetes_pct": 10.2,
+        "elderly_65plus_pct": 22.0,
+        "flu_vax_pct": 48.0,
+        "mmr_rate_pct": 72.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 28.2
+      },
+      "raw_health_score": 0.6726
+    },
+    "Winnebago": {
+      "county": "Winnebago",
+      "health_percentile": 0.1736,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.4653,
+        "flu_vaccination_gap": 0.169,
+        "mmr_vaccination_gap": 0.2708,
+        "older_adult_share_65plus": 0.1389,
+        "primary_care_gap": 0.2643
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.0,
+        "chd_pct": 5.4,
+        "copd_pct": 5.7,
+        "diabetes_pct": 9.9,
+        "elderly_65plus_pct": 16.6,
+        "flu_vax_pct": 56.0,
+        "mmr_rate_pct": 81.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 78.7
+      },
+      "raw_health_score": 0.2928
+    },
+    "Wood": {
+      "county": "Wood",
+      "health_percentile": 0.4097,
+      "indicator_percentiles": {
+        "chronic_disease_burden": 0.5278,
+        "flu_vaccination_gap": 0.6972,
+        "mmr_vaccination_gap": 0.3542,
+        "older_adult_share_65plus": 0.5417,
+        "primary_care_gap": 0.0786
+      },
+      "indicators_available": 5,
+      "indicators_total": 5,
+      "metrics": {
+        "asthma_pct": 11.1,
+        "chd_pct": 5.6,
+        "copd_pct": 6.0,
+        "diabetes_pct": 9.7,
+        "elderly_65plus_pct": 20.0,
+        "flu_vax_pct": 39.0,
+        "mmr_rate_pct": 80.1,
+        "places_year": "2023",
+        "primary_care_per_100k": 137.7
+      },
+      "raw_health_score": 0.4307
+    }
+  },
+  "generated_at": "2026-12-17T14:51:54.596755+00:00",
+  "indicator_weights": {
+    "chronic_disease_burden": 0.3,
+    "flu_vaccination_gap": 0.15,
+    "mmr_vaccination_gap": 0.2,
+    "older_adult_share_65plus": 0.15,
+    "primary_care_gap": 0.2
+  },
+  "schema_version": "v30.8",
+  "sources": {
+    "cdc_places": {
+      "coverage_counties": 72,
+      "name": "CDC PLACES County Chronic Disease Prevalence (COPD, Diabetes, CHD, Asthma)",
+      "year": "2023"
+    },
+    "census_acs_65plus": {
+      "coverage_counties": 72,
+      "name": "US Census ACS 5-Year Share of Residents Age 65+",
+      "year": "2023"
+    },
+    "chr_flu_and_pcp": {
+      "coverage_counties_flu": 71,
+      "coverage_counties_pcp": 70,
+      "name": "County Health Rankings 2025 (Flu Vaccination & Primary Care Physicians per 100k)",
+      "year": "2025"
+    },
+    "wi_dhs_wir_mmr": {
+      "coverage_counties": 72,
+      "name": "WI DHS Wisconsin Immunization Registry (WIR) Childhood MMR Coverage",
+      "year": "2024-2025"
+    }
+  }
+}

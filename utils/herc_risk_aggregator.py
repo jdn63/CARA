@@ -44,7 +44,7 @@ _herc_cache_ttl = 3600  # 1 hour in seconds
 # to 2 when the infectious-disease portfolio was trimmed, lowering the
 # strategic-baseline floor that feeds the regional health_metrics domain
 # (parallels the dashboard_full version-key bump in utils/dashboard_warmer.py).
-HERC_METHODOLOGY_VERSION = 10
+HERC_METHODOLOGY_VERSION = 14
 
 # Cache for individual jurisdiction risk data (TTL: 30 minutes)
 _jurisdiction_cache: Dict[str, Dict[str, Any]] = {}
@@ -196,6 +196,10 @@ class HERCRiskAggregator:
             )
             # county -> list of jurisdiction total_risk_scores
             total_by_county: Dict[str, List[float]] = defaultdict(list)
+            # county -> list of county SVI percentiles (for single composite SVI step)
+            svi_pct_by_county: Dict[str, Dict[str, List[float]]] = defaultdict(
+                lambda: defaultdict(list)
+            )
             # county -> list of full per-jurisdiction risk_data dicts, used by
             # the shared regional-aggregation core to roll up the detail
             # blocks (components, metrics, provenance, freshness).
@@ -273,6 +277,9 @@ class HERCRiskAggregator:
                                     bucket[comp_key].append(components.get(comp_key, 0.0))
 
                         total_by_county[county].append(risk_data.get('total_risk_score', 0.0))
+                        svi_pct_by_county[county]['svi_percentile'].append(
+                            risk_data.get('svi_percentile')
+                        )
                         risk_by_county[county].append(risk_data)
                     successful_calculations += 1
 
@@ -323,6 +330,7 @@ class HERCRiskAggregator:
             vector_borne_disease_avg = _two_stage_mean(domain_by_county, 'vector_borne_disease')
             hazmat_industrial_avg = _two_stage_mean(domain_by_county, 'hazmat_industrial')
             hazmat_agricultural_avg = _two_stage_mean(domain_by_county, 'hazmat_agricultural')
+            svi_percentile_avg = _two_stage_mean(svi_pct_by_county, 'svi_percentile')
 
             flood_avg = _two_stage_mean(nh_by_county, 'flood')
             tornado_avg = _two_stage_mean(nh_by_county, 'tornado')
@@ -496,8 +504,25 @@ class HERCRiskAggregator:
                 _prov_total = aggregated_risk['score_provenance'].get(
                     'total_risk_score'
                 )
+                from utils.percentile_scale import apply_single_svi_composite, risk_label_from_percentile
+                svi_w = config_manager.get_svi_composite_weight()
                 if _prov_total is not None:
-                    aggregated_risk['total_risk_score'] = round(_prov_total, 4)
+                    hazard_total = float(_prov_total)
+                    final_total = apply_single_svi_composite(
+                        hazard_total, svi_percentile_avg, svi_w
+                    )
+                    aggregated_risk['hazard_composite_score'] = round(hazard_total, 4)
+                    aggregated_risk['svi_percentile'] = (
+                        round(svi_percentile_avg, 4) if svi_percentile_avg is not None else None
+                    )
+                    aggregated_risk['svi_composite_weight'] = svi_w
+                    aggregated_risk['scale_method'] = 'wisconsin_county_midpoint_percentile'
+                    aggregated_risk['total_risk_score'] = round(final_total, 4)
+                    aggregated_risk['risk_label'] = risk_label_from_percentile(final_total)
+                    aggregated_risk['score_provenance']['hazard_composite_score'] = round(hazard_total, 4)
+                    aggregated_risk['score_provenance']['svi_percentile'] = aggregated_risk['svi_percentile']
+                    aggregated_risk['score_provenance']['svi_composite_weight'] = svi_w
+                    aggregated_risk['score_provenance']['total_risk_score'] = round(final_total, 4)
             except Exception as prov_exc:
                 logger.warning(
                     f"Failed to build regional provenance for HERC region "

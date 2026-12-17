@@ -56,15 +56,15 @@ class RiskConfigManager:
         logger.warning("Loading fallback configuration")
         self.config = {
             'overall_risk_weights': {
-                'natural_hazards': 0.26,
-                'health_metrics': 0.16,
-                'active_shooter': 0.17,
+                'natural_hazards': 0.25,
+                'health_metrics': 0.25,
+                'active_shooter': 0.10,
                 'extreme_heat': 0.10,
-                'air_quality': 0.11,
-                'dam_failure': 0.07,
-                'vector_borne_disease': 0.07,
-                'hazmat_industrial': 0.03,
-                'hazmat_agricultural': 0.03
+                'air_quality': 0.10,
+                'dam_failure': 0.05,
+                'vector_borne_disease': 0.05,
+                'hazmat_industrial': 0.05,
+                'hazmat_agricultural': 0.05
             },
             'temporal_weights': {
                 'strategic_planning': {
@@ -104,8 +104,16 @@ class RiskConfigManager:
                 weights = {**base_weights, **override_weights}
                 logger.info(f"Applied jurisdiction override weights for {jurisdiction_id}")
                 return weights
-        
+
         return base_weights
+
+    def get_svi_composite_weight(self) -> float:
+        """Return the single-pass composite SVI weight (v30.6, default 0.15)."""
+        val = self.config.get('svi_composite_weight', 0.15)
+        try:
+            return max(0.0, min(0.5, float(val)))
+        except (TypeError, ValueError):
+            return 0.15
     
     def get_temporal_weights(self, mode: str = 'strategic_planning', risk_type: str = None) -> Dict[str, float]:
         """

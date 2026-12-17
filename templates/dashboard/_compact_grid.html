@@ -15,8 +15,8 @@
 {% macro rt(domain, title, score, weight='') %}
     {% set sc = score if score is number else 0 %}
     {% set pct = ([sc * 100, 100]|min) %}
-    {% set lvl = 'danger' if sc > 0.6 else 'warning' if sc > 0.3 else 'success' %}
-    {% set lbl = 'High' if sc > 0.6 else 'Medium' if sc > 0.3 else 'Low' %}
+    {% set lvl = 'danger' if sc >= 0.67 else 'warning' if sc >= 0.33 else 'success' %}
+    {% set lbl = 'High' if sc >= 0.67 else 'Moderate' if sc >= 0.33 else 'Low' %}
     <button type="button" class="compact-risk-tile" data-domain="{{ domain }}" aria-expanded="false" aria-controls="detail-{{ domain }}">
         <span class="crt-top">
             <span class="crt-title">{{ title|safe }}</span>
@@ -51,16 +51,16 @@
 {% set s_shooter = risk_data.active_shooter_risk if risk_data.active_shooter_risk is number else 0.32 %}
 
 {# --- Nominal PHRAT design weights from config/risk_weights.yaml (total 100%). --- #}
-{% set w_infectious = '16%' %}
-{% set w_vbd = '7%' %}
-{% set band_disease = '23%' %}
-{% set band_hazards = '26%' %}
-{% set nh_part = 'Part of 26%' %}
-{% set w_air = '11%' %}
+{% set w_infectious = '25%' %}
+{% set w_vbd = '5%' %}
+{% set band_disease = '30%' %}
+{% set band_hazards = '25%' %}
+{% set nh_part = 'Part of 25%' %}
+{% set w_air = '10%' %}
 {% set w_heat = '10%' %}
-{% set w_dam = '7%' %}
-{% set band_environmental = '28%' %}
-{% set w_shooter = '17%' %}
+{% set w_dam = '5%' %}
+{% set band_environmental = '25%' %}
+{% set w_shooter = '10%' %}
 
 <div class="compact-overview">
     <div class="compact-dash-controls">
@@ -100,10 +100,10 @@
     </div>
 
     <div class="compact-band band-hazmat">
-        <div class="compact-band-header">Hazardous Materials (6% combined weight)</div>
+        <div class="compact-band-header">Hazardous Materials (10% combined weight)</div>
         <div class="compact-tile-grid">
-            {{ rt('hazmat_industrial', 'Hazmat &mdash; Industrial', s_hz_ind, '3%') }}
-            {{ rt('hazmat_agricultural', 'Hazmat &mdash; Agricultural', s_hz_ag, '3%') }}
+            {{ rt('hazmat_industrial', 'Hazmat &mdash; Industrial', s_hz_ind, '5%') }}
+            {{ rt('hazmat_agricultural', 'Hazmat &mdash; Agricultural', s_hz_ag, '5%') }}
         </div>
     </div>
 

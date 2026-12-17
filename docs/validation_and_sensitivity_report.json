@@ -1,0 +1,1180 @@
+{
+  "generated_at": "2026-12-17T17:09:03.470685+00:00",
+  "version": "3.10 (v30.10)",
+  "counties_evaluated": 72,
+  "weights": {
+    "natural_hazards": 0.25,
+    "health_metrics": 0.25,
+    "active_shooter": 0.1,
+    "extreme_heat": 0.1,
+    "air_quality": 0.1,
+    "dam_failure": 0.05,
+    "vector_borne_disease": 0.05,
+    "hazmat_industrial": 0.05,
+    "hazmat_agricultural": 0.05
+  },
+  "svi_composite_weight": 0.15,
+  "outcome_comparisons": [
+    {
+      "score": "Natural Hazards score",
+      "outcome": "NOAA Storm Events count (2006-2026)",
+      "n_counties": 72,
+      "spearman_rho": 0.296,
+      "interpretation": "Weak positive agreement"
+    },
+    {
+      "score": "Natural Hazards score",
+      "outcome": "NOAA Storm Property Damage $ (2006-2026)",
+      "n_counties": 72,
+      "spearman_rho": 0.164,
+      "interpretation": "Weak positive agreement"
+    },
+    {
+      "score": "Natural Hazards score",
+      "outcome": "NOAA Storm Injuries + Fatalities (2006-2026)",
+      "n_counties": 72,
+      "spearman_rho": 0.202,
+      "interpretation": "Weak positive agreement"
+    },
+    {
+      "score": "Natural Hazards score",
+      "outcome": "OpenFEMA Federal Disaster Declarations",
+      "n_counties": 72,
+      "spearman_rho": 0.118,
+      "interpretation": "Little or no rank correlation"
+    },
+    {
+      "score": "Vector-Borne Disease score",
+      "outcome": "WI DHS Observed Lyme + WNV Incidence",
+      "n_counties": 72,
+      "spearman_rho": 0.77,
+      "interpretation": "Strong positive agreement"
+    },
+    {
+      "score": "Active Shooter score",
+      "outcome": "Gun Violence Archive WI Incidents (2016-2026)",
+      "n_counties": 72,
+      "spearman_rho": 0.116,
+      "interpretation": "Little or no rank correlation"
+    },
+    {
+      "score": "Air Quality score",
+      "outcome": "EPA AirData Unhealthy/USG Days (29 monitored counties)",
+      "n_counties": 29,
+      "spearman_rho": 0.733,
+      "interpretation": "Strong positive agreement"
+    },
+    {
+      "score": "Air Quality score",
+      "outcome": "NOAA HMS Med/Heavy Wildfire Smoke Days (72 counties)",
+      "n_counties": 72,
+      "spearman_rho": 0.517,
+      "interpretation": "Moderate positive agreement"
+    },
+    {
+      "score": "Health Domain score",
+      "outcome": "CHR 2025 Poor Mental Health Days (independent health outcome)",
+      "n_counties": 71,
+      "spearman_rho": 0.468,
+      "interpretation": "Moderate positive agreement"
+    },
+    {
+      "score": "Overall CARA score",
+      "outcome": "NOAA Storm Property Damage $ (2006-2026)",
+      "n_counties": 72,
+      "spearman_rho": -0.066,
+      "interpretation": "Little or no rank correlation"
+    },
+    {
+      "score": "Overall CARA score",
+      "outcome": "OpenFEMA Federal Disaster Declarations",
+      "n_counties": 72,
+      "spearman_rho": 0.071,
+      "interpretation": "Little or no rank correlation"
+    },
+    {
+      "score": "Overall CARA score",
+      "outcome": "CDC SVI Overall Percentile (check against over-dominance)",
+      "n_counties": 72,
+      "spearman_rho": 0.642,
+      "interpretation": "Strong positive agreement"
+    }
+  ],
+  "sensitivity": {
+    "n_simulations": 1000,
+    "weight_noise_pct": 20,
+    "seed": 42,
+    "median_90pct_rank_band": 3.0,
+    "stable_counties_band_le_5": 54,
+    "most_unstable_10": [
+      {
+        "county": "Dodge",
+        "base_rank": 29,
+        "base_score": 0.6125,
+        "median_rank": 29.0,
+        "p05_rank": 22.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 12.0,
+        "max_shift": 8
+      },
+      {
+        "county": "Milwaukee",
+        "base_rank": 24,
+        "base_score": 0.6275,
+        "median_rank": 24.0,
+        "p05_rank": 20.0,
+        "p95_rank": 30.0,
+        "rank_band_90pct": 10.0,
+        "max_shift": 11
+      },
+      {
+        "county": "Kenosha",
+        "base_rank": 25,
+        "base_score": 0.6256,
+        "median_rank": 25.0,
+        "p05_rank": 21.0,
+        "p95_rank": 31.0,
+        "rank_band_90pct": 10.0,
+        "max_shift": 10
+      },
+      {
+        "county": "Iron",
+        "base_rank": 26,
+        "base_score": 0.6158,
+        "median_rank": 27.0,
+        "p05_rank": 24.0,
+        "p95_rank": 33.0,
+        "rank_band_90pct": 9.0,
+        "max_shift": 9
+      },
+      {
+        "county": "Polk",
+        "base_rank": 30,
+        "base_score": 0.6087,
+        "median_rank": 31.0,
+        "p05_rank": 25.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 9.0,
+        "max_shift": 9
+      },
+      {
+        "county": "Racine",
+        "base_rank": 28,
+        "base_score": 0.6134,
+        "median_rank": 29.0,
+        "p05_rank": 25.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 9.0,
+        "max_shift": 7
+      },
+      {
+        "county": "Forest",
+        "base_rank": 22,
+        "base_score": 0.6321,
+        "median_rank": 22.0,
+        "p05_rank": 19.0,
+        "p95_rank": 27.0,
+        "rank_band_90pct": 8.0,
+        "max_shift": 9
+      },
+      {
+        "county": "Green Lake",
+        "base_rank": 32,
+        "base_score": 0.6074,
+        "median_rank": 31.0,
+        "p05_rank": 27.0,
+        "p95_rank": 35.0,
+        "rank_band_90pct": 8.0,
+        "max_shift": 8
+      },
+      {
+        "county": "Fond du Lac",
+        "base_rank": 35,
+        "base_score": 0.5938,
+        "median_rank": 35.0,
+        "p05_rank": 29.0,
+        "p95_rank": 36.0,
+        "rank_band_90pct": 7.0,
+        "max_shift": 10
+      },
+      {
+        "county": "Washburn",
+        "base_rank": 34,
+        "base_score": 0.6048,
+        "median_rank": 32.0,
+        "p05_rank": 28.0,
+        "p95_rank": 35.0,
+        "rank_band_90pct": 7.0,
+        "max_shift": 9
+      }
+    ],
+    "most_stable_10": [
+      {
+        "county": "Clark",
+        "base_rank": 1,
+        "base_score": 0.8989,
+        "median_rank": 1.0,
+        "p05_rank": 1.0,
+        "p95_rank": 1.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      },
+      {
+        "county": "Adams",
+        "base_rank": 2,
+        "base_score": 0.8252,
+        "median_rank": 2.0,
+        "p05_rank": 2.0,
+        "p95_rank": 2.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      },
+      {
+        "county": "Washington",
+        "base_rank": 71,
+        "base_score": 0.2309,
+        "median_rank": 71.0,
+        "p05_rank": 71.0,
+        "p95_rank": 71.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      },
+      {
+        "county": "Calumet",
+        "base_rank": 72,
+        "base_score": 0.1967,
+        "median_rank": 72.0,
+        "p05_rank": 72.0,
+        "p95_rank": 72.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      },
+      {
+        "county": "Jackson",
+        "base_rank": 3,
+        "base_score": 0.7826,
+        "median_rank": 3.0,
+        "p05_rank": 3.0,
+        "p95_rank": 3.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Iowa",
+        "base_rank": 57,
+        "base_score": 0.4122,
+        "median_rank": 57.0,
+        "p05_rank": 57.0,
+        "p95_rank": 57.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Eau Claire",
+        "base_rank": 68,
+        "base_score": 0.3006,
+        "median_rank": 68.0,
+        "p05_rank": 67.0,
+        "p95_rank": 68.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Monroe",
+        "base_rank": 6,
+        "base_score": 0.755,
+        "median_rank": 6.0,
+        "p05_rank": 5.0,
+        "p95_rank": 6.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Door",
+        "base_rank": 59,
+        "base_score": 0.3896,
+        "median_rank": 59.0,
+        "p05_rank": 58.0,
+        "p95_rank": 59.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Oneida",
+        "base_rank": 70,
+        "base_score": 0.2755,
+        "median_rank": 70.0,
+        "p05_rank": 69.0,
+        "p95_rank": 70.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 2
+      }
+    ],
+    "all_counties": [
+      {
+        "county": "Clark",
+        "base_rank": 1,
+        "base_score": 0.8989,
+        "median_rank": 1.0,
+        "p05_rank": 1.0,
+        "p95_rank": 1.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      },
+      {
+        "county": "Adams",
+        "base_rank": 2,
+        "base_score": 0.8252,
+        "median_rank": 2.0,
+        "p05_rank": 2.0,
+        "p95_rank": 2.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      },
+      {
+        "county": "Jackson",
+        "base_rank": 3,
+        "base_score": 0.7826,
+        "median_rank": 3.0,
+        "p05_rank": 3.0,
+        "p95_rank": 3.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Price",
+        "base_rank": 4,
+        "base_score": 0.7665,
+        "median_rank": 4.0,
+        "p05_rank": 4.0,
+        "p95_rank": 6.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Grant",
+        "base_rank": 5,
+        "base_score": 0.7569,
+        "median_rank": 5.0,
+        "p05_rank": 4.0,
+        "p95_rank": 6.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Monroe",
+        "base_rank": 6,
+        "base_score": 0.755,
+        "median_rank": 6.0,
+        "p05_rank": 5.0,
+        "p95_rank": 6.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Marquette",
+        "base_rank": 7,
+        "base_score": 0.7304,
+        "median_rank": 7.0,
+        "p05_rank": 7.0,
+        "p95_rank": 9.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Vernon",
+        "base_rank": 8,
+        "base_score": 0.7268,
+        "median_rank": 8.0,
+        "p05_rank": 7.0,
+        "p95_rank": 9.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Sawyer",
+        "base_rank": 9,
+        "base_score": 0.7264,
+        "median_rank": 8.0,
+        "p05_rank": 7.0,
+        "p95_rank": 9.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Burnett",
+        "base_rank": 10,
+        "base_score": 0.6983,
+        "median_rank": 10.0,
+        "p05_rank": 10.0,
+        "p95_rank": 13.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 5
+      },
+      {
+        "county": "Richland",
+        "base_rank": 11,
+        "base_score": 0.6943,
+        "median_rank": 11.0,
+        "p05_rank": 10.0,
+        "p95_rank": 13.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Waushara",
+        "base_rank": 12,
+        "base_score": 0.6911,
+        "median_rank": 12.0,
+        "p05_rank": 10.0,
+        "p95_rank": 14.0,
+        "rank_band_90pct": 4.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Juneau",
+        "base_rank": 13,
+        "base_score": 0.6876,
+        "median_rank": 14.0,
+        "p05_rank": 11.0,
+        "p95_rank": 15.0,
+        "rank_band_90pct": 4.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Rusk",
+        "base_rank": 14,
+        "base_score": 0.6858,
+        "median_rank": 14.0,
+        "p05_rank": 11.0,
+        "p95_rank": 17.0,
+        "rank_band_90pct": 6.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Taylor",
+        "base_rank": 15,
+        "base_score": 0.6839,
+        "median_rank": 14.0,
+        "p05_rank": 12.0,
+        "p95_rank": 16.0,
+        "rank_band_90pct": 4.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Trempealeau",
+        "base_rank": 16,
+        "base_score": 0.6766,
+        "median_rank": 16.0,
+        "p05_rank": 14.0,
+        "p95_rank": 17.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Shawano",
+        "base_rank": 17,
+        "base_score": 0.6676,
+        "median_rank": 17.0,
+        "p05_rank": 16.0,
+        "p95_rank": 18.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Rock",
+        "base_rank": 18,
+        "base_score": 0.6544,
+        "median_rank": 18.0,
+        "p05_rank": 17.0,
+        "p95_rank": 21.0,
+        "rank_band_90pct": 4.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Waupaca",
+        "base_rank": 19,
+        "base_score": 0.652,
+        "median_rank": 19.0,
+        "p05_rank": 18.0,
+        "p95_rank": 21.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 5
+      },
+      {
+        "county": "Bayfield",
+        "base_rank": 20,
+        "base_score": 0.6465,
+        "median_rank": 20.0,
+        "p05_rank": 18.0,
+        "p95_rank": 24.0,
+        "rank_band_90pct": 6.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Lafayette",
+        "base_rank": 21,
+        "base_score": 0.6362,
+        "median_rank": 21.0,
+        "p05_rank": 19.0,
+        "p95_rank": 24.0,
+        "rank_band_90pct": 5.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Forest",
+        "base_rank": 22,
+        "base_score": 0.6321,
+        "median_rank": 22.0,
+        "p05_rank": 19.0,
+        "p95_rank": 27.0,
+        "rank_band_90pct": 8.0,
+        "max_shift": 9
+      },
+      {
+        "county": "Marinette",
+        "base_rank": 23,
+        "base_score": 0.6276,
+        "median_rank": 23.0,
+        "p05_rank": 21.0,
+        "p95_rank": 27.0,
+        "rank_band_90pct": 6.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Milwaukee",
+        "base_rank": 24,
+        "base_score": 0.6275,
+        "median_rank": 24.0,
+        "p05_rank": 20.0,
+        "p95_rank": 30.0,
+        "rank_band_90pct": 10.0,
+        "max_shift": 11
+      },
+      {
+        "county": "Kenosha",
+        "base_rank": 25,
+        "base_score": 0.6256,
+        "median_rank": 25.0,
+        "p05_rank": 21.0,
+        "p95_rank": 31.0,
+        "rank_band_90pct": 10.0,
+        "max_shift": 10
+      },
+      {
+        "county": "Iron",
+        "base_rank": 26,
+        "base_score": 0.6158,
+        "median_rank": 27.0,
+        "p05_rank": 24.0,
+        "p95_rank": 33.0,
+        "rank_band_90pct": 9.0,
+        "max_shift": 9
+      },
+      {
+        "county": "Barron",
+        "base_rank": 27,
+        "base_score": 0.6137,
+        "median_rank": 28.0,
+        "p05_rank": 25.0,
+        "p95_rank": 31.0,
+        "rank_band_90pct": 6.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Racine",
+        "base_rank": 28,
+        "base_score": 0.6134,
+        "median_rank": 29.0,
+        "p05_rank": 25.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 9.0,
+        "max_shift": 7
+      },
+      {
+        "county": "Dodge",
+        "base_rank": 29,
+        "base_score": 0.6125,
+        "median_rank": 29.0,
+        "p05_rank": 22.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 12.0,
+        "max_shift": 8
+      },
+      {
+        "county": "Polk",
+        "base_rank": 30,
+        "base_score": 0.6087,
+        "median_rank": 31.0,
+        "p05_rank": 25.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 9.0,
+        "max_shift": 9
+      },
+      {
+        "county": "Crawford",
+        "base_rank": 31,
+        "base_score": 0.6078,
+        "median_rank": 31.0,
+        "p05_rank": 27.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 7.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Green Lake",
+        "base_rank": 32,
+        "base_score": 0.6074,
+        "median_rank": 31.0,
+        "p05_rank": 27.0,
+        "p95_rank": 35.0,
+        "rank_band_90pct": 8.0,
+        "max_shift": 8
+      },
+      {
+        "county": "Buffalo",
+        "base_rank": 33,
+        "base_score": 0.6055,
+        "median_rank": 32.0,
+        "p05_rank": 28.0,
+        "p95_rank": 34.0,
+        "rank_band_90pct": 6.0,
+        "max_shift": 7
+      },
+      {
+        "county": "Washburn",
+        "base_rank": 34,
+        "base_score": 0.6048,
+        "median_rank": 32.0,
+        "p05_rank": 28.0,
+        "p95_rank": 35.0,
+        "rank_band_90pct": 7.0,
+        "max_shift": 9
+      },
+      {
+        "county": "Fond du Lac",
+        "base_rank": 35,
+        "base_score": 0.5938,
+        "median_rank": 35.0,
+        "p05_rank": 29.0,
+        "p95_rank": 36.0,
+        "rank_band_90pct": 7.0,
+        "max_shift": 10
+      },
+      {
+        "county": "Douglas",
+        "base_rank": 36,
+        "base_score": 0.5893,
+        "median_rank": 36.0,
+        "p05_rank": 34.0,
+        "p95_rank": 36.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 5
+      },
+      {
+        "county": "Lincoln",
+        "base_rank": 37,
+        "base_score": 0.5594,
+        "median_rank": 38.0,
+        "p05_rank": 37.0,
+        "p95_rank": 42.0,
+        "rank_band_90pct": 5.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Vilas",
+        "base_rank": 38,
+        "base_score": 0.558,
+        "median_rank": 38.0,
+        "p05_rank": 37.0,
+        "p95_rank": 40.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Oconto",
+        "base_rank": 39,
+        "base_score": 0.5548,
+        "median_rank": 39.0,
+        "p05_rank": 37.0,
+        "p95_rank": 41.0,
+        "rank_band_90pct": 4.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Jefferson",
+        "base_rank": 40,
+        "base_score": 0.5479,
+        "median_rank": 40.0,
+        "p05_rank": 37.0,
+        "p95_rank": 42.0,
+        "rank_band_90pct": 5.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Menominee",
+        "base_rank": 41,
+        "base_score": 0.5444,
+        "median_rank": 41.0,
+        "p05_rank": 37.0,
+        "p95_rank": 43.0,
+        "rank_band_90pct": 6.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Columbia",
+        "base_rank": 42,
+        "base_score": 0.542,
+        "median_rank": 42.0,
+        "p05_rank": 40.0,
+        "p95_rank": 42.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 5
+      },
+      {
+        "county": "Marathon",
+        "base_rank": 43,
+        "base_score": 0.5365,
+        "median_rank": 43.0,
+        "p05_rank": 39.0,
+        "p95_rank": 45.0,
+        "rank_band_90pct": 6.0,
+        "max_shift": 5
+      },
+      {
+        "county": "Chippewa",
+        "base_rank": 44,
+        "base_score": 0.5202,
+        "median_rank": 44.0,
+        "p05_rank": 42.0,
+        "p95_rank": 45.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Ashland",
+        "base_rank": 45,
+        "base_score": 0.5121,
+        "median_rank": 45.0,
+        "p05_rank": 44.0,
+        "p95_rank": 45.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Walworth",
+        "base_rank": 46,
+        "base_score": 0.493,
+        "median_rank": 47.0,
+        "p05_rank": 46.0,
+        "p95_rank": 49.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 5
+      },
+      {
+        "county": "Sauk",
+        "base_rank": 47,
+        "base_score": 0.4921,
+        "median_rank": 47.0,
+        "p05_rank": 46.0,
+        "p95_rank": 49.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Langlade",
+        "base_rank": 48,
+        "base_score": 0.4899,
+        "median_rank": 47.0,
+        "p05_rank": 46.0,
+        "p95_rank": 49.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Florence",
+        "base_rank": 49,
+        "base_score": 0.4808,
+        "median_rank": 49.0,
+        "p05_rank": 47.0,
+        "p95_rank": 51.0,
+        "rank_band_90pct": 4.0,
+        "max_shift": 6
+      },
+      {
+        "county": "Pepin",
+        "base_rank": 50,
+        "base_score": 0.4707,
+        "median_rank": 50.0,
+        "p05_rank": 49.0,
+        "p95_rank": 52.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Manitowoc",
+        "base_rank": 51,
+        "base_score": 0.4689,
+        "median_rank": 51.0,
+        "p05_rank": 48.0,
+        "p95_rank": 53.0,
+        "rank_band_90pct": 5.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Dunn",
+        "base_rank": 52,
+        "base_score": 0.4604,
+        "median_rank": 52.0,
+        "p05_rank": 49.0,
+        "p95_rank": 54.0,
+        "rank_band_90pct": 5.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Sheboygan",
+        "base_rank": 53,
+        "base_score": 0.4554,
+        "median_rank": 53.0,
+        "p05_rank": 51.0,
+        "p95_rank": 54.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 5
+      },
+      {
+        "county": "St. Croix",
+        "base_rank": 54,
+        "base_score": 0.4502,
+        "median_rank": 54.0,
+        "p05_rank": 52.0,
+        "p95_rank": 55.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 5
+      },
+      {
+        "county": "Brown",
+        "base_rank": 55,
+        "base_score": 0.4446,
+        "median_rank": 55.0,
+        "p05_rank": 53.0,
+        "p95_rank": 56.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Wood",
+        "base_rank": 56,
+        "base_score": 0.4285,
+        "median_rank": 56.0,
+        "p05_rank": 55.0,
+        "p95_rank": 56.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Iowa",
+        "base_rank": 57,
+        "base_score": 0.4122,
+        "median_rank": 57.0,
+        "p05_rank": 57.0,
+        "p95_rank": 57.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Green",
+        "base_rank": 58,
+        "base_score": 0.392,
+        "median_rank": 58.0,
+        "p05_rank": 58.0,
+        "p95_rank": 59.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Door",
+        "base_rank": 59,
+        "base_score": 0.3896,
+        "median_rank": 59.0,
+        "p05_rank": 58.0,
+        "p95_rank": 59.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Outagamie",
+        "base_rank": 60,
+        "base_score": 0.3724,
+        "median_rank": 61.0,
+        "p05_rank": 60.0,
+        "p95_rank": 63.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Dane",
+        "base_rank": 61,
+        "base_score": 0.3707,
+        "median_rank": 61.0,
+        "p05_rank": 60.0,
+        "p95_rank": 63.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Waukesha",
+        "base_rank": 62,
+        "base_score": 0.3675,
+        "median_rank": 62.0,
+        "p05_rank": 60.0,
+        "p95_rank": 64.0,
+        "rank_band_90pct": 4.0,
+        "max_shift": 3
+      },
+      {
+        "county": "La Crosse",
+        "base_rank": 63,
+        "base_score": 0.3632,
+        "median_rank": 63.0,
+        "p05_rank": 61.0,
+        "p95_rank": 64.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Winnebago",
+        "base_rank": 64,
+        "base_score": 0.3568,
+        "median_rank": 64.0,
+        "p05_rank": 62.0,
+        "p95_rank": 65.0,
+        "rank_band_90pct": 3.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Pierce",
+        "base_rank": 65,
+        "base_score": 0.3449,
+        "median_rank": 65.0,
+        "p05_rank": 64.0,
+        "p95_rank": 66.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 3
+      },
+      {
+        "county": "Portage",
+        "base_rank": 66,
+        "base_score": 0.3373,
+        "median_rank": 66.0,
+        "p05_rank": 65.0,
+        "p95_rank": 66.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 4
+      },
+      {
+        "county": "Kewaunee",
+        "base_rank": 67,
+        "base_score": 0.3042,
+        "median_rank": 67.0,
+        "p05_rank": 67.0,
+        "p95_rank": 69.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Eau Claire",
+        "base_rank": 68,
+        "base_score": 0.3006,
+        "median_rank": 68.0,
+        "p05_rank": 67.0,
+        "p95_rank": 68.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Ozaukee",
+        "base_rank": 69,
+        "base_score": 0.2873,
+        "median_rank": 69.0,
+        "p05_rank": 68.0,
+        "p95_rank": 70.0,
+        "rank_band_90pct": 2.0,
+        "max_shift": 1
+      },
+      {
+        "county": "Oneida",
+        "base_rank": 70,
+        "base_score": 0.2755,
+        "median_rank": 70.0,
+        "p05_rank": 69.0,
+        "p95_rank": 70.0,
+        "rank_band_90pct": 1.0,
+        "max_shift": 2
+      },
+      {
+        "county": "Washington",
+        "base_rank": 71,
+        "base_score": 0.2309,
+        "median_rank": 71.0,
+        "p05_rank": 71.0,
+        "p95_rank": 71.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      },
+      {
+        "county": "Calumet",
+        "base_rank": 72,
+        "base_score": 0.1967,
+        "median_rank": 72.0,
+        "p05_rank": 72.0,
+        "p95_rank": 72.0,
+        "rank_band_90pct": 0.0,
+        "max_shift": 0
+      }
+    ],
+    "structural_checks": {
+      "svi_0pct_vs_15pct_spearman": 0.955,
+      "svi_25pct_vs_15pct_spearman": 0.98,
+      "linear_p1_vs_quadratic_p2_spearman": 0.987,
+      "cubic_p3_vs_quadratic_p2_spearman": 0.988
+    }
+  },
+  "data_dictionary": [
+    {
+      "domain": "Natural Hazards (25%)",
+      "input": "FEMA NRI Census Tract Expected Annual Loss (Flood, Tornado, Winter Storm)",
+      "source": "FEMA National Risk Index (tract table, population-weighted across 1,526 WI tracts)",
+      "years": "2023-2025 release",
+      "coverage": "72/72 counties",
+      "how_used": "Exposure component (used once per hazard); rolled up to county via tract populations, then Wisconsin midpoint percentile."
+    },
+    {
+      "domain": "Natural Hazards (25%)",
+      "input": "NOAA NCEI Storm Events (Flood, Tornado, Winter, Thunderstorm, Straight-Line Wind)",
+      "source": "NOAA NCEI Storm Events Database (local CSV archive)",
+      "years": "2006-2026",
+      "coverage": "72/72 counties",
+      "how_used": "Historical event frequency and property damage percentiles inside hazard exposure."
+    },
+    {
+      "domain": "Natural Hazards (25%)",
+      "input": "OpenFEMA Disaster Declarations & NOAA nClimDiv Precipitation Trends",
+      "source": "OpenFEMA API (weekly cache) & NOAA nClimDiv observed county trends",
+      "years": "1951-2025 (climate), 2000-2026 (FEMA)",
+      "coverage": "72/72 counties",
+      "how_used": "Flood declaration history and observed precipitation trend ratio inside flood exposure."
+    },
+    {
+      "domain": "Natural Hazards (25%)",
+      "input": "Census ACS Housing & Demographics (Mobile Homes, Age 65+)",
+      "source": "US Census ACS 5-Year (data/census/)",
+      "years": "2023",
+      "coverage": "72/72 counties",
+      "how_used": "Physical vulnerability inside wind, tornado, flood, and winter storm sub-scores."
+    },
+    {
+      "domain": "Active Shooter (10%)",
+      "input": "Gun Violence Archive (GVA) Incidents, NCES SSOCS Safety, Mental Health & Lethal Means",
+      "source": "GVA Wisconsin export (2016-2026), NCES SSOCS 2019-2020, CHR 2025 & CDC PLACES MHLTH",
+      "years": "2016-2026",
+      "coverage": "72/72 counties",
+      "how_used": "Five-factor weighted EVR model (no 15% shrink, no 0.10 floor), then Wisconsin midpoint percentile."
+    },
+    {
+      "domain": "Health Metrics (25%)",
+      "input": "Chronic Disease Burden (COPD, Diabetes, CHD, Current Asthma)",
+      "source": "CDC PLACES County Age-Adjusted Prevalence (Socrata API + snapshot)",
+      "years": "2023",
+      "coverage": "72/72 counties",
+      "how_used": "30% of Health domain (mean Wisconsin midpoint percentile across four conditions)."
+    },
+    {
+      "domain": "Health Metrics (25%)",
+      "input": "Childhood MMR Vaccination Coverage",
+      "source": "WI DHS Wisconsin Immunization Registry (WIR) County CSV",
+      "years": "2024-2025",
+      "coverage": "72/72 counties",
+      "how_used": "20% of Health domain (inverted percentile: lower coverage = higher risk)."
+    },
+    {
+      "domain": "Health Metrics (25%)",
+      "input": "Primary Care Physicians per 100k & Seasonal Flu Vaccination",
+      "source": "County Health Rankings (CHR 2025)",
+      "years": "2025",
+      "coverage": "70-71/72 counties (renormalized where missing)",
+      "how_used": "Primary Care 20% and Flu Vaccination 15% of Health domain (inverted percentiles)."
+    },
+    {
+      "domain": "Health Metrics (25%)",
+      "input": "Share of Residents Age 65+",
+      "source": "US Census ACS 5-Year (data/census/wisconsin_demographics.csv)",
+      "years": "2023",
+      "coverage": "72/72 counties",
+      "how_used": "15% of Health domain (higher share 65+ = higher vulnerability). Weekly NSSP/NNDSS signals are display context only."
+    },
+    {
+      "domain": "Air Quality (10%)",
+      "input": "NOAA NESDIS HMS Wildfire Smoke Polygons (Light, Medium, Heavy)",
+      "source": "NOAA NESDIS Satellite Analysis Branch daily shapefiles (monthly cache + snapshot)",
+      "years": "2016-2025 (3,651 days)",
+      "coverage": "72/72 counties",
+      "how_used": "70% recent 5-yr weighted smoke days + 30% 5-yr vs prior 5-yr trend; 100% weight in unmonitored counties, 45% in monitored counties."
+    },
+    {
+      "domain": "Air Quality (10%)",
+      "input": "EPA AirData Annual AQI by County (USG+ Days & 90th Percentile AQI)",
+      "source": "US EPA AirData Pre-Generated Annual Files (monthly cache + snapshot)",
+      "years": "2021-2025",
+      "coverage": "29/72 monitored counties",
+      "how_used": "55% weight via quadratic mean with NOAA HMS in monitored counties; unmonitored counties cleanly renormalize without placeholders."
+    },
+    {
+      "domain": "Extreme Heat (10%)",
+      "input": "WI DHS Heat Vulnerability Index (HVI) Raw County Z-Score",
+      "source": "WI DHS HVI ArcGIS MapServer (quarterly cache + local JSON)",
+      "years": "2024-2025",
+      "coverage": "72/72 counties",
+      "how_used": "Direct Wisconsin midpoint percentile of raw block-group-aggregated county HVI z-score (no min-max forcing to 0.0)."
+    },
+    {
+      "domain": "Dam Failure (5%)",
+      "input": "High- and Significant-Hazard Dams & Downstream Exposure",
+      "source": "WI DNR / USACE National Inventory of Dams (NID)",
+      "years": "2025-2026",
+      "coverage": "72/72 counties",
+      "how_used": "Hazard-only EVR score (no internal SVI), converted to Wisconsin midpoint percentile."
+    },
+    {
+      "domain": "Vector-Borne Disease (5%)",
+      "input": "County Lyme Disease & West Nile Virus Incidence + Observed Warming Trend",
+      "source": "WI DHS EPHT Surveillance CSV (weekly cache) & NOAA nClimDiv",
+      "years": "2019-2025",
+      "coverage": "72/72 counties",
+      "how_used": "Empirical-Bayes shrunk incidence rates + observed warming amplifier (no internal SVI), converted to Wisconsin midpoint percentile."
+    },
+    {
+      "domain": "Hazmat - Industrial (5%)",
+      "input": "EPA TRI / EPCRA Industrial Chemical Facilities & Pipeline/Rail Proximity",
+      "source": "US EPA TRI County Counts & PHMSA/Infrastructure layers",
+      "years": "2024-2025",
+      "coverage": "72/72 counties",
+      "how_used": "Hazard-only EVR score (no internal SVI), converted to Wisconsin midpoint percentile."
+    },
+    {
+      "domain": "Hazmat - Agricultural (5%)",
+      "input": "USDA NASS Agricultural Chemical / Cropland Footprint & Rural Exposure",
+      "source": "USDA NASS / WI DATCP County Agricultural Profile",
+      "years": "2022-2025",
+      "coverage": "72/72 counties",
+      "how_used": "Hazard-only EVR score (no internal SVI), converted to Wisconsin midpoint percentile."
+    },
+    {
+      "domain": "Composite Vulnerability (15%)",
+      "input": "CDC/ATSDR Social Vulnerability Index (SVI) Overall County Score",
+      "source": "CDC/ATSDR SVI (data/svi/wisconsin_svi_data.json)",
+      "years": "2022",
+      "coverage": "72/72 counties",
+      "how_used": "Applied exactly once at the composite layer on the Wisconsin midpoint percentile scale: Overall = 0.85 * Hazard_Composite + 0.15 * SVI_Percentile."
+    }
+  ]
+}

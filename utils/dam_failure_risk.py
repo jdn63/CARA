@@ -426,24 +426,20 @@ def calculate_dam_failure_risk(county_name: str) -> Dict[str, Any]:
     downstream_result = _compute_downstream_population_exposure(county_name, census, dam_data)
     downstream_pop_exposure = downstream_result['pct_exposed']
 
+    # Physical/demographic dam vulnerability only; CDC SVI is applied once at
+    # the composite layer (v30.6).
     vulnerability_score = min(1.0, (
-        (downstream_pop_exposure * 0.30) +
-        (svi['socioeconomic'] * 0.20) +
-        (svi['household_composition'] * 0.15) +
-        (svi['housing_transportation'] * 0.15) +
-        (census['elderly_factor'] * 0.10) +
-        (svi['minority_status'] * 0.10)
+        (downstream_pop_exposure * 0.70) +
+        (census['elderly_factor'] * 0.30)
     ))
 
-    # Dam-failure resilience: FEMA NRI Community Resilience (HVRI
-    # BRIC) plus a real per-dam credit for Emergency Action Plans (NID
-    # 'has_eap' field).
-    resilience_raw = get_community_resilience(county_name)
-
+    # Real per-dam credit for Emergency Action Plans (NID 'has_eap' field);
+    # neutral 0.5 base instead of repeating FEMA NRI BRIC (v30.6).
+    resilience_raw = 0.5
     if dam_data.get('has_eap', False):
         resilience_raw += 0.15
-
     resilience_raw = max(0.1, min(0.9, resilience_raw))
+    health_factor = 1.0
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,

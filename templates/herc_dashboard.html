@@ -226,9 +226,9 @@
 
     {% include "dashboard/_score_provenance.html" %}
 
-    <!-- Category: Biological (24% combined weight) -->
+    <!-- Category: Biological (30% combined weight) -->
     <div class="category-section">
-        <div class="category-header category-disease">Biological (24% combined weight)</div>
+        <div class="category-header category-disease">Biological (30% combined weight)</div>
         <div class="row g-2">
 
         <!-- Infectious Disease Risk -->
@@ -281,15 +281,14 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3>{{ "%.2f"|format(risk_data.vector_borne_disease_risk|default(0)) }}
-                        {{ show_work_btn('vbd-info', 'Vector-Borne Disease Risk (Regional Average)',
-                        '<div class="formula-line">Risk = (Exposure x Vulnerability) x (1.5 - Resilience) x HIF</div>'
+                        {{ show_work_btn('vbd-info', 'Vector-Borne Disease Baseline Risk (Regional Average)',
+                        '<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (WI 72-county percentile)</div>'
                         ~ '<div class="formula-line">Regional Avg = ' ~ "%.3f"|format(risk_data.vector_borne_disease_risk|default(0)) ~ '</div>'
                         ~ '<ul class="component-list">'
-                        ~ '<li>Exposure: Lyme/WNV incidence rates, land cover, climate trend</li>'
-                        ~ '<li>Vulnerability: outdoor workforce, elderly, rural, SVI</li>'
-                        ~ '<li>Resilience: surveillance programs, public awareness</li>'
+                        ~ '<li>Exposure: Lyme/WNV incidence rates, land cover, observed county warming trend</li>'
+                        ~ '<li>Vulnerability: outdoor workforce, older adults, rural demographics</li>'
                         ~ '</ul>'
-                        ~ '<div class="data-source">County-balanced average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: WI DHS EPHT (lyme-county.csv, west-nile-data-county.csv, 2019-2024), CDC SVI 2022</div>'
+                        ~ '<div class="data-source">Population-weighted regional average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: WI DHS EPHT, NOAA nClimDiv, NLCD 2021. Local preparedness/resilience is left to practitioner judgment.</div>'
                         ) }}
                         </h3>
                         <span class="badge bg-{{ 'danger' if risk_data.vector_borne_disease_risk|default(0) > 0.6 else 'warning' if risk_data.vector_borne_disease_risk|default(0) > 0.3 else 'success' }}">
@@ -316,9 +315,9 @@
         </div>
     </div>
 
-    <!-- Category: Natural Hazards (28% combined weight) -->
+    <!-- Category: Natural Hazards (25% combined weight) -->
     <div class="category-section">
-        <div class="category-header category-hazards">Natural Hazards (28% combined weight)</div>
+        <div class="category-header category-hazards">Natural Hazards (25% combined weight)</div>
         <div class="row g-2">
 
         {% for hazard_type in ['flood', 'tornado', 'winter_storm', 'thunderstorm', 'straight_line_wind'] %}
@@ -332,10 +331,10 @@
                     <div class="mb-3">
                         <div class="d-flex justify-content-between">
                             <h6>Regional Avg Score:
-                            {{ show_work_btn(hazard_type ~ '-info', (hazard_type|format_risk_type) ~ ' Risk (Regional Average)',
-                            '<div class="formula-line">Risk = (Exp x Vuln) x (1.5 - Resil) x HIF</div>'
+                            {{ show_work_btn(hazard_type ~ '-info', (hazard_type|format_risk_type) ~ ' Baseline Risk (Regional Average)',
+                            '<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (WI 72-county percentile)</div>'
                             ~ '<div class="formula-line">Regional Avg = ' ~ "%.3f"|format(score) ~ '</div>'
-                            ~ '<div class="data-source">County-balanced average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: FEMA NRI (tract table retrieved 2025), NOAA Storm Events (trailing 20 years), OpenFEMA Declarations, CDC SVI 2022, U.S. Census ACS 2022</div>'
+                            ~ '<div class="data-source">Population-weighted regional average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: FEMA NRI (population-weighted WI tracts), NOAA Storm Events (2006-2026), OpenFEMA Declarations, U.S. Census ACS. Local preparedness/resilience is left to practitioner judgment.</div>'
                             ) }}
                             </h6>
                             <h6 class="fw-bold text-{{ 'danger' if score > 0.6 else 'warning' if score > 0.3 else 'success' }}">
@@ -367,9 +366,9 @@
         </div>
     </div>
 
-    <!-- Category: Environmental (30% combined weight) -->
+    <!-- Category: Environmental (25% combined weight) -->
     <div class="category-section">
-        <div class="category-header category-environmental">Environmental (30% combined weight)</div>
+        <div class="category-header category-environmental">Environmental (25% combined weight)</div>
         <div class="row g-2">
 
         <!-- Air Quality Risk -->
@@ -381,15 +380,14 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3>{{ "%.2f"|format(risk_data.air_quality_risk|default(0)) }}
-                        {{ show_work_btn('aq-info', 'Air Quality Risk (Regional Average)',
-                        '<div class="formula-line">Risk = (Exp x Vuln) x (1.5 - Resil) x HIF</div>'
+                        {{ show_work_btn('aq-info', 'Air Quality Baseline Risk (Regional Average)',
+                        '<div class="formula-line">Baseline Risk = Measured NOAA HMS Wildfire Smoke + EPA AirData AQI (WI 72-county percentile)</div>'
                         ~ '<div class="formula-line">Regional Avg = ' ~ "%.3f"|format(risk_data.air_quality_risk|default(0)) ~ '</div>'
                         ~ '<ul class="component-list">'
-                        ~ '<li>Exposure: AQI readings, PM2.5/ozone concentrations</li>'
-                        ~ '<li>Vulnerability: respiratory disease prevalence (COPD), elderly, SVI</li>'
-                        ~ '<li>Resilience: healthcare access, primary care density</li>'
+                        ~ '<li>NOAA HMS Wildfire Smoke (2016-2025): all 72 Wisconsin counties</li>'
+                        ~ '<li>EPA AirData Annual AQI (2021-2025): 29 monitored Wisconsin counties</li>'
                         ~ '</ul>'
-                        ~ '<div class="data-source">County-balanced average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: EPA AirNow API (daily scheduler cache), CDC PLACES, County Health Rankings 2025</div>'
+                        ~ '<div class="data-source">Population-weighted regional average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Local preparedness/resilience is left to practitioner judgment.</div>'
                         ) }}
                         </h3>
                         <span class="badge bg-{{ 'danger' if risk_data.air_quality_risk|default(0) > 0.6 else 'warning' if risk_data.air_quality_risk|default(0) > 0.3 else 'success' }}">
@@ -420,15 +418,14 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3>{{ "%.2f"|format(risk_data.extreme_heat_risk|default(0)) }}
-                        {{ show_work_btn('heat-info', 'Extreme Heat Risk (Regional Average)',
-                        '<div class="formula-line">Risk = WI DHS Heat Vulnerability Index (HVI) county score, 0-1</div>'
+                        {{ show_work_btn('heat-info', 'Extreme Heat Baseline Risk (Regional Average)',
+                        '<div class="formula-line">Baseline Risk = WI DHS Heat Vulnerability Index (HVI) county percentile (0-1)</div>'
                         ~ '<div class="formula-line">Regional Avg = ' ~ "%.3f"|format(risk_data.extreme_heat_risk|default(0)) ~ '</div>'
                         ~ '<ul class="component-list">'
                         ~ '<li>Exposure: HVI environmental sub-index</li>'
                         ~ '<li>Vulnerability: HVI health and population sub-indices (mean)</li>'
-                        ~ '<li>Resilience: FEMA NRI Community Resilience (HVRI BRIC index; informational only, not composited into the score)</li>'
                         ~ '</ul>'
-                        ~ '<div class="data-source">County-balanced average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: WI DHS Heat Vulnerability Index (live ArcGIS layer, county-aggregated); FEMA NRI Community Resilience (tract table retrieved 2025)</div>'
+                        ~ '<div class="data-source">Population-weighted regional average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Source: WI DHS Heat Vulnerability Index (county-aggregated). Local preparedness/resilience is left to practitioner judgment.</div>'
                         ) }}
                         </h3>
                         <span class="badge bg-{{ 'danger' if risk_data.extreme_heat_risk|default(0) > 0.6 else 'warning' if risk_data.extreme_heat_risk|default(0) > 0.3 else 'success' }}">
@@ -459,15 +456,14 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3>{{ "%.2f"|format(risk_data.dam_failure_risk|default(0)) }}
-                        {{ show_work_btn('dam-info', 'Dam Failure Risk (Regional Average)',
-                        '<div class="formula-line">Risk = (Exp x Vuln) x (1.5 - Resil) x HIF</div>'
+                        {{ show_work_btn('dam-info', 'Dam Failure Baseline Risk (Regional Average)',
+                        '<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (WI 72-county percentile)</div>'
                         ~ '<div class="formula-line">Regional Avg = ' ~ "%.3f"|format(risk_data.dam_failure_risk|default(0)) ~ '</div>'
                         ~ '<ul class="component-list">'
-                        ~ '<li>Exposure: downstream population, dam hazard class, NID condition rating</li>'
-                        ~ '<li>Vulnerability: floodplain residents, critical infrastructure, SVI</li>'
-                        ~ '<li>Resilience: Emergency Action Plans, inspection history</li>'
+                        ~ '<li>Exposure: downstream population, dam hazard class, federal flood declarations</li>'
+                        ~ '<li>Vulnerability: inundation-zone population and county density</li>'
                         ~ '</ul>'
-                        ~ '<div class="data-source">County-balanced average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: WI DNR Dam Safety Database (weekly cache), USACE NID ArcGIS FeatureServer</div>'
+                        ~ '<div class="data-source">Population-weighted regional average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: WI DNR Dam Safety Database, USACE NID. Local preparedness/resilience is left to practitioner judgment.</div>'
                         ) }}
                         </h3>
                         <span class="badge bg-{{ 'danger' if risk_data.dam_failure_risk|default(0) > 0.6 else 'warning' if risk_data.dam_failure_risk|default(0) > 0.3 else 'success' }}">
@@ -492,9 +488,9 @@
         </div>
     </div>
 
-    <!-- Category: Security (18% weight) -->
+    <!-- Category: Security (10% weight) -->
     <div class="category-section">
-        <div class="category-header category-safety">Security (18% weight)</div>
+        <div class="category-header category-safety">Security (10% weight)</div>
         <div class="row g-2">
 
         <!-- Active Shooter Risk -->
@@ -506,15 +502,14 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3>{{ "%.2f"|format(risk_data.active_shooter_risk|default(0)) }}
-                        {{ show_work_btn('shooter-info', 'Active Shooter Risk (Regional Average)',
-                        '<div class="formula-line">Risk = (Exp x Vuln) x (1.5 - Resil) x HIF</div>'
+                        {{ show_work_btn('shooter-info', 'Active Shooter Baseline Risk (Regional Average)',
+                        '<div class="formula-line">Baseline Risk = Five-Factor Exposure &amp; Vulnerability Model (WI 72-county percentile)</div>'
                         ~ '<div class="formula-line">Regional Avg = ' ~ "%.3f"|format(risk_data.active_shooter_risk|default(0)) ~ '</div>'
                         ~ '<ul class="component-list">'
-                        ~ '<li>Exposure: historical incidents, density of soft targets, population</li>'
-                        ~ '<li>Vulnerability: public venue density, large gathering capacity, SVI</li>'
-                        ~ '<li>Resilience: law enforcement response time, trauma center access, preparedness training</li>'
+                        ~ '<li>Exposure: historical GVA incidents (2016-2026) and population density</li>'
+                        ~ '<li>Vulnerability: school safety, mental health access, social fragility, lethal means rurality</li>'
                         ~ '</ul>'
-                        ~ '<div class="data-source">County-balanced average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: GVA Wisconsin export 2016-2026, NCES SSOCS 2019-2020, Census ACS 2022, CDC SVI 2022, CHR 2025, CDC PLACES, RAND 2022, USDA RUCC 2023</div>'
+                        ~ '<div class="data-source">Population-weighted regional average across ' ~ (risk_data.unique_counties_count or (risk_data.counties|length)) ~ ' counties (' ~ risk_data.jurisdiction_count ~ ' jurisdictions). Sources: GVA WI 2016-2026, NCES SSOCS, CHR 2025, CDC PLACES, USDA RUCC 2023. Local preparedness/resilience is left to practitioner judgment.</div>'
                         ) }}
                         </h3>
                         <span class="badge bg-{{ 'danger' if risk_data.active_shooter_risk|default(0) > 0.6 else 'warning' if risk_data.active_shooter_risk|default(0) > 0.3 else 'success' }}">

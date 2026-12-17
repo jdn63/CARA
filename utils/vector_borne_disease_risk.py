@@ -351,28 +351,16 @@ def calculate_vector_borne_disease_risk(county_name: str) -> Dict[str, Any]:
         (exposure_factors['climate_trend'] * 0.15)
     ))
 
+    # Physical/demographic VBD vulnerability only; CDC SVI is applied once at
+    # the composite layer (v30.6).
     vulnerability_score = min(1.0, (
-        (outdoor_workforce_factor * 0.20) +
-        (census['elderly_factor'] * 0.20) +
-        (census['rural_factor'] * 0.15) +
-        (svi['socioeconomic'] * 0.20) +
-        (svi['household_composition'] * 0.15) +
-        (svi['minority_status'] * 0.10)
+        (outdoor_workforce_factor * 0.40) +
+        (census['elderly_factor'] * 0.35) +
+        (census['rural_factor'] * 0.25)
     ))
 
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
-    resilience_raw = get_community_resilience(county_name)
-
-    # Use the vector_borne_disease health-impact factor (1.2 default), NOT the
-    # flood HIF that was used previously by mistake. VBD health consequences
-    # (Lyme, WNV) are unrelated to flood health burden, so using the flood key
-    # was producing incorrectly-amplified VBD scores in flood-prone counties
-    # and incorrectly-dampened VBD scores in non-flood counties.
-    health_factor = 1.2
-    try:
-        health_factor = get_health_impact_factor(county_name, 'vector_borne_disease')
-    except Exception:
-        health_factor = 1.2
+    resilience_raw = 0.5
+    health_factor = 1.0
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,

@@ -102,6 +102,27 @@ def methodology():
                            message="An error occurred while loading the methodology page. Please try again.")
 
 
+@public_bp.route('/validation-report')
+def validation_report():
+    """Display the CARA validation, sensitivity analysis, and data dictionary report."""
+    import json
+    import os
+
+    report_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        'docs',
+        'validation_and_sensitivity_report.json',
+    )
+    report = None
+    if os.path.exists(report_path):
+        try:
+            with open(report_path, 'r', encoding='utf-8') as fh:
+                report = json.load(fh)
+        except Exception as e:
+            logger.error(f"Error reading validation report JSON: {e}")
+    return render_template('validation_report.html', report=report)
+
+
 @public_bp.route('/data-snapshots')
 def data_snapshots():
     """Display the dated yearly data snapshots inventory and refresh guide"""

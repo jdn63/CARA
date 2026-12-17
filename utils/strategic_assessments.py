@@ -30,22 +30,13 @@ def get_strategic_air_quality_assessment(county_name: str, jurisdiction_id: Opti
     except Exception as e:
         logger.error(f"Error getting strategic air quality assessment: {str(e)}")
         return {
-            'strategic_assessment': {
-                'baseline_risk': 0.4,
-                'seasonal_risk': 0.4,
-                'trend_risk': 0.4,
-                'climate_projection_risk': 0.4,
-                'vulnerability_score': 0.4
-            },
-            'temporal_components': {
-                'baseline': 0.24,
-                'seasonal': 0.10,
-                'trend': 0.06,
-                'acute': 0.0
-            },
-            'composite_risk_score': 0.40,
+            'county': county_name,
+            'available': False,
+            'composite_risk_score': None,
+            'scoring_basis': 'unavailable',
+            'data_sources': [],
             'planning_context': {
-                'assessment_type': 'fallback',
+                'assessment_type': 'measured_unavailable',
                 'focus': 'annual_preparedness_planning'
             }
         }

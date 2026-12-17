@@ -323,27 +323,9 @@ class ActiveShooterRiskModel:
                 
         except Exception as e:
             logger.warning(f"Youth disconnectedness data unavailable for {county_name}: {str(e)}")
-            
-            try:
-                svi_data = get_svi_data(county_name)
-                socioeconomic_svi = svi_data.get('socioeconomic', 0.5)
-                
-                if county_name.lower() in ['milwaukee', 'racine', 'kenosha']:
-                    base_adjustment = 0.1
-                elif county_name.lower() in ['dane', 'la crosse']:
-                    base_adjustment = -0.1
-                elif county_name.lower() in ['menominee', 'forest', 'sawyer']:
-                    base_adjustment = 0.15
-                else:
-                    base_adjustment = 0.0
-                
-                proxy_score = max(0.0, min(1.0, socioeconomic_svi + base_adjustment))
-                logger.info(f"Using SVI-based estimate for youth disconnectedness in {county_name}: {proxy_score:.2f}")
-                return proxy_score
-                    
-            except Exception as ex:
-                logger.error(f"SVI proxy also unavailable for {county_name}: {str(ex)}")
-                return 0.56
+            # Neutral 0.50 when ACS youth disconnectedness is unavailable;
+            # do not substitute SVI (applied once at the composite layer, v30.6).
+            return 0.50
 
     def get_social_community_fragility(self, county_name: str) -> Tuple[float, Dict[str, Any]]:
         """
@@ -356,28 +338,17 @@ class ActiveShooterRiskModel:
             Tuple of (score, metrics_dict)
         """
         try:
-            # Get CDC Social Vulnerability Index data 
-            svi_data = get_svi_data(county_name)
-            
-            # Extract the social cohesion component (household composition)
-            social_cohesion = svi_data.get('household_composition', 0.5)
-            
-            # Get single-household percentage from actual Census data
+            # Get single-household percentage from Census data (no SVI here;
+            # CDC SVI is applied once at the composite layer, v30.6).
             single_household_pct = self._get_single_household_percentage(county_name)
-            
-            # Calculate social isolation score using Census data on single-person households
-            # and other demographic factors that contribute to social isolation
-            isolation_score = self._calculate_isolation_score(county_name, single_household_pct, social_cohesion)
-
-            # Combine scores: SVI household composition (55%) + social isolation (45%).
-            # Hate crime data removed — FBI CJIS API is restricted to authorized government use.
-            composite_score = (social_cohesion * 0.55) + (isolation_score * 0.45)
+            isolation_score = self._calculate_isolation_score(county_name, single_household_pct, 0.5)
+            composite_score = isolation_score
 
             return composite_score, {
-                "svi_score": round(social_cohesion, 2),
+                "svi_score": round(isolation_score, 2),
                 "social_isolation": round(isolation_score, 2),
                 "single_household_pct": round(single_household_pct, 1),
-                "data_sources": ["CDC SVI", "Census ACS - Real Data"],
+                "data_sources": ["Census ACS - Real Data"],
                 "data_quality": "high"
             }
 

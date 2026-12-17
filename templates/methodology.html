@@ -5,6 +5,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 style="color: var(--primary-blue, #1f4788);">Risk Assessment Methodology</h1>
         <div class="btn-group">
+            <a href="/validation-report" class="btn btn-primary">Validation &amp; Sensitivity Report</a>
             <a href="/" class="btn btn-outline-primary">Home</a>
             <a href="javascript:void(0);" onclick="goToDashboard()" class="btn btn-outline-secondary">Dashboard</a>
         </div>
@@ -15,7 +16,7 @@
             <li class="breadcrumb-item"><a href="#overview">Overview</a></li>
             <li class="breadcrumb-item"><a href="#data-sources">Data Sources</a></li>
             <li class="breadcrumb-item"><a href="#overall-risk">Overall Risk Score</a></li>
-            <li class="breadcrumb-item"><a href="#evr-framework">EVR Framework</a></li>
+            <li class="breadcrumb-item"><a href="#evr-framework">Baseline Risk Framework</a></li>
             <li class="breadcrumb-item"><a href="#natural-hazards">Natural Hazards</a></li>
             <li class="breadcrumb-item"><a href="#health-metrics">Health Metrics</a></li>
             <li class="breadcrumb-item"><a href="#vector-borne">Vector-Borne Disease</a></li>
@@ -150,9 +151,9 @@
                             <td>GeoJSON boundary data for 11 federally-recognized tribal nations, including reservation and off-reservation trust land polygons. County weights are pre-computed from a spatial area overlay (GeoPandas, EPSG:3174 Great Lakes Albers equal-area projection).</td>
                         </tr>
                         <tr>
-                            <td><strong>EPA AirNow API</strong></td>
-                            <td><span class="badge bg-info text-dark">Daily (scheduler every 24 h; max acceptable cache age 2 days)</span></td>
-                            <td>Air quality index readings; cache-only mode populated by background scheduler</td>
+                            <td><strong>NOAA NESDIS HMS Wildfire Smoke Polygons &amp; US EPA AirData Annual AQI</strong></td>
+                            <td><span class="badge bg-info text-dark">Monthly (scheduler every 720 h; committed snapshot + shared cache)</span></td>
+                            <td>Measured 10-year daily satellite wildfire smoke plumes (Light/Medium/Heavy smoke days, 2016-2025) for all 72 WI counties plus EPA AirData annual ground-monitor AQI summaries (2021-2025) for all 29 monitored WI counties. Replaced hand-typed baselines and viewing-date multipliers in v30.7.</td>
                         </tr>
                         <tr>
                             <td><strong>NOAA/NWS Excessive Heat Outlook</strong></td>
@@ -272,15 +273,15 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Natural Hazards</td><td><strong>26%</strong></td><td class="small">Highest annualized expected losses in WI per FEMA NRI; covers 5 sub-types (flood, tornado, winter storm, thunderstorm, straight-line wind)</td></tr>
-                        <tr><td>Active Shooter</td><td><strong>17%</strong></td><td class="small">CDC/ASPR identifies as high-consequence threat requiring dedicated PHEP planning</td></tr>
-                        <tr><td>Health Metrics (Infectious Disease)</td><td><strong>16%</strong></td><td class="small">Core CDC PHEP capability; respiratory disease surveillance and vaccination coverage</td></tr>
-                        <tr><td>Air Quality</td><td><strong>11%</strong></td><td class="small">Growing impact from increasing wildfire smoke episodes (EPA); geographically uneven across WI</td></tr>
-                        <tr><td>Extreme Heat</td><td><strong>10%</strong></td><td class="small">Leading weather-related cause of death nationally (NOAA); tempered by WI's northern latitude</td></tr>
-                        <tr><td>Dam Failure</td><td><strong>7%</strong></td><td class="small">Standalone EVR domain using WI DNR/USACE NID dam inventory; downstream population inundation exposure</td></tr>
-                        <tr><td>Vector-Borne Disease</td><td><strong>7%</strong></td><td class="small">Lyme disease and West Nile Virus; real county-level incidence rates from WI DHS EPHT with an observed county-warming amplifier (NOAA nClimDiv)</td></tr>
-                        <tr><td>Hazmat - Industrial</td><td><strong>3%</strong></td><td class="small">Fixed-site industrial chemical release planning (EPCRA Tier II facility density and proximity)</td></tr>
-                        <tr><td>Hazmat - Agricultural</td><td><strong>3%</strong></td><td class="small">Agricultural chemical release planning (anhydrous ammonia, pesticides, manure-gas incidents)</td></tr>
+                        <tr><td>Natural Hazards</td><td><strong>25%</strong></td><td class="small">Co-equal anchor: highest annualized expected losses in WI per FEMA NRI; covers 5 sub-types (flood, tornado, winter storm, thunderstorm, straight-line wind)</td></tr>
+                        <tr><td>Health Metrics (County Health)</td><td><strong>25%</strong></td><td class="small">Co-equal anchor: core public health preparedness pillar across 5 county-specific indicators (chronic disease burden, MMR and flu vaccination gaps, primary care access, age 65+ share)</td></tr>
+                        <tr><td>Active Shooter</td><td><strong>10%</strong></td><td class="small">High-consequence, low-frequency mass-violence threat requiring PHEP behavioral-health and coordination planning</td></tr>
+                        <tr><td>Extreme Heat</td><td><strong>10%</strong></td><td class="small">Leading weather-related cause of death nationally (NOAA); scored from the WI DHS Heat Vulnerability Index</td></tr>
+                        <tr><td>Air Quality</td><td><strong>10%</strong></td><td class="small">Growing impact from wildfire smoke episodes and ozone/PM2.5 across WI (NOAA HMS 10-year smoke + EPA AirData AQI)</td></tr>
+                        <tr><td>Dam Failure</td><td><strong>5%</strong></td><td class="small">Standalone EVR domain using WI DNR/USACE NID dam inventory; downstream population inundation exposure</td></tr>
+                        <tr><td>Vector-Borne Disease</td><td><strong>5%</strong></td><td class="small">Lyme disease and West Nile Virus; real county-level incidence rates from WI DHS EPHT with an observed county-warming amplifier (NOAA nClimDiv)</td></tr>
+                        <tr><td>Hazmat - Industrial</td><td><strong>5%</strong></td><td class="small">Fixed-site industrial chemical release planning (EPA TRI, EPCRA Tier II, statutory regional hazmat teams)</td></tr>
+                        <tr><td>Hazmat - Agricultural</td><td><strong>5%</strong></td><td class="small">Agricultural chemical release planning (anhydrous ammonia, pesticides, manure-gas incidents)</td></tr>
                     </tbody>
                     <tfoot>
                         <tr class="table-light"><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td></tr>
@@ -291,6 +292,38 @@
                 <strong>Weight sources:</strong> Domain weights are informed by FEMA National Risk Index annualized expected loss data for Wisconsin, CDC PHEP capability priorities, Wisconsin DHS Hazard Vulnerability Assessment guidance, and historical disaster declaration frequency (FEMA, 2000-2024). These weights are configurable; jurisdictions may adjust them in <code>config/risk_weights.yaml</code> based on local hazard profiles and planning priorities.
             </div>
             <div class="alert alert-secondary mt-3">
+                <strong>One Wisconsin Percentile Scale and Single SVI Step (December 2026, v30.6):</strong>
+                <ul class="mb-2 mt-2 small">
+                    <li><strong>Midpoint percentile scale:</strong> Every hazard domain and natural-hazard sub-score is converted to its 72-county Wisconsin midpoint percentile before weighting: <code>(count(&lt; x) + 0.5 * count(== x)) / N</code>, stored on 0.00 to 1.00 (0 to 100 percentile). No county is forced to 0.0 or 1.0, ties receive the exact average rank, and missing domains remain unavailable (excluded with remaining weights renormalized).</li>
+                    <li><strong>FEMA NRI used once, population-weighted:</strong> FEMA National Risk Index census-tract values are population-weighted across all 1,526 Wisconsin census tracts when rolled up to counties, and used once per hazard (in exposure), rather than repeated in resilience or health-impact multipliers.</li>
+                    <li><strong>CDC SVI applied once:</strong> Social Vulnerability Index (SVI) is removed from individual hazard calculators and blended exactly once at the composite layer with a documented 15% weight: <code>Overall = 0.85 * Hazard_Composite + 0.15 * SVI_Percentile</code>.</li>
+                    <li><strong>Risk labels:</strong> Low Risk (&lt; 0.33, bottom third of Wisconsin counties), Moderate Risk (0.33 to 0.66, middle third), and High Risk (&gt;= 0.67, top third).</li>
+                </ul>
+                <div class="table-responsive mt-2">
+                    <table class="table table-sm table-bordered mb-0 bg-white">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Domain</th>
+                                <th class="text-end">Stated Weight (v30.10)</th>
+                                <th class="text-end">Before v30.6 Share</th>
+                                <th class="text-end">Current Actual Share</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small">
+                            <tr><td>Natural Hazards</td><td class="text-end">25.0%</td><td class="text-end">11.5%</td><td class="text-end"><strong>21.4%</strong></td></tr>
+                            <tr><td>Health Metrics</td><td class="text-end">25.0%</td><td class="text-end">29.6%</td><td class="text-end"><strong>21.5%</strong></td></tr>
+                            <tr><td>Active Shooter</td><td class="text-end">10.0%</td><td class="text-end">3.6%</td><td class="text-end"><strong>9.4%</strong></td></tr>
+                            <tr><td>Extreme Heat</td><td class="text-end">10.0%</td><td class="text-end">13.9%</td><td class="text-end"><strong>11.4%</strong></td></tr>
+                            <tr><td>Air Quality</td><td class="text-end">10.0%</td><td class="text-end">33.0%</td><td class="text-end"><strong>12.1%</strong></td></tr>
+                            <tr><td>Dam Failure</td><td class="text-end">5.0%</td><td class="text-end">0.2%</td><td class="text-end"><strong>4.9%</strong></td></tr>
+                            <tr><td>Vector-Borne Disease</td><td class="text-end">5.0%</td><td class="text-end">4.1%</td><td class="text-end"><strong>4.9%</strong></td></tr>
+                            <tr><td>Hazmat - Industrial</td><td class="text-end">5.0%</td><td class="text-end">0.4%</td><td class="text-end"><strong>8.0%</strong></td></tr>
+                            <tr><td>Hazmat - Agricultural</td><td class="text-end">5.0%</td><td class="text-end">0.9%</td><td class="text-end"><strong>6.5%</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="alert alert-secondary mt-3">
                 <strong>Emergency Management mode retired (December 2026, v30.3):</strong> The separate Emergency Management toggle, EM weight set, and WEM regional views were retired so CARA uses one Public Health scoring method that is simpler to explain, test, and validate. Former EM and WEM URLs redirect to the home page.
             </div>
             <p class="small mb-0"><strong>Why quadratic mean?</strong> Unlike a simple weighted average, the quadratic mean (root mean square) gives greater emphasis to higher-risk domains. A jurisdiction with one domain at 0.9 risk will score meaningfully higher than one where all domains sit at 0.4, even if the weighted averages would be similar.</p>
@@ -299,59 +332,42 @@
 
     <div class="card mb-4" id="evr-framework">
         <div class="card-header bg-primary text-white">
-            <h2 class="h5 mb-0">Residual Risk Formula (CARA EVR Transform)</h2>
+            <h2 class="h5 mb-0">Baseline Risk Framework (Exposure and Vulnerability)</h2>
         </div>
         <div class="card-body">
-            <p>Individual risk domains are calculated using the <strong>CARA-specific Exposure-Vulnerability-Resilience (EVR) transform</strong>. This formula is applied consistently across natural hazards, utilities, and extreme heat domains.</p>
+            <p>CARA measures <strong>baseline hazard and population vulnerability risk</strong> across Wisconsin counties using standardized public datasets. For multi-factor hazard domains (such as natural hazards, dam failure, vector-borne disease, and hazardous materials), each county's raw score combines <strong>Exposure</strong> and <strong>Vulnerability</strong> before being placed on the 72-county Wisconsin midpoint percentile scale (0.00 to 1.00).</p>
             <div class="alert alert-info">
-                <p class="font-monospace mb-0"><strong>Residual Risk = (Exposure × Vulnerability) × (1.5 - Resilience) × Health Impact Factor</strong></p>
+                <p class="font-monospace mb-1"><strong>Baseline Risk = Exposure &times; Vulnerability</strong></p>
+                <p class="mb-0 small">Each domain is then converted to its 72-county Wisconsin midpoint percentile before weighting into the overall score, and CDC Social Vulnerability Index (SVI) is blended once at the composite layer (15% weight).</p>
             </div>
-            <div class="alert alert-warning">
-                <h6 class="mb-2">CARA EVR Transform vs FEMA NRI: Not the Same Formula</h6>
-                <p class="mb-2">The CARA EVR transform above is <strong>not</strong> the FEMA National Risk Index residual-risk formula. The FEMA NRI form is:</p>
-                <p class="font-monospace mb-2"><strong>Risk (FEMA NRI) = Exposure × AnnualLossRate × (1 + SVI) / (1 + ResilienceRating)</strong></p>
-                <p class="mb-1">The two formulas differ in two material ways and will produce different numbers even given identical inputs:</p>
-                <ol class="mb-2">
-                    <li>CARA uses <span class="font-monospace">(1.5 - Resilience)</span> as a bounded linear modifier. With Resilience in [0.1, 0.9] the modifier spans 0.6x to 1.4x and is exactly 1.0x (neutral) at the 0.5 midpoint, so below-average resilience amplifies risk and above-average resilience genuinely attenuates it below the <span class="font-monospace">E × V</span> baseline. FEMA NRI reaches attenuation differently, through its <span class="font-monospace">(1 + R)</span> denominator, which divides the numerator down as R rises.</li>
-                    <li>CARA folds vulnerability (including CDC SVI themes) directly into the <span class="font-monospace">E × V</span> product as a multiplier in [0, 1]. FEMA NRI uses <span class="font-monospace">(1 + SVI)</span>, a multiplier in [1, 2].</li>
-                </ol>
-                <p class="small mb-0">FEMA NRI Expected Annual Loss Score (EALS) data <em>is</em> used as the source for the CARA Health Impact Factor surface below, so FEMA NRI inputs do feed CARA scores; the residual-risk transform itself is CARA-specific. An EM planner cross-walking county scores between CARA and FEMA NRI should expect different numbers.</p>
+            <div class="alert alert-secondary">
+                <h6 class="mb-2">Why CARA Reports Baseline Risk Rather Than Residual Risk</h6>
+                <p class="mb-2 small">In emergency preparedness, true <strong>residual risk</strong> means the risk remaining <em>after</em> accounting for local mitigation, agency plans, staffing, exercises, warning systems, and response capacity. Standardized county-level public datasets can measure hazard exposure and population vulnerability consistently across all 72 counties, but they cannot observe local agency readiness or community-level mitigation investments.</p>
+                <p class="mb-0 small">Rather than guessing local resilience from indirect proxies, CARA intentionally reports an objective <strong>Baseline Risk (Exposure and Vulnerability)</strong> profile and leaves local preparedness and resilience assessment to practitioners during planning meetings (for example, alongside CARA's Kaiser Permanente HVA export). Incorporating practitioner-entered local resilience data to calculate true local residual risk is planned as a future tool enhancement.</p>
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <h6>Component Definitions</h6>
+                    <h6>Core Components</h6>
                     <ul>
-                        <li><strong>Exposure (0&ndash;1):</strong> Hazard likelihood based on historical data and geographic factors</li>
-                        <li><strong>Vulnerability (0&ndash;1):</strong> Population and infrastructure susceptibility; incorporates CDC SVI themes and Census demographics</li>
-                        <li><strong>Resilience (0&ndash;1):</strong> Community adaptive capacity; enters as a bounded linear modifier <span class="font-monospace">(1.5 - Resilience)</span> centered at neutral for average resilience, not a denominator divisor</li>
-                        <li><strong>Health Impact Factor (0.8&ndash;1.5):</strong> Derived from FEMA NRI EALS data via <code>_calculate_normalized_health_factor</code>; adjusts for health consequences of the specific hazard</li>
+                        <li><strong>Exposure (0&ndash;1):</strong> Hazard frequency, intensity, or geographic presence based on historical federal and state data.</li>
+                        <li><strong>Vulnerability (0&ndash;1):</strong> Physical and demographic susceptibility (such as older-adult share, mobile-home stock, and population density), with CDC SVI applied once at the overall composite layer.</li>
                     </ul>
                 </div>
                 <div class="col-md-6">
-                    <h6>Resilience as a Centered Modifier</h6>
-                    <p>The <span class="font-monospace">(1.5 - Resilience)</span> term means:</p>
-                    <ul>
-                        <li>Low resilience (0.1) &rarr; <strong>1.4&times;</strong> modifier (amplifies risk)</li>
-                        <li>Medium resilience (0.5) &rarr; <strong>1.0&times;</strong> modifier (neutral)</li>
-                        <li>High resilience (0.9) &rarr; <strong>0.6&times;</strong> modifier (attenuates risk)</li>
-                    </ul>
-                    <p class="small mb-0">Average (0.5) resilience leaves the <span class="font-monospace">E × V</span> baseline unchanged; above-average resilience genuinely attenuates risk below the baseline, and below-average resilience amplifies it. Earlier CARA versions used <span class="font-monospace">(2.0 - Resilience)</span>, a pure amplifier that could never attenuate below the baseline; an external methodology review (2026-07) found that form contradicted the documented neutral midpoint and shifted the score distribution upward against the absolute action-plan thresholds, so the term was recentered.</p>
+                    <h6>Risk Level Categories (Wisconsin Percentile Thirds)</h6>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <span class="badge bg-success px-3 py-2">&lt; 0.33: Low Risk (Bottom Third)</span>
+                        <span class="badge bg-warning text-dark px-3 py-2">0.33 &ndash; 0.66: Moderate Risk (Middle Third)</span>
+                        <span class="badge bg-danger px-3 py-2">&ge; 0.67: High Risk (Top Third)</span>
+                    </div>
                 </div>
-            </div>
-            <hr>
-            <h6>Risk Level Categories</h6>
-            <div class="d-flex gap-3">
-                <span class="badge bg-secondary px-3 py-2">0.0 &ndash; 0.2: Very Low</span>
-                <span class="badge bg-success px-3 py-2">0.2 &ndash; 0.4: Low</span>
-                <span class="badge bg-warning text-dark px-3 py-2">0.4 &ndash; 0.7: Moderate</span>
-                <span class="badge bg-danger px-3 py-2">0.7 &ndash; 1.0: High</span>
             </div>
         </div>
     </div>
 
     <div class="card mb-4" id="natural-hazards">
         <div class="card-header bg-primary text-white">
-            <h2 class="h5 mb-0">Natural Hazards Domain (26% of Overall)</h2>
+            <h2 class="h5 mb-0">Natural Hazards Domain (25% of Overall)</h2>
         </div>
         <div class="card-body">
             <p>The natural hazards score is the <strong>equal-weighted quadratic mean (RMS, p=2)</strong> of four hazard types, each calculated using the EVR framework described above. This is consistent with the outer PHRAT formula and ensures that a single high-severity hazard type elevates the domain score more than a simple average would.</p>
@@ -376,11 +392,11 @@
                 </table>
             </div>
 
-            <h6>EVR Components by Hazard</h6>
+            <h6>Baseline Risk Components by Hazard</h6>
             <ul>
                 <li><strong>Exposure:</strong> FEMA NRI baseline scores supplemented by NOAA Storm Events historical counts and property damage. Each exposure component is held on its native 0-1 scale with a single layer of documented weights (no hidden pre-scaling). NOAA event counts and property-damage totals are normalized to per-year rates and percentile-ranked across all 72 Wisconsin counties so large urban counties do not dominate by area alone. For flood (updated December 2026, v30.5): NRI 40%, NOAA storm-events percentile 30%, NOAA flood property-damage percentile 15%, and observed precipitation trend 15% (NOAA nClimDiv county measurement); earlier hand-typed county lists were retired so every county is scored from the same measured federal datasets. Tornado, winter storm, and thunderstorm exposures use the same single-weight-layer pattern, each with a NOAA storm-events percentile term (tornado 35%, winter storm 30%, thunderstorm 40%); straight-line wind weights NOAA events 70% and derecho-corridor climatology 30%. Static climate-projection multipliers were retired from every hazard formula in August 2026 (see the climate section below).</li>
-                <li><strong>Vulnerability:</strong> All 4 CDC SVI themes with hazard-specific calibrated weights, plus Census ACS demographics (population aged 65+ (%), mobile home %, population density)</li>
-                <li><strong>Resilience:</strong> FEMA National Risk Index Community Resilience score (University of South Carolina HVRI Baseline Resilience Indicators for Communities, BRIC), aggregated from census tracts to the county mean and mapped linearly onto the EVR range [0.1, 0.9]. The EVR formula uses a <code>(1.5 - Resilience)</code> bounded linear modifier rather than a divisor: it is neutral (1.0x) at average resilience, magnifies risk for below-average resilience, and genuinely attenuates risk below the exposure-times-vulnerability baseline for above-average resilience. Earlier versions of CARA derived Resilience from inverse SVI socioeconomic and housing scores; because those same SVI themes also raise the Vulnerability term, one signal amplified risk twice (an external review finding). Adopting FEMA's own published community-resilience measure eliminates the direct reuse of SVI on both sides of the formula and mirrors the FEMA NRI pairing of social vulnerability with community resilience. Note that BRIC includes some socioeconomic components by design; the fix removes direct SVI reuse, it does not claim a purely non-demographic index. Hard-coded county bonus lists remain removed; the only remaining additive credits are citable per-entity facts (dam Emergency Action Plans from the National Inventory of Dams, and the statutory regional hazmat team under Wis. Stat. 323.13).</li>
+                <li><strong>Vulnerability:</strong> Physical and demographic susceptibility from U.S. Census ACS (population aged 65+ %, mobile home %, population density). CDC SVI is applied once at the overall composite layer (15% weight) rather than repeated inside each natural hazard.</li>
+                <li><strong>Local Preparedness &amp; Resilience:</strong> Not scored from public proxies; local mitigation and agency readiness are intentionally left to practitioner judgment (for example, alongside the Kaiser Permanente HVA export).</li>
             </ul>
             <div class="alert alert-secondary mb-0 mt-2">
                 <strong>Flood Exposure: Urban Stormwater Adjustment.</strong> FEMA NRI is calibrated primarily on riverine and coastal flooding. Wisconsin's densely urbanized southeastern counties (Milwaukee, Racine, Kenosha, Waukesha, Ozaukee, Washington) experience significant stormwater runoff and aging combined sewer overflow flooding that NRI does not measure. An additive +0.10 urban stormwater boost (capped at the 1.0 exposure ceiling) is applied to these counties, reflecting high impervious surface coverage and documented sewer infrastructure limitations. When a cross-county input is unavailable (NOAA storm-event rates, flood property damage, or the nClimDiv precipitation-trend snapshot), that term is dropped and the remaining flood weights renormalize so missing data does not silently lower every county's flood score.
@@ -528,49 +544,63 @@
 
     <div class="card mb-4" id="health-metrics">
         <div class="card-header bg-primary text-white">
-            <h2 class="h5 mb-0">Health Metrics / Infectious Disease Domain (16% of Overall)</h2>
+            <h2 class="h5 mb-0">County Health &amp; Infectious Disease Domain (25% of Overall)</h2>
         </div>
         <div class="card-body">
-            <p>Health metrics risk uses the EVR (Exposure-Vulnerability-Resilience) framework. Respiratory disease surveillance from Wisconsin DHS drives exposure; county-level COPD burden, MMR vaccination rates, and primary care access drive vulnerability and resilience.</p>
+            <p>Since v30.8 (December 2026), the Health domain is scored exclusively from five county-specific, multi-year strategic planning indicators on the 72-county Wisconsin midpoint percentile scale. Weekly statewide respiratory surveillance (CDC NSSP, NNDSS, NHSN) no longer moves the score and is displayed on the dashboard strictly as informational context.</p>
             <div class="table-responsive">
                 <table class="table table-bordered">
                     <thead class="table-light">
                         <tr>
-                            <th>EVR Component</th>
-                            <th>Inputs</th>
-                            <th>Data Source</th>
+                            <th>County Indicator</th>
+                            <th>Weight</th>
+                            <th>Direction &amp; Rationale</th>
+                            <th>Data Source &amp; Year</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="small">
                         <tr>
-                            <td><strong>Exposure</strong></td>
-                            <td>Flu activity (40%) + COVID-19 activity (40%) + RSV activity (20%); each normalized via sigmoid function from cases per 100k</td>
-                            <td>CDC NSSP Emergency Department Visits (data.cdc.gov/resource/vutn-jzwm, weekly)</td>
+                            <td><strong>Chronic Disease Burden</strong></td>
+                            <td><strong>30%</strong></td>
+                            <td>Higher age-adjusted COPD, Diabetes, Coronary Heart Disease, and Current Asthma prevalence increases severe-illness and hospitalization burden during surges.</td>
+                            <td>CDC PLACES (2023, 72/72 WI counties)</td>
                         </tr>
                         <tr>
-                            <td><strong>Vulnerability</strong></td>
-                            <td>MMR vaccination gap (primary driver, 0.1&ndash;0.9) + COPD prevalence modifier (up to +0.15 for high-COPD counties; normalized from 4.1%&ndash;10.2% WI range)</td>
-                            <td>WI DHS WIR County Immunization CSV (MMR) + CDC PLACES Socrata API (COPD)</td>
+                            <td><strong>Childhood MMR Vaccination Gap</strong></td>
+                            <td><strong>20%</strong></td>
+                            <td>Lower MMR coverage widens herd-immunity gaps and outbreak susceptibility (inverted percentile).</td>
+                            <td>WI DHS WIR County Immunization CSV (2024-2025, 72/72 WI counties)</td>
                         </tr>
                         <tr>
-                            <td><strong>Resilience</strong></td>
-                            <td>Inverse of MMR vaccination gap (base) + primary care physician density modifier (up to +0.15 for counties at or above 100 physicians per 100k)</td>
-                            <td>WI DHS WIR County Immunization CSV (MMR) + CHR 2025 (PC access)</td>
+                            <td><strong>Primary Care Capacity Gap</strong></td>
+                            <td><strong>20%</strong></td>
+                            <td>Fewer primary care physicians per 100,000 residents reduces baseline outpatient surge capacity (inverted percentile).</td>
+                            <td>County Health Rankings (2025, 70/72 WI counties)</td>
                         </tr>
                         <tr>
-                            <td><strong>Health Impact Factor</strong></td>
-                            <td>1.5 (maximum, applied uniformly &mdash; infectious disease carries the highest direct health consequence of all domains)</td>
-                            <td>FEMA NRI / CARA calibration</td>
+                            <td><strong>Seasonal Flu Vaccination Gap</strong></td>
+                            <td><strong>15%</strong></td>
+                            <td>Lower seasonal flu vaccination coverage increases preventable respiratory hospitalizations (inverted percentile).</td>
+                            <td>County Health Rankings / BRFSS (2025, 71/72 WI counties)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Older Adult Share (Age 65+)</strong></td>
+                            <td><strong>15%</strong></td>
+                            <td>Higher share of residents age 65 and older raises severe-outcome vulnerability across infectious and environmental hazards.</td>
+                            <td>US Census ACS 5-Year (2023, 72/72 WI counties)</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <h6>Strategic Vaccination Risk Multiplier</h6>
-            <p>After the base EVR score is computed, a <strong>strategic vaccination risk multiplier</strong> (0.7&ndash;2.0) is applied based on county-specific herd immunity gap analysis:</p>
-            <ul>
-                <li><strong>MMR gap:</strong> Each percentage point below the 95% measles herd immunity threshold adds 4% to the base multiplier (using county MMR rates from WI DHS WIR).</li>
-                <li><strong>Active measles outbreak flag:</strong> +30% multiplier when an active measles outbreak is present and the county is below threshold.</li>
-                <li><strong>School vulnerability:</strong> +20% multiplier when the school vulnerability index exceeds 0.7.</li>
+            <div class="alert alert-info mb-3 small">
+                <strong>Missing indicator handling &amp; weekly surveillance:</strong> If an indicator is unavailable for a county, remaining indicator weights are cleanly renormalized without fabricated defaults. Weekly CDC NSSP/NNDSS/NHSN signals remain visible in the Biological tile as clearly labeled statewide context only and do not change a county's strategic score.
+            </div>
+            <h6 class="text-muted">Legacy Notes (Pre-v30.8)</h6>
+            <p class="small text-muted">Prior to v30.8, a weekly statewide NSSP respiratory signal and strategic vaccination multiplier drove the score:</p>
+            <ul class="small text-muted">
+                <li><strong>MMR gap:</strong> Each percentage point below the 95% measles herd immunity threshold added 4% to the legacy multiplier.</li>
+                <li><strong>Active measles outbreak flag:</strong> +30% legacy multiplier when an active measles outbreak was present.</li>
+                <li><strong>School vulnerability:</strong> +20% legacy multiplier when the school vulnerability index exceeded 0.7.</li>
                 <li><strong>Flu gap:</strong> Counties more than 10 percentage points below the 70% flu herd immunity threshold receive a SEASONAL PRIORITY policy flag (using county flu rates from CHR 2025).</li>
                 <li><strong>Multiple simultaneous gaps:</strong> +15% compounding adjustment when 2 or more vaccination gaps exceed 5 percentage points.</li>
             </ul>
@@ -580,7 +610,7 @@
 
     <div class="card mb-4" id="vector-borne">
         <div class="card-header bg-primary text-white">
-            <h2 class="h5 mb-0">Vector-Borne Disease Domain (7% of Overall)</h2>
+            <h2 class="h5 mb-0">Vector-Borne Disease Domain (5% of Overall)</h2>
         </div>
         <div class="card-body">
             <p>Vector-borne disease risk covers Lyme disease and West Nile Virus (WNV) using real county-level incidence data from Wisconsin DHS, supplemented by environmental and climate range expansion factors.</p>
@@ -611,7 +641,7 @@
 
     <div class="card mb-4" id="active-shooter">
         <div class="card-header bg-primary text-white">
-            <h2 class="h5 mb-0">Active Shooter Domain (17% of Overall)</h2>
+            <h2 class="h5 mb-0">Active Shooter Domain (10% of Overall)</h2>
         </div>
         <div class="card-body">
             <p>The active shooter domain evaluates population-level environmental and social indicators correlated with elevated risk conditions. This framework is intended for public health preparedness planning, not individual threat assessment.</p>
@@ -660,7 +690,6 @@
             <ul>
                 <li><strong>Exposure:</strong> HVI environmental sub-index, mapped from z-score to 0-1</li>
                 <li><strong>Vulnerability:</strong> mean of the HVI health and population sub-indices, mapped from z-score to 0-1</li>
-                <li><strong>Resilience:</strong> FEMA NRI Community Resilience (HVRI BRIC index), county mean, shown for planning context only. An earlier display derived this from the inverse HVI socioeconomic sub-index, which relabeled a signal already inside the headline score; it now uses the independent FEMA measure. It is never composited into the heat score.</li>
             </ul>
 
             <h6>Heat-day and heat-illness observations</h6>
@@ -696,36 +725,33 @@
 
     <div class="card mb-4" id="air-quality">
         <div class="card-header bg-primary text-white">
-            <h2 class="h5 mb-0">Air Quality Domain (11% of Overall)</h2>
+            <h2 class="h5 mb-0">Air Quality Domain (10% of Overall)</h2>
         </div>
         <div class="card-body">
-            <p>Air quality risk combines current EPA AirNow data with strategic climate projections to assess long-term environmental health planning needs.</p>
+            <p>Since v30.7 (December 2026), air quality risk for every Wisconsin county is computed exclusively from measured multi-year federal data and does not change with the viewing date:</p>
             <h6>Components</h6>
             <ul>
-                <li><strong>Current AQI Baseline:</strong> EPA AirNow API data, retrieved via background scheduler and served from cache</li>
-                <li><strong>Climate Projections:</strong> 40% ozone increase and 110% wildfire smoke increase projected by 2050</li>
-                <li><strong>Strategic Assessment:</strong> 5-year historical baseline patterns integrated with forward-looking projections</li>
+                <li><strong>NOAA NESDIS HMS Wildfire Smoke Polygons (2016-2025, all 72 Wisconsin counties):</strong> Daily satellite-verified Light, Medium, and Heavy smoke plumes intersected with county boundaries. Scored from 70% recent 5-year average weighted smoke days (Heavy 1.0, Medium 0.5, Light 0.15) plus 30% 5-year vs prior 5-year smoke-day trend (2021-2025 vs 2016-2020) to capture climate-driven wildfire smoke increases.</li>
+                <li><strong>US EPA AirData Annual AQI by County (2021-2025, 29 monitored Wisconsin counties):</strong> Ground-monitored 5-year average Unhealthy-for-Sensitive-Groups plus Unhealthy days (60%) and 90th-percentile AQI (40%).</li>
+                <li><strong>Combining monitored and unmonitored counties:</strong> Monitored counties blend EPA AirData (55%) and NOAA HMS smoke (45%) via quadratic mean so neither severe ozone/PM2.5 days nor severe wildfire smoke dilutes the other. The 43 counties without an EPA ground monitor are scored 100% from NOAA HMS smoke data and explicitly labeled as unmonitored rather than assigned a placeholder.</li>
+                <li><strong>Common scale and SVI:</strong> Final county air quality scores are placed on the 72-county Wisconsin midpoint percentile scale before weighting. CDC SVI is not applied inside the air quality domain; it enters once at the composite layer (15% weight).</li>
             </ul>
-            <div class="alert alert-info mb-2">
-                <strong>Tribal Jurisdictions:</strong> Multi-point sampling is used for geographically distributed tribal jurisdictions to ensure representative air quality coverage across their boundaries.
-            </div>
-            <div class="alert alert-warning mb-0">
-                <strong>SVI Vulnerability Adjustment:</strong> After the base air quality score is calculated, a CDC SVI multiplier combining the housing/transportation and socioeconomic themes (capped at 1.5x) is applied before the score enters the PHRAT formula. This reflects that communities with greater social vulnerability experience higher health burdens from the same air quality conditions.
+            <div class="alert alert-info mb-0">
+                <strong>No viewing-date drift or fake fallbacks:</strong> Refreshed by the background scheduler into the shared cache (with a committed snapshot fallback). User requests never call external APIs, and any missing county renders as Data unavailable instead of a flat default.
             </div>
         </div>
     </div>
 
     <div class="card mb-4" id="dam-failure">
         <div class="card-header bg-primary text-white">
-            <h2 class="h5 mb-0">Dam Failure Domain (7% of Overall)</h2>
+            <h2 class="h5 mb-0">Dam Failure Domain (5% of Overall)</h2>
         </div>
         <div class="card-body">
-            <p>Dam failure risk is a standalone EVR domain assessing the probability and downstream consequence of dam failure for each Wisconsin county.</p>
-            <h6>EVR Components</h6>
+            <p>Dam failure risk is a standalone baseline-risk domain assessing the probability and downstream consequence of dam failure for each Wisconsin county.</p>
+            <h6>Baseline Risk Components</h6>
             <ul>
-                <li><strong>Exposure:</strong> Dam count, hazard class (High/Significant/Low per USACE/WI DNR classification), and dam condition ratings for dams within or upstream of the jurisdiction</li>
-                <li><strong>Vulnerability:</strong> Downstream population exposure within modeled inundation zones; population density (Census ACS); CDC SVI housing/transportation theme</li>
-                <li><strong>Resilience:</strong> Emergency Action Plan (EAP) availability, dam inspection recency, and watershed management capacity</li>
+                <li><strong>Exposure:</strong> Dam count, hazard class (High/Significant/Low per USACE/WI DNR classification), and federal flood-declaration history for dams within or upstream of the jurisdiction</li>
+                <li><strong>Vulnerability:</strong> Downstream population exposure within modeled inundation zones and county population density (Census ACS); CDC SVI enters once at the overall composite layer</li>
             </ul>
             <h6>Data Sources</h6>
             <div class="table-responsive">

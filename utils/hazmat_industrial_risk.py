@@ -197,14 +197,11 @@ def _vulnerability_score(county_name: str) -> Dict[str, Any]:
 
     elderly_factor = min(1.0, max(0.05, (elderly_pct - 10.0) / 25.0))
 
-    # Population sensitivity and access-to-care barriers.
+    # Physical/demographic population sensitivity only; CDC SVI is applied once
+    # at the composite layer (v30.6).
     vulnerability = (
-        socioeconomic * 0.25
-        + housing_transport * 0.20
-        + elderly_factor * 0.15
-        + household * 0.15
-        + minority * 0.15
-        + pop_density_factor * 0.10
+        elderly_factor * 0.55
+        + pop_density_factor * 0.45
     )
 
     return {
@@ -221,12 +218,9 @@ def _vulnerability_score(county_name: str) -> Dict[str, Any]:
 
 
 def _resilience_score(county_name: str) -> Dict[str, Any]:
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing the
-    # former inverse-SVI base that double-counted the socioeconomic SVI
-    # theme already present in the Vulnerability term (external review
-    # finding, resolved).  The citable statutory regional hazmat team
-    # credit (Wis. Stat. 323.13) is retained.
-    base = get_community_resilience(county_name)
+    # Neutral 0.5 base plus the citable statutory regional hazmat team credit
+    # (Wis. Stat. 323.13); no repeated FEMA NRI BRIC (v30.6).
+    base = 0.5
     notes = []
     if county_name in STATUTORY_REGIONAL_HAZMAT_TEAM_COUNTIES:
         base += 0.20

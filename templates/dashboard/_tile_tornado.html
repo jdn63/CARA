@@ -11,28 +11,25 @@
                         <div class="d-flex justify-content-between">
                             <h6>Overall Risk Score:
 {% if risk_data.tornado_components is defined %}
-{{ show_work_btn('tornado-info', 'Tornado Risk Calculation',
-'<div class="formula-line">Risk = (Exp × Vuln) × (1.5 - Resil) × HIF</div>'
-~ '<div class="formula-line">= (' ~ "%.3f"|format(risk_data.tornado_components.exposure) ~ ' × ' ~ "%.3f"|format(risk_data.tornado_components.vulnerability) ~ ') × (1.5 - ' ~ "%.3f"|format(risk_data.tornado_components.resilience) ~ ') × ' ~ "%.3f"|format(risk_data.tornado_components.health_impact) ~ '</div>'
-~ '<div class="formula-line">= ' ~ "%.3f"|format(risk_data.tornado_risk) ~ '</div>'
+{{ show_work_btn('tornado-info', 'Tornado Baseline Risk Calculation',
+'<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (converted to WI 72-county percentile)</div>'
+~ '<div class="formula-line">Raw E &times; V = ' ~ "%.3f"|format(risk_data.tornado_components.exposure) ~ ' &times; ' ~ "%.3f"|format(risk_data.tornado_components.vulnerability) ~ ' &rarr; Percentile Score = ' ~ "%.3f"|format(risk_data.tornado_risk) ~ '</div>'
 ~ '<ul class="component-list">'
-~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.tornado_components.exposure) ~ ' (NRI 40%, NOAA events 35%, alley proximity 15%, terrain 10%)</li>'
-~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.tornado_components.vulnerability) ~ ' (4 SVI themes + Census demographics)</li>'
-~ '<li>Resilience: ' ~ "%.3f"|format(risk_data.tornado_components.resilience) ~ ' (FEMA NRI Community Resilience, HVRI BRIC index)</li>'
-~ '<li>Health Impact Factor: ' ~ "%.3f"|format(risk_data.tornado_components.health_impact) ~ ' (FEMA NRI population loss data)</li>'
+~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.tornado_components.exposure) ~ ' (FEMA NRI 40%, NOAA events 35%, alley proximity 15%, terrain 10%)</li>'
+~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.tornado_components.vulnerability) ~ ' (Census ACS mobile homes, age 65+, population density; CDC SVI enters once at overall composite)</li>'
 ~ '</ul>'
-~ '<div class="data-source">Sources: FEMA NRI (tract table retrieved 2025), NOAA Storm Events (trailing 20 years), OpenFEMA Declarations, CDC SVI 2022, U.S. Census ACS 2022; plus CARA geographic heuristics (tornado-corridor and open-terrain county lists, 25% of exposure)</div>'
+~ '<div class="data-source">Sources: FEMA NRI (population-weighted across 1,526 WI tracts), NOAA Storm Events (2006-2026), U.S. Census ACS. Local preparedness/resilience is left to practitioner judgment.</div>'
 ) }}
 {% endif %}
 </h6>
-                            <h6 class="fw-bold text-{{ 'danger' if risk_data.tornado_risk > 0.6 else 'warning' if risk_data.tornado_risk > 0.3 else 'success' }}">
+                            <h6 class="fw-bold text-{{ 'danger' if risk_data.tornado_risk >= 0.67 else 'warning' if risk_data.tornado_risk >= 0.33 else 'success' }}">
                                 {{ "%.2f"|format(risk_data.tornado_risk) }}
                                 
                                 <!-- Percentile display removed -->
                             </h6>
                         </div>
                         <div class="progress" style="height: 10px;">
-                            <div class="progress-bar bg-{{ 'danger' if risk_data.tornado_risk > 0.6 else 'warning' if risk_data.tornado_risk > 0.3 else 'success' }}" 
+                            <div class="progress-bar bg-{{ 'danger' if risk_data.tornado_risk >= 0.67 else 'warning' if risk_data.tornado_risk >= 0.33 else 'success' }}" 
                                  role="progressbar" 
                                  style="width: {{ risk_data.tornado_risk * 100 }}%" 
                                  aria-valuenow="{{ risk_data.tornado_risk * 100 }}" 
@@ -44,11 +41,11 @@
                     {% call col.section('tornado-details', 'Risk Components & Metrics') %}
                     <!-- Risk Components -->
                     <div class="mb-4">
-                        <h6 class="text-muted mb-3">Risk Components</h6>
+                        <h6 class="text-muted mb-3">Baseline Risk Components</h6>
                         <div class="row g-2">
                             {% if risk_data.tornado_components is defined %}
                                 <!-- Exposure Component -->
-                                <div class="col-4">
+                                <div class="col-6">
                                     <div class="p-2 border rounded text-center">
                                         <span class="d-block badge bg-danger mb-1">Exposure</span>
                                         <span class="h5">{{ "%.2f"|format(risk_data.tornado_components.exposure) }}</span>
@@ -58,22 +55,12 @@
                                     </div>
                                 </div>
                                 <!-- Vulnerability Component -->
-                                <div class="col-4">
+                                <div class="col-6">
                                     <div class="p-2 border rounded text-center">
                                         <span class="d-block badge bg-warning text-dark mb-1">Vulnerability</span>
                                         <span class="h5">{{ "%.2f"|format(risk_data.tornado_components.vulnerability) }}</span>
                                         <div class="progress mt-1" style="height: 5px;">
                                             <div class="progress-bar bg-warning" style="width: {{ risk_data.tornado_components.vulnerability * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Resilience Component -->
-                                <div class="col-4">
-                                    <div class="p-2 border rounded text-center">
-                                        <span class="d-block badge bg-success mb-1">Resilience</span>
-                                        <span class="h5">{{ "%.2f"|format(risk_data.tornado_components.resilience) }}</span>
-                                        <div class="progress mt-1" style="height: 5px;">
-                                            <div class="progress-bar bg-success" style="width: {{ risk_data.tornado_components.resilience * 100 }}%"></div>
                                         </div>
                                     </div>
                                 </div>

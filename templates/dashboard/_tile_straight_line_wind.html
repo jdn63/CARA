@@ -11,26 +11,23 @@
                         <div class="d-flex justify-content-between">
                             <h6>Overall Risk Score:
 {% if risk_data.straight_line_wind_components is defined %}
-{{ show_work_btn('slw-info', 'Straight-Line Wind Risk Calculation',
-'<div class="formula-line">Risk = (Exp &times; Vuln) &times; (1.5 - Resil) &times; HIF</div>'
-~ '<div class="formula-line">= (' ~ "%.3f"|format(risk_data.straight_line_wind_components.exposure) ~ ' &times; ' ~ "%.3f"|format(risk_data.straight_line_wind_components.vulnerability) ~ ') &times; (1.5 - ' ~ "%.3f"|format(risk_data.straight_line_wind_components.resilience) ~ ') &times; ' ~ "%.3f"|format(risk_data.straight_line_wind_components.health_impact) ~ '</div>'
-~ '<div class="formula-line">= ' ~ "%.3f"|format(risk_data.straight_line_wind_risk) ~ '</div>'
+{{ show_work_btn('slw-info', 'Straight-Line Wind Baseline Risk Calculation',
+'<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (converted to WI 72-county percentile)</div>'
+~ '<div class="formula-line">Raw E &times; V = ' ~ "%.3f"|format(risk_data.straight_line_wind_components.exposure) ~ ' &times; ' ~ "%.3f"|format(risk_data.straight_line_wind_components.vulnerability) ~ ' &rarr; Percentile Score = ' ~ "%.3f"|format(risk_data.straight_line_wind_risk) ~ '</div>'
 ~ '<ul class="component-list">'
 ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.straight_line_wind_components.exposure) ~ ' (NOAA events 70%, derecho corridor 30%)</li>'
-~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.straight_line_wind_components.vulnerability) ~ ' (mobile-home stock dominant + tree-fall + SVI)</li>'
-~ '<li>Resilience: ' ~ "%.3f"|format(risk_data.straight_line_wind_components.resilience) ~ ' (FEMA NRI Community Resilience, HVRI BRIC index)</li>'
-~ '<li>Health Impact Factor: ' ~ "%.3f"|format(risk_data.straight_line_wind_components.health_impact) ~ ' (FEMA NRI population loss data)</li>'
+~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.straight_line_wind_components.vulnerability) ~ ' (Census ACS mobile-home stock and tree-fall/grid factors; CDC SVI enters once at overall composite)</li>'
 ~ '</ul>'
-~ '<div class="data-source">Sources: NOAA Storm Events (Thunderstorm Wind / Strong Wind / High Wind / Funnel Cloud, trailing 20 years), NOAA SPC derecho climatology, FEMA NRI (tract table retrieved 2025), CDC SVI 2022, U.S. Census ACS 2022 (mobile-home stock)</div>'
+~ '<div class="data-source">Sources: NOAA Storm Events (Thunderstorm Wind / Strong Wind / High Wind / Funnel Cloud, 2006-2026), NOAA SPC derecho climatology, U.S. Census ACS. Local preparedness/resilience is left to practitioner judgment.</div>'
 ) }}
 {% endif %}
 </h6>
-                            <h6 class="fw-bold text-{{ 'danger' if risk_data.straight_line_wind_risk > 0.6 else 'warning' if risk_data.straight_line_wind_risk > 0.3 else 'success' }}">
+                            <h6 class="fw-bold text-{{ 'danger' if risk_data.straight_line_wind_risk >= 0.67 else 'warning' if risk_data.straight_line_wind_risk >= 0.33 else 'success' }}">
                                 {{ "%.2f"|format(risk_data.straight_line_wind_risk) }}
                             </h6>
                         </div>
                         <div class="progress" style="height: 10px;">
-                            <div class="progress-bar bg-{{ 'danger' if risk_data.straight_line_wind_risk > 0.6 else 'warning' if risk_data.straight_line_wind_risk > 0.3 else 'success' }}"
+                            <div class="progress-bar bg-{{ 'danger' if risk_data.straight_line_wind_risk >= 0.67 else 'warning' if risk_data.straight_line_wind_risk >= 0.33 else 'success' }}"
                                  role="progressbar"
                                  style="width: {{ risk_data.straight_line_wind_risk * 100 }}%"
                                  aria-valuenow="{{ risk_data.straight_line_wind_risk * 100 }}"
@@ -42,10 +39,10 @@
                     {% call col.section('slw-details', 'Risk Components & Metrics') %}
                     <!-- Risk Components -->
                     <div class="mb-4">
-                        <h6 class="text-muted mb-3">Risk Components</h6>
+                        <h6 class="text-muted mb-3">Baseline Risk Components</h6>
                         <div class="row g-2">
                             {% if risk_data.straight_line_wind_components is defined %}
-                                <div class="col-4">
+                                <div class="col-6">
                                     <div class="p-2 border rounded text-center">
                                         <span class="d-block badge bg-danger mb-1">Exposure</span>
                                         <span class="h5">{{ "%.2f"|format(risk_data.straight_line_wind_components.exposure) }}</span>
@@ -54,21 +51,12 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-4">
+                                <div class="col-6">
                                     <div class="p-2 border rounded text-center">
                                         <span class="d-block badge bg-warning text-dark mb-1">Vulnerability</span>
                                         <span class="h5">{{ "%.2f"|format(risk_data.straight_line_wind_components.vulnerability) }}</span>
                                         <div class="progress mt-1" style="height: 5px;">
                                             <div class="progress-bar bg-warning" style="width: {{ risk_data.straight_line_wind_components.vulnerability * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="p-2 border rounded text-center">
-                                        <span class="d-block badge bg-success mb-1">Resilience</span>
-                                        <span class="h5">{{ "%.2f"|format(risk_data.straight_line_wind_components.resilience) }}</span>
-                                        <div class="progress mt-1" style="height: 5px;">
-                                            <div class="progress-bar bg-success" style="width: {{ risk_data.straight_line_wind_components.resilience * 100 }}%"></div>
                                         </div>
                                     </div>
                                 </div>

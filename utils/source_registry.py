@@ -175,6 +175,24 @@ CANONICAL_SOURCES: Dict[str, SourceSpec] = {
     ),
 
     # Environmental / weather
+    'county_health_indicators': SourceSpec(
+        display_name='County Strategic Health Indicators',
+        description='County-level CDC PLACES chronic disease, WI DHS MMR, CHR flu/PCP, and Census 65+ (monthly refresh)',
+        module='utils.data_source_refresher',
+        function='refresh_county_health_indicators_data',
+        refresh_interval_hours=720,
+        freshness_max_age_days=45,
+        legacy_aliases=(),
+    ),
+    'measured_air_quality': SourceSpec(
+        display_name='NOAA HMS Smoke & EPA AirData',
+        description='Measured county wildfire smoke polygons and annual AQI summaries (monthly refresh)',
+        module='utils.data_source_refresher',
+        function='refresh_measured_air_quality_data',
+        refresh_interval_hours=720,
+        freshness_max_age_days=45,
+        legacy_aliases=(),
+    ),
     'airnow': SourceSpec(
         display_name='EPA AirNow Air Quality',
         description='Daily AQI per county (daily refresh)',

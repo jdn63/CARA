@@ -118,14 +118,10 @@ def _vulnerability_score(county_name: str) -> Dict[str, Any]:
     # exposed farmworker households, fewer drift-buffer ordinances).
     rural_factor = min(1.0, max(0.0, 1.0 - (population / 300000.0)))
 
-    vulnerability = (
-        minority * 0.25       # farmworker / migrant household proxy
-        + socioeconomic * 0.20
-        + rural_factor * 0.20
-        + housing_transport * 0.15
-        + household * 0.10
-        + (1.0 - float(svi.get("overall", 0.5) or 0.5)) * 0.10
-    )
+    # Physical/demographic rural vulnerability only (bounded [0.30, 1.0] so
+    # populous agricultural counties like Dane still reflect real exposure);
+    # CDC SVI is applied once at the composite layer (v30.6).
+    vulnerability = 0.30 + (0.70 * rural_factor)
 
     return {
         "score": min(1.0, max(0.0, vulnerability)),
@@ -139,14 +135,8 @@ def _vulnerability_score(county_name: str) -> Dict[str, Any]:
 
 
 def _resilience_score(county_name: str) -> Dict[str, Any]:
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC), replacing the
-    # former inverse-SVI base that double-counted the socioeconomic SVI
-    # theme already present in the Vulnerability term (external review
-    # finding, resolved). See get_community_resilience docstring.
-    base = get_community_resilience(county_name)
-    notes = []
-    base = max(0.10, min(0.90, base))
-    return {"score": base, "notes": notes}
+    # Neutral 0.5 base; no repeated FEMA NRI BRIC (v30.6).
+    return {"score": 0.5, "notes": []}
 
 
 def calculate_hazmat_agricultural_risk(

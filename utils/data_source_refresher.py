@@ -144,6 +144,82 @@ def refresh_all_cdc_svi() -> Dict[str, Any]:
         return results
 
 
+def refresh_county_health_indicators_data() -> Dict[str, Any]:
+    """
+    Refresh county-specific strategic health indicators (CDC PLACES chronic
+    disease, WI DHS MMR, CHR flu vaccination & primary care, Census 65+) into
+    the shared persistent cache. Called monthly by scheduler (v30.8).
+    """
+    app = _get_app()
+    if not app:
+        return {'error': 'No Flask app available', 'success': 0, 'failed': 0}
+
+    with app.app_context():
+        from utils.county_health_domain import refresh_county_health_indicators
+        from utils.percentile_scale import clear_percentile_cache
+
+        started = datetime.utcnow().isoformat()
+        try:
+            payload = refresh_county_health_indicators(save_snapshot=False)
+            clear_percentile_cache()
+            cov = payload.get('sources', {}).get('cdc_places', {}).get('coverage_counties', 0)
+            return {
+                'source_type': 'county_health_indicators',
+                'started_at': started,
+                'completed_at': datetime.utcnow().isoformat(),
+                'success': cov,
+                'failed': max(0, 72 - cov),
+            }
+        except Exception as e:
+            logger.error(f"Error refreshing county health indicators: {e}")
+            return {
+                'source_type': 'county_health_indicators',
+                'started_at': started,
+                'error': str(e),
+                'success': 0,
+                'failed': 72,
+            }
+
+
+def refresh_measured_air_quality_data() -> Dict[str, Any]:
+    """
+    Refresh measured county air quality data (NOAA HMS wildfire smoke polygons
+    + EPA AirData annual county AQI summaries) into shared persistent cache.
+    Called monthly by scheduler (v30.7).
+    """
+    app = _get_app()
+    if not app:
+        return {'error': 'No Flask app available', 'success': 0, 'failed': 0}
+
+    with app.app_context():
+        from utils.measured_air_quality import refresh_measured_air_quality
+        from utils.percentile_scale import clear_percentile_cache
+
+        started = datetime.utcnow().isoformat()
+        try:
+            payload = refresh_measured_air_quality(save_snapshot=False)
+            clear_percentile_cache()
+            cov = payload.get('sources', {}).get('noaa_hms', {}).get('coverage_counties', 0)
+            mon = payload.get('sources', {}).get('epa_airdata', {}).get('coverage_counties', 0)
+            return {
+                'source_type': 'measured_air_quality',
+                'started_at': started,
+                'completed_at': datetime.utcnow().isoformat(),
+                'success': cov,
+                'monitored_counties': mon,
+                'failed': max(0, 72 - cov),
+            }
+        except Exception as e:
+            logger.error(f"Error refreshing measured air quality data: {e}")
+            return {
+                'source_type': 'measured_air_quality',
+                'started_at': started,
+                'error': str(e),
+                'success': 0,
+                'failed': 72,
+            }
+
+
 def refresh_all_epa_air_quality() -> Dict[str, Any]:
     """
     Refresh EPA Air Quality data for all Wisconsin counties.

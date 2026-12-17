@@ -19,21 +19,18 @@
                     {% if risk_data.hazmat_industrial_risk is defined and risk_data.hazmat_industrial_risk is number %}
                         <h3>{{ "%.2f"|format(risk_data.hazmat_industrial_risk) }}
                         {% if risk_data.hazmat_industrial_components %}
-                        {{ show_work_btn('hazmat-ind-info', 'Hazmat (Industrial) Risk Calculation',
-                          '<div class="formula-line">Risk = (Exposure &times; Vulnerability) &times; (1.5 - Resilience) &times; HIF</div>'
-                          ~ '<div class="formula-line">= (' ~ "%.3f"|format(risk_data.hazmat_industrial_components.exposure) ~ ' &times; ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.vulnerability) ~ ') &times; (1.5 - ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.resilience) ~ ') &times; ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.health_impact) ~ '</div>'
+                        {{ show_work_btn('hazmat-ind-info', 'Hazmat (Industrial) Baseline Risk Calculation',
+                          '<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (converted to WI 72-county percentile)</div>'
                           ~ '<ul class="component-list">'
                           ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.exposure) ~ ' (real EPA TRI facility counts for all 72 counties, plus a capped PHMSA pipeline-incident bump)</li>'
-                          ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.vulnerability) ~ ' (CDC SVI housing/transport + socioeconomic + Census urbanization)</li>'
-                          ~ '<li>Resilience: ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.resilience) ~ ' (FEMA NRI Community Resilience, HVRI BRIC index + statutory regional hazmat team per Wis. Stat. 323.13)</li>'
-                          ~ '<li>Health Impact Factor: ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.health_impact) ~ '</li>'
+                          ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.hazmat_industrial_components.vulnerability) ~ ' (Census urbanization and population proximity; CDC SVI enters once at overall composite)</li>'
                           ~ '</ul>'
-                          ~ '<div class="data-source">Sources: EPA TRI (current facility inventory); EPA EPCRA Tier II; Wisconsin Regional Hazmat Response System (Wis. Stat. 323.13); PHMSA pipeline incidents (trailing 20 years); CDC SVI 2022; U.S. Census ACS 2022</div>'
+                          ~ '<div class="data-source">Sources: EPA TRI; EPA EPCRA Tier II; Wisconsin Regional Hazmat Response System (Wis. Stat. 323.13); PHMSA pipeline incidents; U.S. Census ACS. Local preparedness/resilience is left to practitioner judgment.</div>'
                         ) }}
                         {% endif %}
                         </h3>
-                        <span class="badge bg-{{ 'danger' if risk_data.hazmat_industrial_risk > 0.6 else 'warning' if risk_data.hazmat_industrial_risk > 0.3 else 'success' }}">
-                            {{ 'High Risk' if risk_data.hazmat_industrial_risk > 0.6 else 'Medium Risk' if risk_data.hazmat_industrial_risk > 0.3 else 'Low Risk' }}
+                        <span class="badge bg-{{ 'danger' if risk_data.hazmat_industrial_risk >= 0.67 else 'warning' if risk_data.hazmat_industrial_risk >= 0.33 else 'success' }}">
+                            {{ 'High Risk' if risk_data.hazmat_industrial_risk >= 0.67 else 'Moderate Risk' if risk_data.hazmat_industrial_risk >= 0.33 else 'Low Risk' }}
                         </span>
                     {% else %}
                         <h3>&mdash;</h3>
@@ -44,9 +41,9 @@
                 {% call col.section('hazmat-ind-details', 'Risk Components & Metrics') %}
                 {% if risk_data.hazmat_industrial_components %}
                 <div class="mb-3">
-                    <h6 class="text-muted mb-2">Risk Component Breakdown</h6>
+                    <h6 class="text-muted mb-2">Baseline Risk Component Breakdown</h6>
                     <div class="row g-2">
-                        <div class="col-4">
+                        <div class="col-6">
                             <div class="p-2 border rounded text-center">
                                 <span class="d-block badge bg-danger mb-1">Exposure</span>
                                 <span class="h5">{{ "%.2f"|format(risk_data.hazmat_industrial_components.exposure) }}</span>
@@ -55,21 +52,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-4">
+                        <div class="col-6">
                             <div class="p-2 border rounded text-center">
                                 <span class="d-block badge bg-warning text-dark mb-1">Vulnerability</span>
                                 <span class="h5">{{ "%.2f"|format(risk_data.hazmat_industrial_components.vulnerability) }}</span>
                                 <div class="progress mt-1" style="height: 5px;">
                                     <div class="progress-bar bg-warning" style="width: {{ risk_data.hazmat_industrial_components.vulnerability * 100 }}%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="p-2 border rounded text-center">
-                                <span class="d-block badge bg-success mb-1">Resilience</span>
-                                <span class="h5">{{ "%.2f"|format(risk_data.hazmat_industrial_components.resilience) }}</span>
-                                <div class="progress mt-1" style="height: 5px;">
-                                    <div class="progress-bar bg-success" style="width: {{ risk_data.hazmat_industrial_components.resilience * 100 }}%"></div>
                                 </div>
                             </div>
                         </div>
@@ -123,21 +111,18 @@
                     {% if risk_data.hazmat_agricultural_risk is defined and risk_data.hazmat_agricultural_risk is number %}
                         <h3>{{ "%.2f"|format(risk_data.hazmat_agricultural_risk) }}
                         {% if risk_data.hazmat_agricultural_components %}
-                        {{ show_work_btn('hazmat-ag-info', 'Hazmat (Agricultural) Risk Calculation',
-                          '<div class="formula-line">Risk = (Exposure &times; Vulnerability) &times; (1.5 - Resilience) &times; HIF</div>'
-                          ~ '<div class="formula-line">= (' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.exposure) ~ ' &times; ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.vulnerability) ~ ') &times; (1.5 - ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.resilience) ~ ') &times; ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.health_impact) ~ '</div>'
+                        {{ show_work_btn('hazmat-ag-info', 'Hazmat (Agricultural) Baseline Risk Calculation',
+                          '<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (converted to WI 72-county percentile)</div>'
                           ~ '<ul class="component-list">'
                           ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.exposure) ~ ' (real USDA Census of Agriculture 2022: chemical and fertilizer expense, harvested cropland, milk-cow inventory, normalized statewide)</li>'
-                          ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.vulnerability) ~ ' (rural isolation + SVI minority/socioeconomic for farmworker households)</li>'
-                          ~ '<li>Resilience: ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.resilience) ~ ' (FEMA NRI Community Resilience, HVRI BRIC index)</li>'
-                          ~ '<li>Health Impact Factor: ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.health_impact) ~ '</li>'
+                          ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.hazmat_agricultural_components.vulnerability) ~ ' (rural isolation and farmworker demographics; CDC SVI enters once at overall composite)</li>'
                           ~ '</ul>'
-                          ~ '<div class="data-source">Sources: USDA NASS Census of Agriculture 2022; CDC NIOSH Agricultural Safety; EPA Worker Protection Standard; CDC SVI 2022. WI DATCP ACCP incident history is a documented barrier (no queryable per-county dataset) and is not a scoring input.</div>'
+                          ~ '<div class="data-source">Sources: USDA NASS Census of Agriculture 2022; CDC NIOSH Agricultural Safety; EPA Worker Protection Standard. Local preparedness/resilience is left to practitioner judgment.</div>'
                         ) }}
                         {% endif %}
                         </h3>
-                        <span class="badge bg-{{ 'danger' if risk_data.hazmat_agricultural_risk > 0.6 else 'warning' if risk_data.hazmat_agricultural_risk > 0.3 else 'success' }}">
-                            {{ 'High Risk' if risk_data.hazmat_agricultural_risk > 0.6 else 'Medium Risk' if risk_data.hazmat_agricultural_risk > 0.3 else 'Low Risk' }}
+                        <span class="badge bg-{{ 'danger' if risk_data.hazmat_agricultural_risk >= 0.67 else 'warning' if risk_data.hazmat_agricultural_risk >= 0.33 else 'success' }}">
+                            {{ 'High Risk' if risk_data.hazmat_agricultural_risk >= 0.67 else 'Moderate Risk' if risk_data.hazmat_agricultural_risk >= 0.33 else 'Low Risk' }}
                         </span>
                     {% else %}
                         <h3>&mdash;</h3>
@@ -148,9 +133,9 @@
                 {% call col.section('hazmat-ag-details', 'Risk Components & Metrics') %}
                 {% if risk_data.hazmat_agricultural_components %}
                 <div class="mb-3">
-                    <h6 class="text-muted mb-2">Risk Component Breakdown</h6>
+                    <h6 class="text-muted mb-2">Baseline Risk Component Breakdown</h6>
                     <div class="row g-2">
-                        <div class="col-4">
+                        <div class="col-6">
                             <div class="p-2 border rounded text-center">
                                 <span class="d-block badge bg-danger mb-1">Exposure</span>
                                 <span class="h5">{{ "%.2f"|format(risk_data.hazmat_agricultural_components.exposure) }}</span>
@@ -159,21 +144,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-4">
+                        <div class="col-6">
                             <div class="p-2 border rounded text-center">
                                 <span class="d-block badge bg-warning text-dark mb-1">Vulnerability</span>
                                 <span class="h5">{{ "%.2f"|format(risk_data.hazmat_agricultural_components.vulnerability) }}</span>
                                 <div class="progress mt-1" style="height: 5px;">
                                     <div class="progress-bar bg-warning" style="width: {{ risk_data.hazmat_agricultural_components.vulnerability * 100 }}%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="p-2 border rounded text-center">
-                                <span class="d-block badge bg-success mb-1">Resilience</span>
-                                <span class="h5">{{ "%.2f"|format(risk_data.hazmat_agricultural_components.resilience) }}</span>
-                                <div class="progress mt-1" style="height: 5px;">
-                                    <div class="progress-bar bg-success" style="width: {{ risk_data.hazmat_agricultural_components.resilience * 100 }}%"></div>
                                 </div>
                             </div>
                         </div>

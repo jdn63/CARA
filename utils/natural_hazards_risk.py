@@ -466,17 +466,17 @@ def calculate_enhanced_flood_risk(county_name: str) -> Dict[str, Any]:
         components_for_weighting, weights
     )
 
+    # Physical/demographic flood vulnerability only; CDC SVI is applied once at
+    # the composite layer (v30.6) so it is not double-counted across domains.
     vulnerability_score = min(1.0, (
-        (svi['housing_transportation'] * 0.30) +
-        (svi['socioeconomic'] * 0.20) +
-        (svi['household_composition'] * 0.15) +
-        (svi['minority_status'] * 0.10) +
-        (census['elderly_factor'] * 0.15) +
-        (census['mobile_home_factor'] * 0.10)
+        (census['elderly_factor'] * 0.60) +
+        (census['mobile_home_factor'] * 0.40)
     ))
 
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
-    resilience_raw = get_community_resilience(county_name)
+    # FEMA NRI is used once per hazard (in exposure above), not repeated as a
+    # second resilience or health-impact multiplier (v30.6).
+    resilience_raw = 0.5
+    health_factor = 1.0
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -603,18 +603,18 @@ def calculate_enhanced_tornado_risk(county_name: str) -> Dict[str, Any]:
         components_for_weighting, weights
     )
 
+    # Physical/demographic tornado vulnerability only; CDC SVI is applied once
+    # at the composite layer (v30.6).
     vulnerability_score = min(1.0, (
-        (svi['housing_transportation'] * 0.25) +
-        (svi['socioeconomic'] * 0.15) +
-        (svi['household_composition'] * 0.10) +
-        (svi['minority_status'] * 0.10) +
-        (census['mobile_home_factor'] * 0.25) +
-        (census['elderly_factor'] * 0.10) +
-        (census['pop_density_factor'] * 0.05)
+        (census['mobile_home_factor'] * 0.60) +
+        (census['elderly_factor'] * 0.25) +
+        (census['pop_density_factor'] * 0.15)
     ))
 
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
-    resilience_raw = get_community_resilience(county_name)
+    # FEMA NRI is used once per hazard (in exposure above), not repeated as a
+    # second resilience or health-impact multiplier (v30.6).
+    resilience_raw = 0.5
+    health_factor = 1.0
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -772,19 +772,19 @@ def calculate_enhanced_winter_storm_risk(county_name: str) -> Dict[str, Any]:
                           'Shawano', 'Waupaca', 'Clark', 'Marathon']:
         rural_isolation = 0.5
 
+    # Physical/demographic winter storm vulnerability only; CDC SVI is applied
+    # once at the composite layer (v30.6).
     vulnerability_score = min(1.0, (
-        (svi['housing_transportation'] * 0.20) +
-        (svi['socioeconomic'] * 0.10) +
-        (svi['household_composition'] * 0.15) +
-        (svi['minority_status'] * 0.05) +
-        (census['elderly_factor'] * 0.20) +
-        (census['mobile_home_factor'] * 0.05) +
-        (power_grid_vuln * 0.15) +
-        (rural_isolation * 0.10)
+        (census['elderly_factor'] * 0.40) +
+        (census['mobile_home_factor'] * 0.10) +
+        (power_grid_vuln * 0.30) +
+        (rural_isolation * 0.20)
     ))
 
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
-    resilience_raw = get_community_resilience(county_name)
+    # FEMA NRI is used once per hazard (in exposure above), not repeated as a
+    # second resilience or health-impact multiplier (v30.6).
+    resilience_raw = 0.5
+    health_factor = 1.0
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -926,19 +926,17 @@ def calculate_enhanced_thunderstorm_risk(county_name: str) -> Dict[str, Any]:
     elif county_name in moderate_tree_counties:
         tree_coverage = 0.6
 
+    # Physical/demographic thunderstorm vulnerability only; CDC SVI is applied
+    # once at the composite layer (v30.6).
     vulnerability_score = min(1.0, (
-        (svi['housing_transportation'] * 0.25) +
-        (svi['socioeconomic'] * 0.10) +
-        (svi['household_composition'] * 0.10) +
-        (svi['minority_status'] * 0.05) +
-        (census['elderly_factor'] * 0.10) +
-        (census['mobile_home_factor'] * 0.10) +
-        (flood_suscept * 0.15) +
-        (tree_coverage * 0.15)
+        (census['elderly_factor'] * 0.20) +
+        (census['mobile_home_factor'] * 0.20) +
+        (flood_suscept * 0.30) +
+        (tree_coverage * 0.30)
     ))
 
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
-    resilience_raw = get_community_resilience(county_name)
+    resilience_raw = 0.5
+    health_factor = 1.0
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,
@@ -1083,19 +1081,17 @@ def calculate_enhanced_straight_line_wind_risk(county_name: str) -> Dict[str, An
                           (1.0 - census['pop_density_factor']) * 0.5)
     rural_isolation = max(0.0, 1.0 - census['pop_density_factor'])
 
+    # Physical/demographic wind vulnerability only; CDC SVI is applied once at
+    # the composite layer (v30.6).
     vulnerability_score = min(1.0, (
-        (svi['housing_transportation'] * 0.20) +
-        (svi['socioeconomic'] * 0.10) +
-        (svi['household_composition'] * 0.10) +
-        (svi['minority_status'] * 0.05) +
-        (census['mobile_home_factor'] * 0.25) +
-        (tree_coverage * 0.15) +
-        (power_grid_vuln * 0.10) +
-        (rural_isolation * 0.05)
+        (census['mobile_home_factor'] * 0.45) +
+        (tree_coverage * 0.25) +
+        (power_grid_vuln * 0.20) +
+        (rural_isolation * 0.10)
     ))
 
-    # Resilience: FEMA NRI Community Resilience (HVRI BRIC).
-    resilience_raw = get_community_resilience(county_name)
+    resilience_raw = 0.5
+    health_factor = 1.0
 
     residual_risk = calculate_residual_risk(
         exposure=exposure_score,

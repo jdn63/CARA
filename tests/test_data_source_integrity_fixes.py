@@ -55,13 +55,11 @@ class TestExtensionListRemoved:
 
     def test_resilience_has_no_extension_bonus(self):
         from utils.hazmat_agricultural_risk import calculate_hazmat_agricultural_risk
-        from utils.risk_calculation import get_community_resilience
         result = calculate_hazmat_agricultural_risk("Dane")
-        # Resilience is the FEMA NRI Community Resilience (BRIC) county
-        # value with NO additive bonus on top; the old +0.15 Extension
-        # footprint credit must not reappear.
-        expected = get_community_resilience("Dane")
-        assert abs(result["resilience_factors"]["score"] - expected) <= 1e-9
+        # Since v30.6, resilience is neutral 0.5 (no repeated FEMA NRI BRIC
+        # and no additive +0.15 UW-Extension footprint bonus).
+        assert abs(result["resilience_factors"]["score"] - 0.5) <= 1e-9
+        assert not result["resilience_factors"].get("notes")
 
 
 class TestPrisonLoaderHonesty:

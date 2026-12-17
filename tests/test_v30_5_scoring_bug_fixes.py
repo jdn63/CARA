@@ -99,7 +99,11 @@ def test_population_density_uses_real_area():
 def test_natural_hazards_computed_once_per_request(app_ctx):
     import threading
     from utils.data_processor import process_risk_data
+    from utils.percentile_scale import get_statewide_domain_percentiles
     import utils.natural_hazards_risk as nh
+
+    # Warm the one-time 72-county percentile table before spying on one request.
+    get_statewide_domain_percentiles()
 
     test_tid = threading.get_ident()
     calls_on_test_thread = []

@@ -17,69 +17,88 @@
                     <h5 class="card-title mb-0">
                         Strategic Air Quality Risk Assessment
                         <span class="badge bg-info ms-2">
-                            Long-term Planning
+                            Measured Data
                         </span>
                     </h5>
                 </div>
                 <div class="card-body">
+                    {% set aq = risk_data.air_quality_components if risk_data.air_quality_components is mapping else {} %}
+                    {% set hms = aq.noaa_hms if aq.noaa_hms is mapping else {} %}
+                    {% set epa = aq.epa_airdata if aq.epa_airdata is mapping else {} %}
+                    {% set recent_lbl = aq.recent_window_label or '2021-2025' %}
+                    {% set prior_lbl = aq.prior_window_label or '2016-2020' %}
                     <div class="row">
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <div class="text-center">
-                                <h3 class="mb-1">
-                                    {% if risk_data.air_quality_risk is defined and risk_data.air_quality_risk is number %}
+                                {% if risk_data.air_quality_risk is defined and risk_data.air_quality_risk is number %}
+                                    <h3 class="mb-1">
                                         {{ "%.2f"|format(risk_data.air_quality_risk) }}
                                         {{ show_work_btn('aq-info', 'Air Quality Risk Calculation',
-                                        '<ul class="component-list">'
-                                        ~ '<li>Ozone Trend: Projected +40% by 2050 (NOAA/WICCI regional climate projection)</li>'
-                                        ~ '<li>Wildfire Smoke: +110% increase in episodes (NOAA/WICCI regional climate projection)</li>'
-                                        ~ '<li>PM2.5 / AQI Baseline: EPA AirNow API (pre-cached weekly by scheduler)</li>'
-                                        ~ '<li>SVI Adjustment: Housing/socioeconomic vulnerability (CDC SVI 2022)</li>'
+                                        '<div class="formula-line">Wisconsin county midpoint percentile (0-1) of measured air quality risk</div>'
+                                        ~ '<ul class="component-list">'
+                                        ~ '<li>NOAA HMS Wildfire Smoke (' ~ prior_lbl ~ ' to ' ~ recent_lbl ~ '): '
+                                        ~ (("%.1f"|format(hms.med_heavy_days_recent_avg) ~ ' med/heavy smoke days/yr avg') if hms.med_heavy_days_recent_avg is number else 'Unavailable')
+                                        ~ (('; ' ~ ("%+.0f%%"|format(hms.weighted_days_pct_change)) ~ ' vs ' ~ prior_lbl) if hms.weighted_days_pct_change is number else '')
+                                        ~ '</li>'
+                                        ~ '<li>EPA AirData Ground Monitors (' ~ recent_lbl ~ '): '
+                                        ~ ((("%.1f"|format(epa.usg_plus_days_5yr_avg) ~ ' USG+ days/yr, 90th pct AQI ' ~ "%.0f"|format(epa.p90_aqi_5yr_avg)) if epa.has_monitor and epa.usg_plus_days_5yr_avg is number else 'No EPA ground monitor in county (scored from NOAA HMS smoke data)'))
+                                        ~ '</li>'
+                                        ~ '<li>Monitored counties blend EPA monitor score (55%) and NOAA smoke score (45%) via quadratic mean; unmonitored counties use NOAA smoke score (100%).</li>'
                                         ~ '</ul>'
-                                        ~ '<div class="data-source">Sources: EPA AirNow API (daily scheduler cache); NOAA/WICCI climate projections (static local file); CDC SVI 2022</div>'
+                                        ~ '<div class="data-source">Sources: NOAA NESDIS HMS Wildfire Smoke Polygons (' ~ prior_lbl ~ ' to ' ~ recent_lbl ~ '); US EPA AirData Annual AQI by County (' ~ recent_lbl ~ ')</div>'
                                         ) }}
-                                    {% else %}
-                                        0.30
-                                    {% endif %}
-                                </h3>
-                                <span class="badge bg-{{ 'danger' if risk_data.air_quality_risk > 0.6 else 'warning' if risk_data.air_quality_risk > 0.3 else 'success' }}">
-                                    {{ 'High Risk' if risk_data.air_quality_risk > 0.6 else 'Medium Risk' if risk_data.air_quality_risk > 0.3 else 'Low Risk' }}
-                                </span>
+                                    </h3>
+                                    <span class="badge bg-{{ 'danger' if risk_data.air_quality_risk >= 0.67 else 'warning' if risk_data.air_quality_risk >= 0.33 else 'success' }}">
+                                        {{ 'High Risk' if risk_data.air_quality_risk >= 0.67 else 'Moderate Risk' if risk_data.air_quality_risk >= 0.33 else 'Low Risk' }}
+                                    </span>
+                                {% else %}
+                                    <h3 class="mb-1 text-muted">N/A</h3>
+                                    <span class="badge bg-secondary">Data unavailable</span>
+                                {% endif %}
                             </div>
                         </div>
-                        <div class="col-md-9">
-                            <!-- Strategic Air Quality Assessment Display -->
-                            {% if risk_data.air_quality_components is defined %}
-                                {% call col.section('airquality-trends', 'Regional Wildfire Smoke Trends') %}
-                                <div class="mb-2">
-                                    <h6 class="text-muted mb-1">Regional Wildfire Smoke Trends (NOAA/WICCI)</h6>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-muted">Regional Increase (2019-2024 est.):</span>
-                                        <span class="badge bg-warning">+110% episodes</span>
+                        <div class="col-md-8">
+                            {% if risk_data.air_quality_risk is defined and risk_data.air_quality_risk is number %}
+                                {% call col.section('airquality-trends', 'Measured Smoke & Monitor Data') %}
+                                <div class="mb-2 small">
+                                    <h6 class="text-muted mb-1">NOAA HMS Wildfire Smoke ({{ recent_lbl }})</h6>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-muted">Med/Heavy Smoke Days/Yr:</span>
+                                        <span class="badge bg-warning text-dark">
+                                            {{ "%.1f"|format(hms.med_heavy_days_recent_avg) if hms.med_heavy_days_recent_avg is number else 'N/A' }}
+                                        </span>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-muted">Episode Duration:</span>
-                                        <span class="badge bg-info">4.1 days avg</span>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-muted">Change vs {{ prior_lbl }}:</span>
+                                        <span class="badge bg-danger">
+                                            {{ "%+.0f%%"|format(hms.weighted_days_pct_change) if hms.weighted_days_pct_change is number else 'N/A' }}
+                                        </span>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-muted">Projected by 2040:</span>
-                                        <span class="badge bg-danger">+110% episodes</span>
-                                    </div>
+                                    <h6 class="text-muted mt-2 mb-1">EPA AirData Monitors ({{ recent_lbl }})</h6>
+                                    {% if epa.has_monitor and epa.usg_plus_days_5yr_avg is number %}
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="text-muted">Unhealthy/USG Days/Yr:</span>
+                                            <span class="badge bg-info text-dark">{{ "%.1f"|format(epa.usg_plus_days_5yr_avg) }}</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="text-muted">90th Percentile AQI:</span>
+                                            <span class="badge bg-secondary">{{ "%.0f"|format(epa.p90_aqi_5yr_avg) }}</span>
+                                        </div>
+                                    {% else %}
+                                        <div class="text-muted fst-italic">No EPA ground monitor in county; scored from NOAA HMS satellite smoke data.</div>
+                                    {% endif %}
                                 </div>
                                 {% endcall %}
+                            {% else %}
+                                <p class="text-muted small mb-0">Measured air quality data is currently unavailable for this county.</p>
                             {% endif %}
                         </div>
                     </div>
-                    
+
                     <div class="mt-2">
                         <small class="text-muted">
-                            Sources: EPA AirNow API (daily scheduler cache), CDC Social Vulnerability Index 2022
-                        </small>
-                    </div>
-                    <div class="alert alert-warning p-2 mt-2 mb-0">
-                        <small>
-                            <strong>Strategic Planning Focus:</strong>
-                            Canadian wildfire smoke episodes now occur 2.5x more frequently than historical baseline (2010-2018).
-                            Peak season has extended from July-August to May-September.
+                            Sources: NOAA NESDIS HMS Wildfire Smoke Polygons ({{ prior_lbl }} to {{ recent_lbl }});
+                            {% if epa.has_monitor %}US EPA AirData Annual AQI by County ({{ recent_lbl }}){% else %}No EPA ground monitor in county{% endif %}
                         </small>
                     </div>
                 </div>
@@ -101,21 +120,20 @@
                         {% if risk_data.extreme_heat_risk is defined and risk_data.extreme_heat_risk is number %}
                             <h3>{{ "%.2f"|format(risk_data.extreme_heat_risk) }}
                             {% if risk_data.extreme_heat_components is defined %}
-                            {{ show_work_btn('heat-info', 'Extreme Heat Risk Calculation',
-                            '<div class="formula-line">Risk = WI DHS Heat Vulnerability Index (HVI) county score, 0-1</div>'
+                            {{ show_work_btn('heat-info', 'Extreme Heat Baseline Risk Calculation',
+                            '<div class="formula-line">Baseline Risk = WI DHS Heat Vulnerability Index (HVI) county percentile (0-1)</div>'
                             ~ '<div class="formula-line">HVI composites environmental, health, population, and socioeconomic sub-indices at the block-group level</div>'
                             ~ '<ul class="component-list">'
                             ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.extreme_heat_components.exposure) ~ ' (HVI environmental sub-index)</li>'
                             ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.extreme_heat_components.vulnerability) ~ ' (HVI health and population sub-indices, mean)</li>'
-                            ~ '<li>Resilience: ' ~ "%.3f"|format(risk_data.extreme_heat_components.resilience) ~ ' (FEMA NRI Community Resilience, HVRI BRIC index; informational only, not composited into the score)</li>'
                             ~ '</ul>'
                             ~ '<div class="formula-line">Heat risk score = ' ~ "%.3f"|format(risk_data.extreme_heat_risk) ~ '</div>'
-                            ~ '<div class="data-source">Sources: WI DHS Heat Vulnerability Index (live ArcGIS layer, county-aggregated); FEMA NRI Community Resilience (tract table retrieved 2025)</div>'
+                            ~ '<div class="data-source">Source: WI DHS Heat Vulnerability Index (live ArcGIS layer, county-aggregated). Local preparedness/resilience is left to practitioner judgment.</div>'
                             ) }}
                             {% endif %}
                             </h3>
-                            <span class="badge bg-{{ 'danger' if risk_data.extreme_heat_risk > 0.6 else 'warning' if risk_data.extreme_heat_risk > 0.3 else 'success' }}">
-                                {{ 'High Risk' if risk_data.extreme_heat_risk > 0.6 else 'Medium Risk' if risk_data.extreme_heat_risk > 0.3 else 'Low Risk' }}
+                            <span class="badge bg-{{ 'danger' if risk_data.extreme_heat_risk >= 0.67 else 'warning' if risk_data.extreme_heat_risk >= 0.33 else 'success' }}">
+                                {{ 'High Risk' if risk_data.extreme_heat_risk >= 0.67 else 'Moderate Risk' if risk_data.extreme_heat_risk >= 0.33 else 'Low Risk' }}
                             </span>
                         {% else %}
                             <h3>0.38</h3>
@@ -126,11 +144,11 @@
                     {% call col.section('heat-details', 'Risk Components & Metrics') %}
                     <!-- Risk Component Breakdown -->
                     <div class="mb-3">
-                        <h6 class="text-muted mb-2">Risk Component Breakdown</h6>
+                        <h6 class="text-muted mb-2">Baseline Risk Component Breakdown</h6>
                         <div class="row g-2">
                             {% if risk_data.extreme_heat_components is defined %}
                                 <!-- Exposure Component -->
-                                <div class="col-4">
+                                <div class="col-6">
                                     <div class="p-2 border rounded text-center">
                                         <span class="d-block badge bg-danger mb-1">Exposure</span>
                                         <span class="h5">{{ "%.2f"|format(risk_data.extreme_heat_components.exposure) }}</span>
@@ -141,23 +159,12 @@
                                 </div>
                                 
                                 <!-- Vulnerability Component -->
-                                <div class="col-4">
+                                <div class="col-6">
                                     <div class="p-2 border rounded text-center">
                                         <span class="d-block badge bg-warning text-dark mb-1">Vulnerability</span>
                                         <span class="h5">{{ "%.2f"|format(risk_data.extreme_heat_components.vulnerability) }}</span>
                                         <div class="progress mt-1" style="height: 5px;">
                                             <div class="progress-bar bg-warning" style="width: {{ risk_data.extreme_heat_components.vulnerability * 100 }}%"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Resilience Component -->
-                                <div class="col-4">
-                                    <div class="p-2 border rounded text-center">
-                                        <span class="d-block badge bg-success mb-1">Resilience</span>
-                                        <span class="h5">{{ "%.2f"|format(risk_data.extreme_heat_components.resilience) }}</span>
-                                        <div class="progress mt-1" style="height: 5px;">
-                                            <div class="progress-bar bg-success" style="width: {{ risk_data.extreme_heat_components.resilience * 100 }}%"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -172,7 +179,7 @@
                     </div>
 
                     <p class="small text-muted mb-3">
-                        Exposure and Vulnerability are HVI sub-indices (environmental; health &amp; population). Resilience is an independent FEMA National Risk Index measure shown for context and <strong>not</strong> part of the HVI score.
+                        Exposure and Vulnerability are WI DHS HVI sub-indices (environmental; health &amp; population). Local preparedness and resilience (such as cooling centers and outreach) are left to practitioner judgment.
                     </p>
 
                     <!-- Key Metrics Table -->
@@ -287,21 +294,18 @@
                         {% if risk_data.dam_failure_risk is defined and risk_data.dam_failure_risk is number %}
                             <h3>{{ "%.2f"|format(risk_data.dam_failure_risk) }}
                             {% if risk_data.dam_failure_components is defined %}
-                            {{ show_work_btn('dam-info', 'Dam Failure Risk Calculation',
-                            '<div class="formula-line">Risk = (Exp &times; Vuln) &times; (1.5 - Resil) &times; HIF</div>'
-                            ~ '<div class="formula-line">= (' ~ "%.3f"|format(risk_data.dam_failure_components.exposure) ~ ' &times; ' ~ "%.3f"|format(risk_data.dam_failure_components.vulnerability) ~ ') &times; (1.5 - ' ~ "%.3f"|format(risk_data.dam_failure_components.resilience) ~ ') &times; ' ~ "%.3f"|format(risk_data.dam_failure_components.health_impact) ~ '</div>'
+                            {{ show_work_btn('dam-info', 'Dam Failure Baseline Risk Calculation',
+                            '<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (converted to WI 72-county percentile)</div>'
                             ~ '<ul class="component-list">'
-                            ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.dam_failure_components.exposure) ~ ' (dam density, hazard classification, flood zone overlap)</li>'
-                            ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.dam_failure_components.vulnerability) ~ ' (est. % population in inundation zones, SVI themes)</li>'
-                            ~ '<li>Resilience: ' ~ "%.3f"|format(risk_data.dam_failure_components.resilience) ~ ' (emergency action plans, socioeconomic capacity)</li>'
-                            ~ '<li>Health Impact Factor: ' ~ "%.3f"|format(risk_data.dam_failure_components.health_impact) ~ '</li>'
+                            ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.dam_failure_components.exposure) ~ ' (dam density, hazard classification, federal flood-declaration history)</li>'
+                            ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.dam_failure_components.vulnerability) ~ ' (estimated population in inundation zones, population density; CDC SVI enters once at overall composite)</li>'
                             ~ '</ul>'
-                            ~ '<div class="data-source">Sources: WI DNR Dam Safety Database (weekly cache), USACE NID, OpenFEMA Disaster Declarations (weekly cache), CDC SVI 2022, U.S. Census ACS 2022</div>'
+                            ~ '<div class="data-source">Sources: WI DNR Dam Safety Database, USACE NID, OpenFEMA Disaster Declarations, U.S. Census ACS. Local preparedness/resilience is left to practitioner judgment.</div>'
                             ) }}
                             {% endif %}
                             </h3>
-                            <span class="badge bg-{{ 'danger' if risk_data.dam_failure_risk > 0.6 else 'warning' if risk_data.dam_failure_risk > 0.3 else 'success' }}">
-                                {{ 'High Risk' if risk_data.dam_failure_risk > 0.6 else 'Medium Risk' if risk_data.dam_failure_risk > 0.3 else 'Low Risk' }}
+                            <span class="badge bg-{{ 'danger' if risk_data.dam_failure_risk >= 0.67 else 'warning' if risk_data.dam_failure_risk >= 0.33 else 'success' }}">
+                                {{ 'High Risk' if risk_data.dam_failure_risk >= 0.67 else 'Moderate Risk' if risk_data.dam_failure_risk >= 0.33 else 'Low Risk' }}
                             </span>
                         {% else %}
                             <h3>0.30</h3>
@@ -312,9 +316,9 @@
                     {% call col.section('dam-details', 'Risk Components & Metrics') %}
                     {% if risk_data.dam_failure_components is defined %}
                     <div class="mb-3">
-                        <h6 class="text-muted mb-2">Risk Component Breakdown</h6>
+                        <h6 class="text-muted mb-2">Baseline Risk Component Breakdown</h6>
                         <div class="row g-2">
-                            <div class="col-4">
+                            <div class="col-6">
                                 <div class="p-2 border rounded text-center">
                                     <span class="d-block badge bg-danger mb-1">Exposure</span>
                                     <span class="h5">{{ "%.2f"|format(risk_data.dam_failure_components.exposure) }}</span>
@@ -323,21 +327,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4">
+                            <div class="col-6">
                                 <div class="p-2 border rounded text-center">
                                     <span class="d-block badge bg-warning text-dark mb-1">Vulnerability</span>
                                     <span class="h5">{{ "%.2f"|format(risk_data.dam_failure_components.vulnerability) }}</span>
                                     <div class="progress mt-1" style="height: 5px;">
                                         <div class="progress-bar bg-warning" style="width: {{ risk_data.dam_failure_components.vulnerability * 100 }}%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="p-2 border rounded text-center">
-                                    <span class="d-block badge bg-success mb-1">Resilience</span>
-                                    <span class="h5">{{ "%.2f"|format(risk_data.dam_failure_components.resilience) }}</span>
-                                    <div class="progress mt-1" style="height: 5px;">
-                                        <div class="progress-bar bg-success" style="width: {{ risk_data.dam_failure_components.resilience * 100 }}%"></div>
                                     </div>
                                 </div>
                             </div>

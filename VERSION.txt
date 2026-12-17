@@ -1,9 +1,129 @@
 CARA - Comprehensive Automated Risk Assessment
-Version: 3.5
+Version: 3.10
 Release date: 2026-12-17
-Push: v30.5
+Push: v30.10
 
 Changelog summary:
+- v30.10: Rebalanced domain weights to clean 5% tiers.
+  1. Updated config/risk_weights.yaml (and fallback dicts in
+     utils/config_manager.py and utils/data_processor.py) to clean 5% tiers:
+     Natural Hazards 25% (was 26%), Health Metrics 25% (was 16%), Active
+     Shooter 10% (was 17%), Extreme Heat 10% (unchanged), Air Quality 10%
+     (was 11%), Dam Failure 5% (was 7%), Vector-Borne Disease 5% (was 7%),
+     Hazmat - Industrial 5% (was 3%), and Hazmat - Agricultural 5% (was 3%).
+     Single-pass CDC SVI stays at 15% at the composite layer.
+  2. Updated weight labels in templates/dashboard/_compact_grid.html,
+     templates/dashboard/_score_overview.html, and templates/methodology.html
+     (including the Stated Weight vs Actual Share table).
+  3. Bumped composite cache keys to dashboard_full_v27_{jurisdiction_id}
+     (routes/dashboard.py, utils/dashboard_warmer.py) and
+     HERC_METHODOLOGY_VERSION to 14 (utils/herc_risk_aggregator.py).
+  4. Regenerated docs/validation_and_sensitivity_report.md and .json
+     (median 90% rank band tightened to 3.0 ranks; SVI rho = 0.642) and
+     saved the complete before/after comparison for all 84 jurisdictions and
+     7 HERC regions in docs/v30_10_rebalanced_weights_comparison.md.
+  5. Simplified methodology, quick-start guide, jurisdiction dashboard cards,
+     and HERC regional dashboard from "Residual Risk (EVR)" language and
+     neutral Resilience bars to plain "Baseline Risk (Exposure and
+     Vulnerability)" language, noting that local preparedness and resilience
+     are intentionally left to practitioners (and planned as a future
+     practitioner-input enhancement).
+
+- v30.9: Validation, sensitivity analysis, and data dictionary report.
+  1. Added reproducible offline script scripts/generate_validation_report.py
+     evaluating all 72 Wisconsin counties against historical county outcomes
+     (21 years of NOAA storm events/damage/casualties, OpenFEMA disaster
+     declarations, WI DHS observed Lyme/WNV incidence, Gun Violence Archive
+     incidents, EPA AirData unhealthy days, NOAA HMS wildfire smoke days,
+     and independent CHR poor mental health days).
+  2. Added Monte Carlo weight-perturbation sensitivity analysis (1,000
+     deterministic simulations with +/-20% weight noise plus SVI weight
+     and quadratic exponent checks), identifying stable vs weight-sensitive
+     counties.
+  3. Generated a complete data dictionary from config and code listing every
+     input, source, data year, coverage, and how it enters the score.
+  4. Published docs/validation_and_sensitivity_report.md and .json (included
+     in release archives), added the /validation-report web page
+     (templates/validation_report.html), linked it from templates/methodology.html,
+     and added regression tests in tests/test_v30_9_validation_report.py.
+
+- v30.8: County-specific strategic health domain.
+  1. Added utils/county_health_domain.py and committed snapshot
+     data/health/wisconsin_county_health_indicators.json combining five
+     county-level public health indicators on the 72-county Wisconsin
+     midpoint percentile scale: CDC PLACES chronic disease burden (30%;
+     COPD, Diabetes, CHD, Asthma, 2023, 72/72 counties), WI DHS WIR
+     childhood MMR vaccination gap (20%; 72/72 counties), County Health
+     Rankings primary care capacity gap (20%; 70/72 counties), CHR
+     seasonal flu vaccination gap (15%; 71/72 counties), and US Census
+     ACS share of residents age 65+ (15%; 72/72 counties).
+  2. Decoupled the Health domain score from weekly statewide CDC NSSP /
+     NNDSS / NHSN respiratory surveillance so scores reflect long-term
+     county vulnerability and capacity rather than viewing-week waves.
+     Weekly surveillance remains visible on the dashboard strictly as
+     clearly labeled informational context.
+  3. Registered monthly scheduler refresh (county_health_indicators) in
+     utils/source_registry.py, utils/data_source_refresher.py, and
+     data/config/scheduler_config.json.
+  4. Updated templates/dashboard/_category_biological.html and
+     templates/methodology.html to display all five county indicators,
+     their values, years, and sources.
+  5. Saved the full before/after jurisdiction comparison in
+     docs/v30_8_county_health_comparison.md, bumped cache keys to
+     dashboard_full_v26_{jurisdiction_id} and HERC_METHODOLOGY_VERSION
+     to 13, and added regression tests in
+     tests/test_v30_8_county_health_domain.py.
+
+- v30.7: Real measured air quality data (NOAA HMS wildfire smoke + EPA AirData).
+  1. Added utils/measured_air_quality.py and committed snapshot
+     data/air_quality/wisconsin_measured_air_quality.json containing 10 years
+     (2016-2025, 3,651 daily satellite archives) of NOAA NESDIS HMS wildfire
+     smoke polygon intersections for all 72 Wisconsin counties plus 5-year
+     (2021-2025) US EPA AirData Annual AQI summaries for all 29 monitored
+     Wisconsin counties.
+  2. Replaced legacy hand-typed 9-county baselines, flat 0.40 defaults,
+     viewing-date seasonal multipliers, and unverified climate projections in
+     utils/strategic_air_quality.py with viewing-date-invariant measured scores.
+  3. Monitored counties blend EPA AirData (55%) and NOAA HMS smoke burden +
+     5-year trend (45%) via quadratic mean; unmonitored counties are scored
+     100% from NOAA HMS smoke data and explicitly labeled as unmonitored.
+     Missing counties return None (Data unavailable) instead of a placeholder.
+  4. Added monthly scheduled refresh (measured_air_quality) in
+     utils/data_source_refresher.py and data/config/scheduler_config.json.
+  5. Updated templates/dashboard/_category_environmental.html and
+     templates/methodology.html to show actual measured smoke days, 5-year
+     change, EPA monitor counts/AQI, and exact data years and sources.
+  6. Saved the full before/after county and jurisdiction comparison in
+     docs/v30_7_air_quality_comparison.md, bumped cache keys to
+     dashboard_full_v25_{jurisdiction_id} and HERC_METHODOLOGY_VERSION to 12,
+     and added regression tests in tests/test_v30_7_measured_air_quality.py.
+
+- v30.6: One Wisconsin percentile scale for all domains and single SVI step.
+  1. Added utils/percentile_scale.py placing every domain and natural-hazard
+     sub-score on the same 72-county Wisconsin midpoint percentile scale
+     (0-100, stored as 0.00-1.00) before weighting. Ties receive exact
+     average rank, no county is forced to 0.0 or 1.0, and missing domains
+     stay None.
+  2. Population-weighted FEMA NRI tract-to-county aggregation across all
+     1,526 Wisconsin census tracts using data/nri/wisconsin_tract_populations.json,
+     and used FEMA NRI once per hazard (exposure only) instead of repeating
+     NRI in resilience and health-impact multipliers.
+  3. Removed SVI from individual hazard calculators and post-multipliers,
+     applying CDC SVI exactly once at the composite layer with a documented
+     15% weight (svi_composite_weight: 0.15 in config/risk_weights.yaml).
+  4. Removed the Active Shooter blanket 15% shrink and 0.10 floor, and
+     replaced Extreme Heat min-max scaling with the Wisconsin county midpoint
+     percentile of raw WI DHS HVI z-scores.
+  5. Recalibrated Low / Moderate / High risk labels to percentile thirds
+     (< 0.33 Low, 0.33-0.67 Moderate, >= 0.67 High) across dashboard partials.
+  6. Updated HERC regional rollups and scripts/score_from_snapshots.py to
+     use the same common percentile scale and single composite SVI step.
+  7. Added the scale rules and Stated Weight vs Actual Share table to
+     templates/methodology.html, saved the full before/after ranking table
+     in docs/v30_6_percentile_scale_comparison.md, bumped cache keys to
+     dashboard_full_v24_{jurisdiction_id} and HERC_METHODOLOGY_VERSION to 11,
+     and added regression tests in tests/test_v30_6_percentile_scale.py.
+
 - v30.5: Fix six scoring bugs and two-county health department scoring.
   1. Two-county health departments (Washington-Ozaukee and
      Shawano-Menominee) are now scored from both counties they serve

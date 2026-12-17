@@ -239,12 +239,21 @@ def recompute_jurisdiction(
                 "hazmat_industrial": domain_out["hazmat_industrial_risk"],
                 "hazmat_agricultural": domain_out["hazmat_agricultural_risk"],
             }
-            total_score, renorm_weights, included, excluded = phrat_quadratic_mean(raw_vals, weights_full)
+            from utils.percentile_scale import apply_single_svi_composite
+            hazard_score, renorm_weights, included, excluded = phrat_quadratic_mean(raw_vals, weights_full)
+            svi_pct = _wm({c: per_c[c].get("svi_percentile") for c in served_counties})
+            svi_w = cfg.get_svi_composite_weight()
+            total_score = (
+                apply_single_svi_composite(hazard_score, svi_pct, svi_w)
+                if hazard_score is not None else 0.0
+            )
             return {
                 "jurisdiction_id": jid,
                 "name": jurisdiction["name"],
                 "county": " / ".join(served_counties),
                 "total_risk_score": float(total_score) if total_score is not None else 0.0,
+                "hazard_composite_score": float(hazard_score) if hazard_score is not None else None,
+                "svi_percentile": float(svi_pct) if svi_pct is not None else None,
                 **domain_out,
                 "natural_hazards_subscores": nh_sub,
                 "weights_used": renorm_weights,
@@ -285,10 +294,8 @@ def recompute_jurisdiction(
         if isinstance(hm, dict) and isinstance(hm.get("risk_score"), (int, float)):
             health_metrics_score = float(hm["risk_score"])
 
-        # 2d. Active Shooter (GVA 2016-2026 + Census + NCES SSOCS + USDA RUCC + PLACES/CHR snapshots)
-        as_base = calculate_active_shooter_risk(county_name).get("active_shooter_risk", 0.0)
-        as_socio = svi_themes["socioeconomic"] * 0.15
-        active_shooter_score = max(0.1, min(0.85, (as_base * 0.85) + (as_socio * 0.15)))
+        # 2d. Active Shooter (raw model; no 15% shrink / 0.10 floor / SVI)
+        active_shooter_score = calculate_active_shooter_risk(county_name).get("active_shooter_risk")
 
         # 2e. Extreme Heat (WI DHS HVI snapshot; keep None when unavailable)
         heat_raw = calculate_enhanced_extreme_heat_risk(county_name, jid)
@@ -298,31 +305,53 @@ def recompute_jurisdiction(
             if heat_overall is not None else None
         )
 
-        # 2f. Air Quality (strategic baseline + additive SVI multiplier, capped at 1.5)
+        # 2f. Air Quality (strategic baseline; no SVI post-multiplier)
         try:
-            aq_base = get_strategic_air_quality_assessment(county_name, jid).get("composite_risk_score", 0.5)
+            air_quality_score = get_strategic_air_quality_assessment(county_name, jid).get("composite_risk_score", 0.5)
         except Exception:
-            aq_base = get_air_quality_risk(county_name).get("risk_score", 0.5)
-        air_quality_score = apply_svi_multiplier(
-            base=aq_base,
-            themes=svi_themes,
-            weights={"housing_transportation": 0.3, "socioeconomic": 0.2},
-            cap=1.5,
-        )
+            air_quality_score = get_air_quality_risk(county_name).get("risk_score", 0.5)
 
-        # 2g. Dam Failure (USACE NID / WI DNR dam snapshot + OpenFEMA declarations + SVI)
-        dam_base = calculate_dam_failure_risk(county_name).get("overall", 0.3)
-        dam_failure_score = min(1.0, dam_base * (1.0 + svi_themes["housing_transportation"] * 0.2))
+        # 2g. Dam Failure (hazard-only; no SVI post-multiplier)
+        dam_failure_score = calculate_dam_failure_risk(county_name).get("overall", 0.3)
 
-        # 2h. Vector-Borne Disease (WI DHS VBD surveillance + forest cover + nClimDiv + SVI)
-        vbd_base = calculate_vector_borne_disease_risk(county_name).get("overall", 0.3)
-        vbd_score = min(1.0, vbd_base * (1.0 + svi_themes["socioeconomic"] * 0.15))
+        # 2h. Vector-Borne Disease (hazard-only; no SVI post-multiplier)
+        vbd_score = calculate_vector_borne_disease_risk(county_name).get("overall", 0.3)
 
-        # 2i. Industrial and Agricultural Hazmat (static TRI/EPCRA/USDA files + SVI/Census)
+        # 2i. Industrial and Agricultural Hazmat (hazard-only; no SVI)
         hazmat_ind_score = calculate_hazmat_industrial_risk(county_name).get("overall")
         hazmat_ag_score = calculate_hazmat_agricultural_risk(county_name).get("overall")
 
-    # 2j. PHRAT composite using weights from config/risk_weights.yaml
+        # 2i-bis. Map all available domains to the common 72-county Wisconsin
+        # midpoint percentile scale (v30.6).
+        from utils.percentile_scale import (
+            get_county_domain_percentiles,
+            apply_single_svi_composite,
+        )
+        wi_pct = get_county_domain_percentiles(county_name)
+        svi_pct = wi_pct.get("svi_overall")
+        for _k in ("flood", "tornado", "winter_storm", "thunderstorm", "straight_line_wind"):
+            if natural_hazards.get(_k) is not None and wi_pct.get(_k) is not None:
+                natural_hazards[_k] = float(wi_pct[_k])
+        if natural_hazards_score is not None and wi_pct.get("natural_hazards") is not None:
+            natural_hazards_score = float(wi_pct["natural_hazards"])
+        if health_metrics_score is not None and wi_pct.get("health_metrics") is not None:
+            health_metrics_score = float(wi_pct["health_metrics"])
+        if active_shooter_score is not None and wi_pct.get("active_shooter") is not None:
+            active_shooter_score = float(wi_pct["active_shooter"])
+        if extreme_heat_score is not None and wi_pct.get("extreme_heat") is not None:
+            extreme_heat_score = float(wi_pct["extreme_heat"])
+        if air_quality_score is not None and wi_pct.get("air_quality") is not None:
+            air_quality_score = float(wi_pct["air_quality"])
+        if dam_failure_score is not None and wi_pct.get("dam_failure") is not None:
+            dam_failure_score = float(wi_pct["dam_failure"])
+        if vbd_score is not None and wi_pct.get("vector_borne_disease") is not None:
+            vbd_score = float(wi_pct["vector_borne_disease"])
+        if hazmat_ind_score is not None and wi_pct.get("hazmat_industrial") is not None:
+            hazmat_ind_score = float(wi_pct["hazmat_industrial"])
+        if hazmat_ag_score is not None and wi_pct.get("hazmat_agricultural") is not None:
+            hazmat_ag_score = float(wi_pct["hazmat_agricultural"])
+
+    # 2j. PHRAT composite + single-pass CDC SVI step (v30.6)
     cfg = get_config_manager()
     weights_full = cfg.get_overall_weights(jurisdiction_id=jid)
     raw_values = {
@@ -337,13 +366,20 @@ def recompute_jurisdiction(
         "hazmat_agricultural": hazmat_ag_score,
     }
 
-    total_score, renorm_weights, included, excluded = phrat_quadratic_mean(raw_values, weights_full)
+    hazard_score, renorm_weights, included, excluded = phrat_quadratic_mean(raw_values, weights_full)
+    svi_w = cfg.get_svi_composite_weight()
+    total_score = (
+        apply_single_svi_composite(hazard_score, svi_pct, svi_w)
+        if hazard_score is not None else None
+    )
 
     return {
         "jurisdiction_id": jid,
         "name": jurisdiction["name"],
         "county": county_name,
         "total_risk_score": float(total_score) if total_score is not None else 0.0,
+        "hazard_composite_score": float(hazard_score) if hazard_score is not None else None,
+        "svi_percentile": float(svi_pct) if svi_pct is not None else None,
         "natural_hazards_risk": float(natural_hazards_score) if natural_hazards_score is not None else None,
         "health_risk": float(health_metrics_score) if health_metrics_score is not None else None,
         "active_shooter_risk": float(active_shooter_score),

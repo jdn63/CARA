@@ -216,24 +216,41 @@ def load_nri_data():
         
     try:
         # Load NRI data for Wisconsin counties (from FEMA)
-        nri_df = pd.read_csv('data/nri/NRI_Table_CensusTracts_Wisconsin_FloodTornadoWinterOnly.csv')
-        
-        # Filter to county level and relevant columns
+        nri_df = pd.read_csv(
+            'data/nri/NRI_Table_CensusTracts_Wisconsin_FloodTornadoWinterOnly.csv',
+            dtype={'tract_fips': str},
+        )
+
+        # Load Census/FEMA tract populations for population-weighted county rollup (v30.6)
+        tract_pops = {}
+        pop_path = 'data/nri/wisconsin_tract_populations.json'
+        if os.path.exists(pop_path):
+            with open(pop_path, 'r') as pf:
+                tract_pops = (json.load(pf) or {}).get('populations', {})
+
+        # Filter to county level and compute population-weighted county averages
         county_data = {}
-        
+
         for county_name in nri_df['county'].unique():
-            # Calculate county-level statistics by averaging census tract values
             county_rows = nri_df[nri_df['county'] == county_name]
-            
-            # Extract risk scores for each hazard
-            flood_risk = county_rows['flood_risk'].mean() / 100.0  # Normalize to 0-1 scale
-            tornado_risk = county_rows['tornado_risk'].mean() / 100.0
-            winter_risk = county_rows['winter_risk'].mean() / 100.0
-            
+            weights = county_rows['tract_fips'].map(
+                lambda tf: float(tract_pops.get(str(tf).strip(), 0))
+            )
+            total_pop = float(weights.sum())
+
+            def _pop_weighted_mean(col: str) -> float:
+                vals = pd.to_numeric(county_rows[col], errors='coerce')
+                valid = vals.notna()
+                if not valid.any():
+                    return 0.0
+                if total_pop > 0 and float(weights[valid].sum()) > 0:
+                    return float((vals[valid] * weights[valid]).sum() / weights[valid].sum()) / 100.0
+                return float(vals[valid].mean()) / 100.0
+
             county_data[county_name] = {
-                'flood_risk': float(flood_risk),
-                'tornado_risk': float(tornado_risk),
-                'winter_storm_risk': float(winter_risk)
+                'flood_risk': _pop_weighted_mean('flood_risk'),
+                'tornado_risk': _pop_weighted_mean('tornado_risk'),
+                'winter_storm_risk': _pop_weighted_mean('winter_risk'),
             }
             
         # Add special handling for tribal areas that might not be in NRI data
@@ -999,15 +1016,28 @@ def _combine_multi_county_results(
             excluded_domains.append(dk)
 
     included_weight_sum = sum(weights_full[dk] for dk in included_domains)
+    from utils.percentile_scale import apply_single_svi_composite, risk_label_from_percentile
+    svi_pct_combined = _wmean({
+        c: per_county_results[c].get('svi_percentile')
+        for c in served_counties
+    })
+    svi_w = config_manager.get_svi_composite_weight()
     if included_weight_sum > 0:
         renorm = {dk: weights_full[dk] / included_weight_sum for dk in included_domains}
         weighted_sum = sum(renorm[dk] * (float(raw_values[dk]) ** p) for dk in included_domains)
-        total_score = float(weighted_sum ** (1.0 / p))
+        hazard_comp = float(weighted_sum ** (1.0 / p))
+        total_score = float(apply_single_svi_composite(hazard_comp, svi_pct_combined, svi_w))
     else:
         renorm = {}
         weighted_sum = 0.0
+        hazard_comp = 0.0
         total_score = 0.0
 
+    combined['hazard_composite_score'] = hazard_comp
+    combined['svi_percentile'] = svi_pct_combined
+    combined['svi_composite_weight'] = svi_w
+    combined['scale_method'] = 'wisconsin_county_midpoint_percentile'
+    combined['risk_label'] = risk_label_from_percentile(total_score)
     combined['total_risk_score'] = total_score
     combined['served_counties'] = list(served_counties)
     combined['county_population_weights'] = {c: round(pop_weights[c], 4) for c in served_counties}
@@ -1317,26 +1347,12 @@ def _process_risk_data_inner(
     else:
         logger.info("Extreme heat risk unavailable for %s (excluded from PHRAT composite)", county_name)
     
-    # 3. Apply SVI adjustment to active shooter risk — socioeconomic only.
-    #
-    # METHODOLOGY NOTE: The active shooter model (active_shooter_risk.py) already
-    # uses SVI household_composition internally via its social_community_fragility
-    # sub-component (20% of total model, with SVI at 40% of that sub-component).
-    # Applying household SVI again here would double-count that theme.
-    #
-    # Only socioeconomic SVI (poverty, employment, housing cost burden) is applied
-    # here, since it is not represented anywhere in the active shooter model and
-    # legitimately affects community resilience and resource capacity for prevention.
-    # A modest dampened weight (15% max influence) is used to limit over-adjustment.
+    # Active shooter risk: v30.6 removes the blanket 15% shrink, 0.10 floor,
+    # 0.85 cap, and socioeconomic SVI blend. CDC SVI is applied once at the
+    # composite layer, and every domain is placed on the Wisconsin county
+    # midpoint percentile scale below.
     active_shooter_risk_base = active_shooter_risk
-    socioeconomic_adjustment = socioeconomic_svi_factor * 0.15
-    active_shooter_risk = (active_shooter_risk_base * 0.85) + (socioeconomic_adjustment * 0.15)
-    active_shooter_risk = max(0.1, min(0.85, active_shooter_risk))
-    logger.info(
-        f"Adjusted active shooter risk with socioeconomic SVI only "
-        f"(household SVI excluded — already in model): "
-        f"{active_shooter_risk_base:.2f} → {active_shooter_risk:.2f}"
-    )
+    active_shooter_risk = float(active_shooter_risk_base) if active_shooter_risk_base is not None else None
     
     
     # Calculate overall risk score with data-backed domains only:
@@ -1426,85 +1442,81 @@ def _process_risk_data_inner(
     logger.info(f"Health metrics data type: {type(health_metrics)}")
     logger.info(f"Health metrics keys: {health_metrics.keys() if isinstance(health_metrics, dict) else 'Not a dict'}")
     
-    # Check for both possible structures from dhs_connector
-    if isinstance(health_metrics, dict):
-        if 'risk_score' in health_metrics and isinstance(health_metrics['risk_score'], (int, float)):
-            health_metrics_score = float(health_metrics['risk_score'])
-        elif 'metrics' in health_metrics and 'risk_score' in health_metrics:
-            # Handle nested structure - ensure we have a number
-            if isinstance(health_metrics['risk_score'], (int, float)):
-                health_metrics_score = float(health_metrics['risk_score'])
-            elif isinstance(health_metrics['risk_score'], dict) and 'value' in health_metrics['risk_score']:
-                # Try to get the 'value' field if risk_score is a dict
-                if isinstance(health_metrics['risk_score']['value'], (int, float)):
-                    health_metrics_score = float(health_metrics['risk_score']['value'])
-                else:
-                    health_metrics_score = _get_fallback('health_metrics')
-                    logger.warning(f"risk_score['value'] is not a number: {type(health_metrics['risk_score']['value'])}, using fallback {health_metrics_score}")
-            else:
-                health_metrics_score = _get_fallback('health_metrics')
-                logger.warning(f"risk_score is not a number: {type(health_metrics['risk_score'])}, using fallback {health_metrics_score}")
-        else:
-            health_metrics_score = _get_fallback('health_metrics')
-            logger.warning(f"Could not find valid risk_score in health_metrics, using fallback {health_metrics_score}")
+    # v30.8: Health domain score comes exclusively from county-specific
+    # strategic health indicators (CDC PLACES chronic disease, WI DHS MMR,
+    # CHR flu vaccination & primary care capacity, Census 65+ share). Weekly
+    # statewide NSSP/NNDSS/NHSN surveillance remains attached as informational
+    # context only and does NOT move the domain score.
+    from utils.county_health_domain import get_county_strategic_health
+    strategic_county_health = get_county_strategic_health(county_name)
+    if isinstance(strategic_county_health, dict) and strategic_county_health.get('raw_health_score') is not None:
+        health_metrics_score = float(strategic_county_health['raw_health_score'])
     else:
-        health_metrics_score = _get_fallback('health_metrics')
-        logger.warning(f"Health metrics is not a dictionary, using fallback {health_metrics_score}")
+        health_metrics_score = None
+        logger.warning(f"County strategic health indicators unavailable for {county_name}")
+    if isinstance(health_metrics, dict):
+        health_metrics['strategic_county_health'] = strategic_county_health
+        health_metrics['weekly_surveillance_context_only'] = True
     
-    # Get strategic air quality risk assessment
+    # Get measured strategic air quality risk assessment (v30.7: NOAA HMS + EPA AirData)
     try:
         strategic_air_quality_data = get_strategic_air_quality_assessment(county_name, jurisdiction_id)
-        air_quality_risk = strategic_air_quality_data.get('composite_risk_score', 0.5)
-        # Store the full strategic assessment data for the dashboard
+        air_quality_risk = strategic_air_quality_data.get('composite_risk_score')
         air_quality_components = strategic_air_quality_data
     except Exception as e:
-        logger.warning(f"Strategic air quality assessment failed, using fallback: {str(e)}")
-        # Fallback to legacy air quality function
-        air_quality_data = get_air_quality_risk(county_name)
-        air_quality_risk = air_quality_data.get('risk_score', 0.5)
-        air_quality_components = None
+        logger.warning(f"Measured air quality assessment unavailable for {county_name}: {str(e)}")
+        air_quality_risk = None
+        air_quality_components = {'available': False, 'scoring_basis': 'unavailable'}
     
-    # Apply SVI adjustment to air quality risk (v28.7 review fix #8).
-    # Switched to the additive apply_svi_multiplier() helper so the
-    # housing-transportation and socioeconomic themes contribute
-    # additively to a capped multiplier rather than compounding
-    # multiplicatively. At neutral inputs (0.5 each) the additive form
-    # yields 1.25 vs the prior multiplicative 1.265; at full-spike
-    # inputs (1.0 each) it yields the 1.5 cap immediately rather than
-    # 1.56-capped-to-1.5, which makes the cap behavior intentional.
-    # See utils/svi_helpers.py.
-    from utils.svi_helpers import apply_svi_multiplier
+    # v30.6: Remove per-domain SVI post-multipliers; CDC SVI is applied once at
+    # the composite layer after all domains are placed on the Wisconsin county
+    # midpoint percentile scale.
     air_quality_risk_before = air_quality_risk
-    # Component contributions exposed for the show-work / score-table
-    # output below. additive form: multiplier = clamp(1 + ht*0.3 + se*0.2, 1, 1.5).
-    housing_transport_multiplier = 1.0 + (svi_themes.get('housing_transportation', 0.5) * 0.3)
-    socioeconomic_multiplier = 1.0 + (svi_themes.get('socioeconomic', 0.5) * 0.2)
-    air_quality_risk = apply_svi_multiplier(
-        base=air_quality_risk,
-        themes=svi_themes,
-        weights={'housing_transportation': 0.3, 'socioeconomic': 0.2},
-        cap=1.5,
-    )
-    air_quality_svi_multiplier = (
-        air_quality_risk / air_quality_risk_before
-        if air_quality_risk_before > 0 else 1.0
-    )
-    logger.info(
-        f"Adjusted air quality risk with SVI factors: "
-        f"{air_quality_risk_before:.2f} → {air_quality_risk:.2f}"
-    )
-    
+    housing_transport_multiplier = 1.0
+    socioeconomic_multiplier = 1.0
+    air_quality_svi_multiplier = 1.0
+
     from utils.dam_failure_risk import calculate_dam_failure_risk
     dam_failure_data = calculate_dam_failure_risk(county_name)
     dam_failure_risk_base = dam_failure_data.get('overall', 0.3)
-    dam_failure_svi_multiplier = 1.0 + (svi_themes.get('housing_transportation', 0.5) * 0.2)
-    dam_failure_risk = min(1.0, dam_failure_risk_base * dam_failure_svi_multiplier)
-    
+    dam_failure_svi_multiplier = 1.0
+    dam_failure_risk = float(dam_failure_risk_base) if dam_failure_risk_base is not None else None
+
     from utils.vector_borne_disease_risk import calculate_vector_borne_disease_risk
     vbd_data = calculate_vector_borne_disease_risk(county_name)
     vbd_risk_base = vbd_data.get('overall', 0.3)
-    vbd_svi_multiplier = 1.0 + (svi_themes.get('socioeconomic', 0.5) * 0.15)
-    vbd_risk = min(1.0, vbd_risk_base * vbd_svi_multiplier)
+    vbd_svi_multiplier = 1.0
+    vbd_risk = float(vbd_risk_base) if vbd_risk_base is not None else None
+
+    # v30.6: Place every available domain and natural-hazard sub-score on the
+    # common 72-county Wisconsin midpoint percentile scale (0-1, equivalent to
+    # 0-100 percentile / 100) before weighting. Missing domains remain None.
+    from utils.percentile_scale import (
+        get_county_domain_percentiles,
+        apply_single_svi_composite,
+        risk_label_from_percentile,
+    )
+    _wi_pct = get_county_domain_percentiles(county_name)
+    svi_percentile = _wi_pct.get('svi_overall')
+
+    for _nh_k in ('flood', 'tornado', 'winter_storm', 'thunderstorm', 'straight_line_wind'):
+        if natural_hazards.get(_nh_k) is not None and _wi_pct.get(_nh_k) is not None:
+            natural_hazards[_nh_k] = float(_wi_pct[_nh_k])
+
+    if natural_hazards_score is not None and _wi_pct.get('natural_hazards') is not None:
+        natural_hazards_score = float(_wi_pct['natural_hazards'])
+    if health_metrics_score is not None and _wi_pct.get('health_metrics') is not None:
+        health_metrics_score = float(_wi_pct['health_metrics'])
+    if active_shooter_risk is not None and _wi_pct.get('active_shooter') is not None:
+        active_shooter_risk = float(_wi_pct['active_shooter'])
+    if extreme_heat_risk is not None and _wi_pct.get('extreme_heat') is not None:
+        extreme_heat_risk = float(_wi_pct['extreme_heat'])
+    if air_quality_risk is not None and _wi_pct.get('air_quality') is not None:
+        air_quality_risk = float(_wi_pct['air_quality'])
+    if dam_failure_risk is not None and _wi_pct.get('dam_failure') is not None:
+        dam_failure_risk = float(_wi_pct['dam_failure'])
+    if vbd_risk is not None and _wi_pct.get('vector_borne_disease') is not None:
+        vbd_risk = float(_wi_pct['vector_borne_disease'])
     
     # Calculate final weighted score using Drexel PHRAT formula
     # Total Risk Score = (w₁ × Risk₁^p + w₂ × Risk₂^p + ... + wₙ × Riskₙ^p)^(1/p)
@@ -1518,7 +1530,8 @@ def _process_risk_data_inner(
         'natural_hazards': natural_hazards,
         'natural_hazards_risk': float(natural_hazards_score),
         'health_metrics': health_metrics,
-        'health_risk': float(health_metrics_score),
+        'health_risk': float(health_metrics_score) if health_metrics_score is not None else None,
+        'county_health_indicators': strategic_county_health,
         'active_shooter_risk': float(active_shooter_risk),
         # Include all active shooter risk data with the new data structure
         'active_shooter_components': active_shooter_data['components'],
@@ -1529,7 +1542,7 @@ def _process_risk_data_inner(
         'extreme_heat_risk': float(extreme_heat_risk) if extreme_heat_risk is not None else None,
         'extreme_heat_components': extreme_heat_data['components'],
         'extreme_heat_metrics': extreme_heat_data['metrics'],
-        'air_quality_risk': float(air_quality_risk),
+        'air_quality_risk': float(air_quality_risk) if air_quality_risk is not None else None,
         # Strategic assessment is the sole source for air quality
         # display. The prior 'air_quality_data', 'air_quality_aqi',
         # and 'air_quality_category' fields were retired with the v28.7
@@ -1600,11 +1613,11 @@ def _process_risk_data_inner(
 
     _cfg = get_config_manager()
     weights_full = _cfg.get_overall_weights(jurisdiction_id=jurisdiction_id) or {
-        'natural_hazards': 0.26, 'health_metrics': 0.16,
-        'active_shooter': 0.17, 'extreme_heat': 0.10,
-        'air_quality': 0.11, 'dam_failure': 0.07,
-        'vector_borne_disease': 0.07,
-        'hazmat_industrial': 0.03, 'hazmat_agricultural': 0.03,
+        'natural_hazards': 0.25, 'health_metrics': 0.25,
+        'active_shooter': 0.10, 'extreme_heat': 0.10,
+        'air_quality': 0.10, 'dam_failure': 0.05,
+        'vector_borne_disease': 0.05,
+        'hazmat_industrial': 0.05, 'hazmat_agricultural': 0.05,
     }
     raw_values = {
         'natural_hazards': natural_hazards_score,
@@ -1614,9 +1627,23 @@ def _process_risk_data_inner(
         'air_quality': air_quality_risk,
         'dam_failure': dam_failure_risk,
         'vector_borne_disease': vbd_risk,
-        'hazmat_industrial': hazmat_industrial_score,
-        'hazmat_agricultural': hazmat_agricultural_score,
+        'hazmat_industrial': (
+            float(_wi_pct['hazmat_industrial'])
+            if hazmat_industrial_score is not None and _wi_pct.get('hazmat_industrial') is not None
+            else hazmat_industrial_score
+        ),
+        'hazmat_agricultural': (
+            float(_wi_pct['hazmat_agricultural'])
+            if hazmat_agricultural_score is not None and _wi_pct.get('hazmat_agricultural') is not None
+            else hazmat_agricultural_score
+        ),
     }
+    if raw_values['hazmat_industrial'] is not None:
+        hazmat_industrial_score = raw_values['hazmat_industrial']
+        result['hazmat_industrial_risk'] = float(hazmat_industrial_score)
+    if raw_values['hazmat_agricultural'] is not None:
+        hazmat_agricultural_score = raw_values['hazmat_agricultural']
+        result['hazmat_agricultural_risk'] = float(hazmat_agricultural_score)
     discipline_label = 'Public Health'
 
     def _domain_available(value):
@@ -1650,7 +1677,9 @@ def _process_risk_data_inner(
     weighted_sum = 0.0
 
     if not included_domains or sum_present_weights <= 0:
+        hazard_composite_score = None
         total_risk_score = None
+        svi_composite_weight = _cfg.get_svi_composite_weight()
         renormalized_weights = {}
         composite_lower = None
         composite_upper = None
@@ -1668,23 +1697,33 @@ def _process_risk_data_inner(
             renormalized_weights[k] * (risk_values[k] ** p)
             for k in included_domains
         )
-        total_risk_score = weighted_sum ** (1.0 / p)
-        total_risk_score = max(0.0, min(1.0, total_risk_score))
+        hazard_composite_score = max(0.0, min(1.0, weighted_sum ** (1.0 / p)))
 
-        # Composite confidence band: half-width grows as coverage drops.
-        # Full coverage (1.0): +/- 0.03. Half coverage (0.5): +/- 0.23.
-        # Capped at +/- 0.30 to avoid meaningless [0, 1] bands.
+        # Single-pass CDC SVI composite step (v30.6): applied ONCE here with a
+        # documented weight (default 15%), not inside individual domain models.
+        svi_composite_weight = _cfg.get_svi_composite_weight()
+        total_risk_score = apply_single_svi_composite(
+            hazard_composite_score, svi_percentile, svi_composite_weight
+        )
+
+        # Composite sensitivity band: half-width grows as coverage drops.
         half_width = min(0.30, 0.03 + max(0.0, 1.0 - coverage_fraction) * 0.4)
         composite_lower = round(max(0.0, total_risk_score - half_width), 4)
         composite_upper = round(min(1.0, total_risk_score + half_width), 4)
         composite_confidence = round(coverage_fraction * 0.95, 3)
 
         logger.info(
-            "PHRAT composite (%s) for %s: score=%.3f coverage=%.2f "
-            "included=%s excluded=%s",
-            discipline_label, jurisdiction_id, total_risk_score,
-            coverage_fraction, included_domains, excluded_domains,
+            "PHRAT composite (%s) for %s: hazard=%.3f svi_pct=%s w_svi=%.2f total=%.3f coverage=%.2f",
+            discipline_label, jurisdiction_id, hazard_composite_score,
+            f"{svi_percentile:.3f}" if svi_percentile is not None else "None",
+            svi_composite_weight, total_risk_score, coverage_fraction,
         )
+
+    result['hazard_composite_score'] = hazard_composite_score
+    result['svi_percentile'] = svi_percentile
+    result['svi_composite_weight'] = svi_composite_weight
+    result['scale_method'] = 'wisconsin_county_midpoint_percentile'
+    result['risk_label'] = risk_label_from_percentile(total_risk_score)
 
     if excluded_domains:
         banner = (
@@ -1866,20 +1905,20 @@ def _process_risk_data_inner(
             },
             {
                 'name': 'Dam Failure',
-                'weight': weights.get('dam_failure', 0.07),
+                'weight': weights.get('dam_failure', 0.05),
                 'pre_svi_score': round(float(dam_failure_risk_base), 4),
                 'final_score': round(float(dam_failure_risk), 4),
-                'weighted_contribution': round(weights.get('dam_failure', 0.07) * (float(dam_failure_risk) ** p), 4),
+                'weighted_contribution': round(weights.get('dam_failure', 0.05) * (float(dam_failure_risk) ** p), 4),
                 'svi_adjustment': f'Multiplier: housing_transport={round(dam_failure_svi_multiplier, 3)}',
                 'data_sources': ['WI DNR Dam Safety Database (weekly cache)', 'USACE NID (fallback)', 'OpenFEMA Disaster Declarations (weekly cache)', 'CDC SVI (annual cache)', 'U.S. Census ACS (annual)'],
                 'aggregation': 'EVR framework (dam density, hazard classification, county flood-declaration history, est. % population in inundation zones)'
             },
             {
                 'name': 'Vector-Borne Disease',
-                'weight': weights.get('vector_borne_disease', 0.07),
+                'weight': weights.get('vector_borne_disease', 0.05),
                 'pre_svi_score': round(float(vbd_risk_base), 4),
                 'final_score': round(float(vbd_risk), 4),
-                'weighted_contribution': round(weights.get('vector_borne_disease', 0.07) * (float(vbd_risk) ** p), 4),
+                'weighted_contribution': round(weights.get('vector_borne_disease', 0.05) * (float(vbd_risk) ** p), 4),
                 'svi_adjustment': f'Multiplier: socioeconomic={round(vbd_svi_multiplier, 3)}',
                 'data_sources': ['WI DHS EPHT Lyme incidence rates (county-level, 2019-2024)', 'WI DHS Vectorborne Disease Program WNV (county-level, 2019-2024)', 'USDA NLCD 2021 forest cover (static)', 'WI DNR deer density estimates based on deer-management unit and harvest totals (static)', 'WICCI/NOAA climate projections (static)'],
                 'aggregation': 'EVR framework (incidence rate × land cover × climate × seasonal)'

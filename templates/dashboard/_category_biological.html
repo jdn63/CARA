@@ -14,64 +14,88 @@
             ('dhs_health', 'WI DHS health metrics')
         ]) }}
         <div class="row g-2">
-        <!-- Infectious Disease Risk -->
+        <!-- Strategic Health & Infectious Disease Risk -->
         <div class="col-md-6 compact-tile domain-detail" id="detail-infectious" data-domain="infectious">
             <div class="card mb-4">
                 <div class="card-header">
-                    <h5 class="card-title mb-0">Infectious Disease Risk</h5>
+                    <h5 class="card-title mb-0">County Health &amp; Infectious Disease Risk</h5>
                     <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">
-                        Composite includes Wisconsin statewide CDC NSSP surveillance signals (ILI, COVID-19, RSV, ED visits, outbreak flags) applied uniformly to all 72 counties; only vaccination rates are county-specific.
+                        Scored from county-specific strategic indicators (CDC PLACES chronic disease, WI DHS MMR &amp; CHR flu vaccination, primary care capacity, and age 65+ share). Weekly statewide surveillance below is informational context only and does not move this score.
                     </small>
                 </div>
                 <div class="card-body">
+                    {% set ch = risk_data.county_health_indicators if risk_data.county_health_indicators is mapping else (risk_data.health_metrics.strategic_county_health if (risk_data.health_metrics is mapping and risk_data.health_metrics.strategic_county_health is mapping) else {}) %}
+                    {% set chm = ch.metrics if ch.metrics is mapping else {} %}
+                    {% set chp = ch.indicator_percentiles if ch.indicator_percentiles is mapping else {} %}
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         {% if risk_data.health_risk is defined and risk_data.health_risk is number %}
                             <h3>{{ "%.2f"|format(risk_data.health_risk) }}
-                            {{ show_work_btn('health-info', 'Health Risk Calculation',
-                            '<ul class="component-list">'
-                            ~ '<li>Influenza Activity (30%): CDC NSSP/ESSENCE ED visits % for Wisconsin (activity level + trajectory)</li>'
-                            ~ '<li>COVID-19 Activity (30%): CDC NSSP/ESSENCE ED visits % for Wisconsin (endemic respiratory tracking; ED burden + trajectory)</li>'
-                            ~ '<li>RSV Activity (20%): CDC NSSP/ESSENCE ED visits % for Wisconsin (activity level + trajectory)</li>'
-                            ~ '<li>Vaccination Coverage (20%): MMR (24-month) from WI DHS WIR county-immunization-data.csv; flu (all-ages seasonal) from County Health Rankings BRFSS. COVID-19 vaccination not included (no reliable county-level current data source).</li>'
+                            {{ show_work_btn('health-info', 'County Health Risk Calculation',
+                            '<div class="formula-line">Wisconsin county midpoint percentile (0-1) of 5 county-specific strategic health indicators</div>'
+                            ~ '<ul class="component-list">'
+                            ~ '<li>Chronic Disease Burden (30%): CDC PLACES ' ~ (chm.places_year or '2023') ~ ' age-adjusted COPD ' ~ ("%.1f%%"|format(chm.copd_pct) if chm.copd_pct is number else 'N/A') ~ ', Diabetes ' ~ ("%.1f%%"|format(chm.diabetes_pct) if chm.diabetes_pct is number else 'N/A') ~ ', CHD ' ~ ("%.1f%%"|format(chm.chd_pct) if chm.chd_pct is number else 'N/A') ~ ', Asthma ' ~ ("%.1f%%"|format(chm.asthma_pct) if chm.asthma_pct is number else 'N/A') ~ '</li>'
+                            ~ '<li>Childhood MMR Vaccination Gap (20%): WI DHS WIR MMR coverage ' ~ ("%.1f%%"|format(chm.mmr_rate_pct) if chm.mmr_rate_pct is number else 'N/A') ~ '</li>'
+                            ~ '<li>Primary Care Capacity Gap (20%): CHR 2025 ' ~ ("%.1f per 100k"|format(chm.primary_care_per_100k) if chm.primary_care_per_100k is number else 'N/A') ~ '</li>'
+                            ~ '<li>Seasonal Flu Vaccination Gap (15%): CHR 2025 ' ~ ("%.1f%%"|format(chm.flu_vax_pct) if chm.flu_vax_pct is number else 'N/A') ~ '</li>'
+                            ~ '<li>Older Adult Population Share 65+ (15%): Census ACS ' ~ ("%.1f%%"|format(chm.elderly_65plus_pct) if chm.elderly_65plus_pct is number else 'N/A') ~ '</li>'
                             ~ '</ul>'
-                            ~ '<div class="formula-line">Score = ' ~ "%.3f"|format(risk_data.health_risk) ~ '</div>'
-                            ~ '<div class="data-source">Sources: CDC NSSP Emergency Department Visits (data.cdc.gov/resource/vutn-jzwm, weekly); WI DHS WIR immunization data (current published county CSV); County Health Rankings 2025</div>'
+                            ~ '<div class="formula-line">County Health Percentile = ' ~ "%.3f"|format(risk_data.health_risk) ~ ' (weekly NSSP/NNDSS surveillance does not move this score)</div>'
+                            ~ '<div class="data-source">Sources: CDC PLACES (' ~ (chm.places_year or '2023') ~ '); WI DHS WIR (2024-2025); County Health Rankings (2025); US Census ACS (2023)</div>'
                             ) }}
                             </h3>
-                            <span class="badge bg-{{ 'danger' if risk_data.health_risk > 0.6 else 'warning' if risk_data.health_risk > 0.3 else 'success' }}">
-                                {{ 'High Risk' if risk_data.health_risk > 0.6 else 'Medium Risk' if risk_data.health_risk > 0.3 else 'Low Risk' }}
-                            </span>
-                        {% elif risk_data.health_metrics is defined and risk_data.health_metrics.risk_score is defined and risk_data.health_metrics.risk_score is number %}
-                            <h3>{{ "%.2f"|format(risk_data.health_metrics.risk_score) }}</h3>
-                            <span class="badge bg-{{ 'danger' if risk_data.health_metrics.risk_score > 0.6 else 'warning' if risk_data.health_metrics.risk_score > 0.3 else 'success' }}">
-                                {{ 'High Risk' if risk_data.health_metrics.risk_score > 0.6 else 'Medium Risk' if risk_data.health_metrics.risk_score > 0.3 else 'Low Risk' }}
+                            <span class="badge bg-{{ 'danger' if risk_data.health_risk >= 0.67 else 'warning' if risk_data.health_risk >= 0.33 else 'success' }}">
+                                {{ 'High Risk' if risk_data.health_risk >= 0.67 else 'Moderate Risk' if risk_data.health_risk >= 0.33 else 'Low Risk' }}
                             </span>
                         {% else %}
-                            <h3>0.45</h3>
-                            <span class="badge bg-warning">Medium Risk</span>
+                            <h3 class="text-muted">N/A</h3>
+                            <span class="badge bg-secondary">Data unavailable</span>
                         {% endif %}
                     </div>
-                    {# v28.7: per-tile statewide-scope caption replaces the
-                       prior alert-secondary block; see card-header subtitle
-                       above. Pertussis alert-method block removed entirely
-                       (pertussis tracking retired in v28.7). #}
-                    {# Active surveillance flags (v1 Shape A: enteric, legionella).
-                       Lightweight statewide outbreak flags that contribute to the
-                       infectious-disease Acute signal. See utils/disease_surveillance.py
-                       for the dispatch and stacking rule. #}
+                    {% if chm %}
+                    {% call col.section('county-health-indicators', 'County Strategic Health Indicators (Score Drivers)', open=true) %}
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-1">
+                            <thead>
+                                <tr>
+                                    <th>County Indicator</th>
+                                    <th>Measured Value</th>
+                                    <th>WI Risk Pct</th>
+                                </tr>
+                            </thead>
+                            <tbody class="small">
+                                <tr>
+                                    <td>Chronic Disease (CDC PLACES {{ chm.places_year or '2023' }})</td>
+                                    <td>COPD {{ "%.1f"|format(chm.copd_pct) if chm.copd_pct is number else 'N/A' }}% | Diab {{ "%.1f"|format(chm.diabetes_pct) if chm.diabetes_pct is number else 'N/A' }}% | CHD {{ "%.1f"|format(chm.chd_pct) if chm.chd_pct is number else 'N/A' }}% | Asthma {{ "%.1f"|format(chm.asthma_pct) if chm.asthma_pct is number else 'N/A' }}%</td>
+                                    <td>{{ "%.0f"|format(chp.chronic_disease_burden * 100) ~ '%' if chp.chronic_disease_burden is number else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Childhood MMR Coverage (WI DHS WIR, 2024-2025)</td>
+                                    <td>{{ "%.1f%%"|format(chm.mmr_rate_pct) if chm.mmr_rate_pct is number else 'Unavailable' }}</td>
+                                    <td>{{ "%.0f"|format(chp.mmr_vaccination_gap * 100) ~ '%' if chp.mmr_vaccination_gap is number else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Primary Care Capacity (CHR 2025)</td>
+                                    <td>{{ "%.1f / 100k"|format(chm.primary_care_per_100k) if chm.primary_care_per_100k is number else 'Unavailable' }}</td>
+                                    <td>{{ "%.0f"|format(chp.primary_care_gap * 100) ~ '%' if chp.primary_care_gap is number else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Seasonal Flu Vaccination (CHR 2025)</td>
+                                    <td>{{ "%.1f%%"|format(chm.flu_vax_pct) if chm.flu_vax_pct is number else 'Unavailable' }}</td>
+                                    <td>{{ "%.0f"|format(chp.flu_vaccination_gap * 100) ~ '%' if chp.flu_vaccination_gap is number else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Residents Age 65+ (Census ACS 2023)</td>
+                                    <td>{{ "%.1f%%"|format(chm.elderly_65plus_pct) if chm.elderly_65plus_pct is number else 'Unavailable' }}</td>
+                                    <td>{{ "%.0f"|format(chp.older_adult_share_65plus * 100) ~ '%' if chp.older_adult_share_65plus is number else 'N/A' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endcall %}
+                    {% endif %}
+                    {# Active surveillance flags (informational statewide context only). #}
                     {% include 'dashboard/_active_surveillance_flags.html' ignore missing %}
-                    {# Strategic Preparedness Baseline (Option 1, 2026-05-20).
-                       P-times-C floor on the infectious-disease score driven by
-                       per-disease severity profiles (with citations) and county
-                       vulnerability inputs. PH-only: in EM mode the panel is
-                       hidden because the Strategic Baseline framing is a
-                       planning-floor concept specific to public health
-                       preparedness. The composite tile and the active
-                       surveillance flags above remain visible in EM mode so EM
-                       users still see outbreak awareness. See
-                       utils/strategic_baseline.py. #}
-                    {% include 'dashboard/_strategic_baseline_panel.html' ignore missing %}
-                    {% call col.section('infectious-disease-activity', 'Disease Activity Breakdown', open=false) %}
+                    {% call col.section('infectious-disease-activity', 'Current Statewide Surveillance Context (Informational Only)', open=false) %}
                     <div class="table-responsive">
                         <table class="table table-sm">
                             <thead>
@@ -107,7 +131,7 @@
                                         <td>
                                             {% if metric == 'ed_visit_pct' and score is mapping %}
                                                 <span class="badge bg-{{ 'danger' if score.influenza > 5 else 'warning' if score.influenza > 2 else 'success' }}">
-                                                    {{ 'High' if score.influenza > 5 else 'Medium' if score.influenza > 2 else 'Low' }}
+                                                    {{ 'High' if score.influenza > 5 else 'Moderate' if score.influenza > 2 else 'Low' }}
                                                 </span>
                                             {% elif metric == 'vaccination_rates' and score is mapping %}
                                                 <span class="badge bg-{{ 'danger' if score.mmr_school_age < 90 else 'warning' if score.mmr_school_age < 95 else 'success' }}">
@@ -115,8 +139,8 @@
                                                 </span>
                                             {% else %}
                                                 {% set num_score = score if score is number else 0 %}
-                                                <span class="badge bg-{{ 'danger' if num_score > 0.6 else 'warning' if num_score > 0.3 else 'success' }}">
-                                                    {{ 'High' if num_score > 0.6 else 'Medium' if num_score > 0.3 else 'Low' }}
+                                                <span class="badge bg-{{ 'danger' if num_score >= 0.67 else 'warning' if num_score >= 0.33 else 'success' }}">
+                                                    {{ 'High' if num_score >= 0.67 else 'Moderate' if num_score >= 0.33 else 'Low' }}
                                                 </span>
                                             {% endif %}
                                         </td>
@@ -130,8 +154,8 @@
                                         <td>{{ 'ILI Activity' if metric == 'ili_activity' else 'COVID-19 Activity' if metric == 'covid_activity' else 'RSV Activity' if metric == 'rsv_activity' else 'Vaccination Rate' if metric == 'vaccination_rate' else metric|upper if metric == 'ili' or metric == 'rsv' else metric|replace('_', ' ')|title }}</td>
                                         <td>{{ "%.2f"|format(score) }}</td>
                                         <td>
-                                            <span class="badge bg-{{ 'danger' if score > 0.6 else 'warning' if score > 0.3 else 'success' }}">
-                                                {{ 'High' if score > 0.6 else 'Medium' if score > 0.3 else 'Low' }}
+                                            <span class="badge bg-{{ 'danger' if score >= 0.67 else 'warning' if score >= 0.33 else 'success' }}">
+                                                {{ 'High' if score >= 0.67 else 'Moderate' if score >= 0.33 else 'Low' }}
                                             </span>
                                         </td>
                                     </tr>
@@ -167,22 +191,20 @@
                         {% if risk_data.vector_borne_disease_risk is defined and risk_data.vector_borne_disease_risk is number %}
                             <h3>{{ "%.2f"|format(risk_data.vector_borne_disease_risk) }}
                             {% if risk_data.vbd_components is defined %}
-                            {{ show_work_btn('vbd-info', 'Vector-Borne Disease Risk Calculation',
-                            '<div class="formula-line">Risk = (Exp &times; Vuln) &times; (1.5 - Resil) &times; HIF</div>'
-                            ~ '<div class="formula-line">= (' ~ "%.3f"|format(risk_data.vbd_components.exposure) ~ ' &times; ' ~ "%.3f"|format(risk_data.vbd_components.vulnerability) ~ ') &times; (1.5 - ' ~ "%.3f"|format(risk_data.vbd_components.resilience) ~ ')</div>'
+                            {{ show_work_btn('vbd-info', 'Vector-Borne Disease Baseline Risk Calculation',
+                            '<div class="formula-line">Baseline Risk = Exposure &times; Vulnerability (converted to WI 72-county percentile)</div>'
                             ~ '<ul class="component-list">'
-                            ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.vbd_components.exposure) ~ ' (Lyme/WNV incidence rates, land cover, climate trend)</li>'
-                            ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.vbd_components.vulnerability) ~ ' (outdoor workforce, elderly, rural, SVI)</li>'
-                            ~ '<li>Resilience: ' ~ "%.3f"|format(risk_data.vbd_components.resilience) ~ ' (surveillance programs, public awareness)</li>'
+                            ~ '<li>Exposure: ' ~ "%.3f"|format(risk_data.vbd_components.exposure) ~ ' (Lyme/WNV incidence rates, land cover, observed county warming trend)</li>'
+                            ~ '<li>Vulnerability: ' ~ "%.3f"|format(risk_data.vbd_components.vulnerability) ~ ' (outdoor workforce, older adults, rural demographics; CDC SVI enters once at overall composite)</li>'
                             ~ '<li>Climate Multiplier: ' ~ "%.2f"|format(risk_data.vbd_components.climate_multiplier|default(1.0)) ~ '</li>'
                             ~ '<li>Seasonal Factor: ' ~ "%.2f"|format(risk_data.vbd_components.seasonal_factor|default(1.0)) ~ '</li>'
                             ~ '</ul>'
-                            ~ '<div class="data-source">Sources: WI DHS EPHT (lyme-county.csv, west-nile-data-county.csv, 2019-2024), CDC SVI 2022, NLCD 2021 county land cover estimates</div>'
+                            ~ '<div class="data-source">Sources: WI DHS EPHT (Lyme and West Nile county incidence), NOAA nClimDiv observed warming, NLCD 2021 land cover. Local preparedness/resilience is left to practitioner judgment.</div>'
                             ) }}
                             {% endif %}
                             </h3>
-                            <span class="badge bg-{{ 'danger' if risk_data.vector_borne_disease_risk > 0.6 else 'warning' if risk_data.vector_borne_disease_risk > 0.3 else 'success' }}">
-                                {{ 'High Risk' if risk_data.vector_borne_disease_risk > 0.6 else 'Medium Risk' if risk_data.vector_borne_disease_risk > 0.3 else 'Low Risk' }}
+                            <span class="badge bg-{{ 'danger' if risk_data.vector_borne_disease_risk >= 0.67 else 'warning' if risk_data.vector_borne_disease_risk >= 0.33 else 'success' }}">
+                                {{ 'High Risk' if risk_data.vector_borne_disease_risk >= 0.67 else 'Moderate Risk' if risk_data.vector_borne_disease_risk >= 0.33 else 'Low Risk' }}
                             </span>
                         {% else %}
                             <h3>0.30</h3>
@@ -192,9 +214,9 @@
                     
                     {% if risk_data.vbd_components is defined %}
                     <div class="mb-3">
-                        <h6 class="text-muted mb-2">Risk Component Breakdown</h6>
+                        <h6 class="text-muted mb-2">Baseline Risk Component Breakdown</h6>
                         <div class="row g-2">
-                            <div class="col-4">
+                            <div class="col-6">
                                 <div class="p-2 border rounded text-center">
                                     <span class="d-block badge bg-danger mb-1">Exposure</span>
                                     <span class="h5">{{ "%.2f"|format(risk_data.vbd_components.exposure) }}</span>
@@ -203,21 +225,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4">
+                            <div class="col-6">
                                 <div class="p-2 border rounded text-center">
                                     <span class="d-block badge bg-warning text-dark mb-1">Vulnerability</span>
                                     <span class="h5">{{ "%.2f"|format(risk_data.vbd_components.vulnerability) }}</span>
                                     <div class="progress mt-1" style="height: 5px;">
                                         <div class="progress-bar bg-warning" style="width: {{ risk_data.vbd_components.vulnerability * 100 }}%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="p-2 border rounded text-center">
-                                    <span class="d-block badge bg-success mb-1">Resilience</span>
-                                    <span class="h5">{{ "%.2f"|format(risk_data.vbd_components.resilience) }}</span>
-                                    <div class="progress mt-1" style="height: 5px;">
-                                        <div class="progress-bar bg-success" style="width: {{ risk_data.vbd_components.resilience * 100 }}%"></div>
                                     </div>
                                 </div>
                             </div>

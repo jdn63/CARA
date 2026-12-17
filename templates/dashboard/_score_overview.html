@@ -37,24 +37,26 @@
                         {% else %}
                         <span class="text-muted small">Absolute Risk Score:
                         {{ show_work_btn('overall-info', 'Overall Risk Score Calculation',
-                        '<div class="formula-line">Score = ' ~ (discipline_label|default('Public Health')) ~ '-weighted Quadratic Mean of 7 Domains</div>'
-                        ~ '<div class="formula-line">= sqrt(Σ(w_i × domain_i²))</div>'
+                        '<div class="formula-line">Overall = 0.85 × Hazard Composite + 0.15 × CDC SVI Percentile</div>'
+                        ~ '<div class="formula-line">Hazard Composite = sqrt(Σ(w_i × domain_i²)) across 9 Domains</div>'
                         ~ '<ul class="component-list">'
-                        ~ '<li>Natural Hazards (28%): ' ~ ("%.3f"|format(risk_data.natural_hazards_risk) if risk_data.natural_hazards_risk is not none else 'Unavailable') ~ '</li>'
-                        ~ '<li>Active Shooter (18%): ' ~ ("%.3f"|format(risk_data.active_shooter_risk) if risk_data.active_shooter_risk is not none else 'Unavailable') ~ '</li>'
-                        ~ '<li>Health Metrics (17%): ' ~ ("%.3f"|format(risk_data.health_risk) if risk_data.health_risk is not none else 'Unavailable') ~ '</li>'
-                        ~ '<li>Air Quality (12%): ' ~ ("%.3f"|format(risk_data.air_quality_risk) if risk_data.air_quality_risk is not none else 'Unavailable') ~ '</li>'
-                        ~ '<li>Extreme Heat (11%): ' ~ ("%.3f"|format(risk_data.extreme_heat_risk) if risk_data.extreme_heat_risk is not none else 'Unavailable') ~ '</li>'
-                        ~ '<li>Dam Failure (7%): ' ~ ("%.3f"|format(risk_data.dam_failure_risk) if risk_data.dam_failure_risk is not none else 'Unavailable') ~ '</li>'
-                        ~ '<li>Vector-Borne Disease (7%): ' ~ ("%.3f"|format(risk_data.vector_borne_disease_risk) if risk_data.vector_borne_disease_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Natural Hazards (25%): ' ~ ("%.3f"|format(risk_data.natural_hazards_risk) if risk_data.natural_hazards_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Health Metrics (25%): ' ~ ("%.3f"|format(risk_data.health_risk) if risk_data.health_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Active Shooter (10%): ' ~ ("%.3f"|format(risk_data.active_shooter_risk) if risk_data.active_shooter_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Extreme Heat (10%): ' ~ ("%.3f"|format(risk_data.extreme_heat_risk) if risk_data.extreme_heat_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Air Quality (10%): ' ~ ("%.3f"|format(risk_data.air_quality_risk) if risk_data.air_quality_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Dam Failure (5%): ' ~ ("%.3f"|format(risk_data.dam_failure_risk) if risk_data.dam_failure_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Vector-Borne Disease (5%): ' ~ ("%.3f"|format(risk_data.vector_borne_disease_risk) if risk_data.vector_borne_disease_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Hazmat — Industrial (5%): ' ~ ("%.3f"|format(risk_data.hazmat_industrial_risk) if risk_data.hazmat_industrial_risk is not none else 'Unavailable') ~ '</li>'
+                        ~ '<li>Hazmat — Agricultural (5%): ' ~ ("%.3f"|format(risk_data.hazmat_agricultural_risk) if risk_data.hazmat_agricultural_risk is not none else 'Unavailable') ~ '</li>'
                         ~ '</ul>'
                         ~ '<div class="formula-line">= ' ~ "%.3f"|format(risk_data.total_risk_score) ~ '</div>'
-                        ~ '<div class="data-source">7-domain weighted quadratic mean (p=2) using ' ~ (discipline_label|default('Public Health')) ~ ' weights</div>'
+                        ~ '<div class="data-source">9-domain weighted quadratic mean (p=2) on the 72-county Wisconsin midpoint percentile scale, blended once with CDC SVI (15%)</div>'
                         ) }}
                         </span>
                         <div class="display-4 mb-1">{{ "%.2f"|format(risk_data.total_risk_score) }}</div>
-                        <div class="badge bg-{{ 'danger' if risk_data.total_risk_score > 0.6 else 'warning' if risk_data.total_risk_score > 0.3 else 'success' }} mb-3">
-                            {{ 'High Risk' if risk_data.total_risk_score > 0.6 else 'Medium Risk' if risk_data.total_risk_score > 0.3 else 'Low Risk' }}
+                        <div class="badge bg-{{ 'danger' if risk_data.total_risk_score >= 0.67 else 'warning' if risk_data.total_risk_score >= 0.33 else 'success' }} mb-3">
+                            {{ 'High Risk' if risk_data.total_risk_score >= 0.67 else 'Moderate Risk' if risk_data.total_risk_score >= 0.33 else 'Low Risk' }}
                         </div>
                         {% endif %}
                         {% if dq and dq.confidence_interval and dq.confidence_interval.lower is not none and dq.confidence_interval.upper is not none %}

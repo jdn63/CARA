@@ -8,51 +8,56 @@
 # These are the actual weights used in utils/data_processor.py
 # Only data-backed domains are included in the primary PHRAT score
 #
-# WEIGHT RATIONALE:
-# Weights reflect the relative frequency, severity, and breadth of public health
-# impact for each hazard type in Wisconsin, informed by:
+# WEIGHT RATIONALE (rebalanced in v30.10 to clean 5% tiers):
+# Weights reflect the relative frequency, severity, data precision, and breadth
+# of public health impact for each hazard type in Wisconsin, informed by:
 #   - FEMA National Risk Index annualized expected loss data for Wisconsin
 #   - CDC PHEP (Public Health Emergency Preparedness) capability priorities
 #   - Wisconsin DHS Hazard Vulnerability Assessment guidance
 #   - Historical disaster declaration frequency (FEMA, 2000-2024)
 #
-# Natural Hazards (28%): Highest weight because FEMA NRI data shows natural
-#   hazards produce the largest annualized expected losses in WI. Covers 4 sub-types
-#   (flood, tornado, winter storm, thunderstorm), each with independent data sources.
-#   Reduced from 33% since dam failure is now a separate domain.
-# Health Metrics (17%): Infectious disease is a core PHEP capability.
-#   Reduced from 20% since vector-borne disease is now a separate domain.
-# Active Shooter (18%): CDC/ASPR identifies active shooter as a high-consequence
-#   threat requiring dedicated PHEP planning.
-# Air Quality (12%): EPA data shows increasing wildfire smoke episodes affecting WI.
-# Extreme Heat (11%): NOAA data shows heat as the leading weather-related cause
-#   of death nationally; WI's northern latitude tempers exposure.
-# Dam Failure (7%): Standalone domain using NID data, WI DNR dam inventory,
-#   and FEMA flood data. Separated from natural hazards for granular assessment.
-# Vector-Borne Disease (7%): Lyme disease (WI top-5 nationally), West Nile Virus,
-#   Anaplasmosis. Uses WI DHS surveillance data and climate-adjusted exposure models.
+# Two equal 25% anchors (50%):
+#   Natural Hazards (25%): Largest annualized expected losses in WI per FEMA NRI;
+#     covers 5 sub-types (flood, tornado, winter storm, thunderstorm, straight-line wind).
+#   Health Metrics (25%): Core public health preparedness pillar scored from 5
+#     county-specific indicators (chronic disease burden, MMR and flu vaccination
+#     gaps, primary care capacity, and age 65+ share).
+# Three 10% major domains (30%):
+#   Active Shooter (10%): High-consequence, low-frequency mass-violence threat
+#     requiring PHEP behavioral-health and coordination planning; reduced from 17%
+#     to align with public health operational role and county-level data precision.
+#   Extreme Heat (10%): Leading weather-related cause of death nationally; scored
+#     from the WI DHS Heat Vulnerability Index.
+#   Air Quality (10%): Increasing wildfire smoke and ozone/PM2.5 impacts across WI;
+#     scored from 10-year NOAA HMS smoke polygons and 5-year EPA AirData AQI.
+# Four 5% specialized domains (20%):
+#   Dam Failure (5%): Standalone domain using NID and WI DNR dam inventory.
+#   Vector-Borne Disease (5%): Lyme disease (WI top-5 nationally) and West Nile Virus.
+#   Hazmat - Industrial (5%): Fixed-site industrial chemical release planning.
+#   Hazmat - Agricultural (5%): Agricultural chemical release planning.
 #
 # These weights are configurable. Jurisdictions may adjust them based on local
 # hazard profiles and planning priorities. Changes should be documented.
 overall_risk_weights:
-  natural_hazards: 0.26    # 26% - Natural disasters, weather events (was 28%; -2 to make room for hazmat split)
-  health_metrics: 0.16     # 16% - Disease surveillance, healthcare capacity (was 17%; -1)
-  active_shooter: 0.17     # 17% - Active shooter and violence risk (was 18%; -1)
-  extreme_heat: 0.10       # 10% - Heat vulnerability and climate risk (was 11%; -1)
-  air_quality: 0.11        # 11% - Environmental health, AQI assessment (was 12%; -1)
-  dam_failure: 0.07        # 7% - Dam/levee failure risk (NID, WI DNR, FEMA NRI flood)
-  vector_borne_disease: 0.07  # 7% - Tick/mosquito-borne disease (WI DHS, CDC ArboNET)
-  hazmat_industrial: 0.03  # 3% - Fixed-site industrial hazmat scored from EPA TRI + EPCRA Tier II + WI Regional Hazmat Response System (Wis. Stat. 323.13). PH action layer emphasizes medical countermeasures (CHEMPACK/SNS/ASPR/CHEMM/ATSDR) as preparedness coordination, not as a scoring input; CHEMPACK cache locations are federally confidential (42 U.S.C. 247d-6b) and are never used to score counties.
-  hazmat_agricultural: 0.03  # 3% - Agricultural hazmat (anhydrous ammonia, pesticide drift, manure-pit H2S). USDA Census of Ag + WI DATCP ACCP + CDC NIOSH ag.
-  # Total = 1.00. Hazmat split mirrors the v28.4 content-layer scaffolding;
-  # 3% + 3% reflects the smaller annualized-loss footprint of hazmat events
-  # relative to natural hazards while preserving a distinct PH-vs-EM action
-  # plan voice (PH on MCM, EM on EPCRA/NFPA 470/WEM SERB).
+  natural_hazards: 0.25    # 25% - Natural disasters, weather events (5 sub-hazards)
+  health_metrics: 0.25     # 25% - County-specific health vulnerability and capacity (5 indicators)
+  active_shooter: 0.10     # 10% - Active shooter and mass-violence risk
+  extreme_heat: 0.10       # 10% - Heat vulnerability and climate risk (WI DHS HVI)
+  air_quality: 0.10        # 10% - Measured wildfire smoke (NOAA HMS) and EPA AirData AQI
+  dam_failure: 0.05        # 5% - Dam/levee failure risk (NID, WI DNR, FEMA flood declarations)
+  vector_borne_disease: 0.05  # 5% - Tick/mosquito-borne disease (WI DHS EPHT + nClimDiv warming)
+  hazmat_industrial: 0.05  # 5% - Fixed-site industrial hazmat scored from EPA TRI + EPCRA Tier II + WI Regional Hazmat Response System (Wis. Stat. 323.13). PH action layer emphasizes medical countermeasures (CHEMPACK/SNS/ASPR/CHEMM/ATSDR) as preparedness coordination, not as a scoring input; CHEMPACK cache locations are federally confidential (42 U.S.C. 247d-6b) and are never used to score counties.
+  hazmat_agricultural: 0.05  # 5% - Agricultural hazmat (anhydrous ammonia, pesticide drift, manure-pit H2S). USDA Census of Ag + WI DATCP ACCP + CDC NIOSH ag.
+  # Total = 1.00 (two 25% anchors, three 10% major domains, four 5% specialized domains).
 
-# SVI Adjustment Factors
-# Controls how much CDC Social Vulnerability Index themes adjust risk scores.
-# Each value is a maximum multiplier increase (e.g., 0.25 = up to 25% increase).
-#
+# Single-Pass Composite SVI Weight (v30.6)
+# CDC Social Vulnerability Index (Wisconsin county percentile) is applied ONCE
+# at the composite layer instead of inside each hazard calculator:
+#   Overall Score = (1 - svi_composite_weight) * Hazard_Composite + svi_composite_weight * SVI_Percentile
+svi_composite_weight: 0.15
+
+# Legacy SVI Adjustment Factors (retained for backward-compatible config checks;
+# no longer applied inside individual domain calculators as of v30.6).
 svi_adjustment_factors:
   natural_hazards_housing: 0.50          # Housing/transportation SVI → natural hazard vulnerability
   extreme_heat_socioeconomic: 0.20       # Socioeconomic SVI → heat vulnerability

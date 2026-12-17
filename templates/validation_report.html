@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 style="color: var(--primary-blue, #1f4788);">Validation, Sensitivity &amp; Data Dictionary</h1>
+        <div class="btn-group">
+            <a href="/methodology" class="btn btn-outline-primary">Methodology</a>
+            <a href="/" class="btn btn-outline-secondary">Home</a>
+        </div>
+    </div>
+
+    {% if not report %}
+        <div class="alert alert-warning">
+            Validation report data is not yet generated. Run <code>PYTHONPATH=. python scripts/generate_validation_report.py</code>.
+        </div>
+    {% else %}
+        <div class="alert alert-info mb-4">
+            <strong>Reproducible evaluation ({{ report.version }}):</strong>
+            Evaluated across all {{ report.counties_evaluated }} Wisconsin counties (generated {{ report.generated_at[:10] }}).
+            A full plain-text Markdown copy is included in the release at <code>docs/validation_and_sensitivity_report.md</code>.
+            This report is published for review by the public health work group and outside reviewers; weights are not re-tuned automatically.
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="h5 mb-0">1. Agreement With Historical Wisconsin Outcomes</h2>
+            </div>
+            <div class="card-body">
+                <p class="small">Each comparison reports Spearman rank correlation (rho) across paired Wisconsin counties. Values near +1.0 indicate strong rank agreement; values near 0.0 indicate little rank alignment.</p>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>CARA Score</th>
+                                <th>Historical Outcome Measure</th>
+                                <th class="text-end">Counties (N)</th>
+                                <th class="text-end">Spearman rho</th>
+                                <th>Plain-Language Reading</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small">
+                            {% for row in report.outcome_comparisons %}
+                            <tr>
+                                <td>{{ row.score }}</td>
+                                <td>{{ row.outcome }}</td>
+                                <td class="text-end">{{ row.n_counties }}</td>
+                                <td class="text-end fw-bold">
+                                    {% if row.spearman_rho is number %}{{ "%+.3f"|format(row.spearman_rho) }}{% else %}N/A{% endif %}
+                                </td>
+                                <td>{{ row.interpretation }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="h5 mb-0">2. Weight Sensitivity &amp; Rank Stability</h2>
+            </div>
+            <div class="card-body">
+                {% set sens = report.sensitivity %}
+                <p class="small">
+                    Based on {{ sens.n_simulations }} deterministic Monte Carlo simulations (seed={{ sens.seed }})
+                    perturbing every domain weight independently by +/-{{ sens.weight_noise_pct }}% (renormalized to 100%).
+                </p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                        <div class="border rounded p-3 text-center">
+                            <div class="h4 mb-0">{{ sens.median_90pct_rank_band }} ranks</div>
+                            <small class="text-muted">Median 90% rank interval</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3 text-center">
+                            <div class="h4 mb-0">{{ sens.stable_counties_band_le_5 }} / 72</div>
+                            <small class="text-muted">Counties within 5-rank band</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3 text-center">
+                            <div class="h4 mb-0">{{ sens.structural_checks.svi_0pct_vs_15pct_spearman }}</div>
+                            <small class="text-muted">Rank rho: 0% vs 15% SVI</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3 text-center">
+                            <div class="h4 mb-0">{{ sens.structural_checks.linear_p1_vs_quadratic_p2_spearman }}</div>
+                            <small class="text-muted">Rank rho: p=1 vs p=2</small>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold">Most Weight-Sensitive Counties (Largest 90% Rank Intervals)</h6>
+                <div class="table-responsive mb-3">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>County</th>
+                                <th class="text-end">Base Rank</th>
+                                <th class="text-end">Base Score</th>
+                                <th class="text-end">5th-95th Rank Band</th>
+                                <th class="text-end">Band Width</th>
+                                <th class="text-end">Max Shift</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small">
+                            {% for x in sens.most_unstable_10 %}
+                            <tr>
+                                <td>{{ x.county }}</td>
+                                <td class="text-end">{{ x.base_rank }}</td>
+                                <td class="text-end">{{ "%.4f"|format(x.base_score) }}</td>
+                                <td class="text-end">{{ "%.1f"|format(x.p05_rank) }} - {{ "%.1f"|format(x.p95_rank) }}</td>
+                                <td class="text-end fw-bold">{{ "%.1f"|format(x.rank_band_90pct) }}</td>
+                                <td class="text-end">{{ x.max_shift }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <h6 class="fw-bold">Most Stable Counties (Smallest 90% Rank Intervals)</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>County</th>
+                                <th class="text-end">Base Rank</th>
+                                <th class="text-end">Base Score</th>
+                                <th class="text-end">5th-95th Rank Band</th>
+                                <th class="text-end">Band Width</th>
+                                <th class="text-end">Max Shift</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small">
+                            {% for x in sens.most_stable_10 %}
+                            <tr>
+                                <td>{{ x.county }}</td>
+                                <td class="text-end">{{ x.base_rank }}</td>
+                                <td class="text-end">{{ "%.4f"|format(x.base_score) }}</td>
+                                <td class="text-end">{{ "%.1f"|format(x.p05_rank) }} - {{ "%.1f"|format(x.p95_rank) }}</td>
+                                <td class="text-end">{{ "%.1f"|format(x.rank_band_90pct) }}</td>
+                                <td class="text-end">{{ x.max_shift }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="h5 mb-0">3. Complete Data Dictionary</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Domain (Weight)</th>
+                                <th>Input</th>
+                                <th>Source</th>
+                                <th>Years</th>
+                                <th>Coverage</th>
+                                <th>How It Enters the Score</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small">
+                            {% for item in report.data_dictionary %}
+                            <tr>
+                                <td><strong>{{ item.domain }}</strong></td>
+                                <td>{{ item.input }}</td>
+                                <td>{{ item.source }}</td>
+                                <td>{{ item.years }}</td>
+                                <td>{{ item.coverage }}</td>
+                                <td>{{ item.how_used }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

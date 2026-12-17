@@ -18,6 +18,18 @@
       "module": "utils.data_source_refresher",
       "function": "refresh_all_nws_forecasts"
     },
+    "county_health_indicators": {
+      "description": "County strategic health indicators (CDC PLACES, WI DHS MMR, CHR flu/PCP, Census 65+; monthly refresh)",
+      "refresh_interval_hours": 720,
+      "module": "utils.data_source_refresher",
+      "function": "refresh_county_health_indicators_data"
+    },
+    "measured_air_quality": {
+      "description": "Measured county wildfire smoke polygons and annual AQI summaries (monthly refresh)",
+      "refresh_interval_hours": 720,
+      "module": "utils.data_source_refresher",
+      "function": "refresh_measured_air_quality_data"
+    },
     "airnow": {
       "description": "Daily AQI per county (daily refresh)",
       "refresh_interval_hours": 24,

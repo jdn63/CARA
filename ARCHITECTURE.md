@@ -71,6 +71,16 @@ Sections:
   CENSUSAREA), natural hazards run once per request, HERC rollups are
   population-weighted and include both hazmat domains, and the dashboard
   band is labeled honestly as a fixed sensitivity range (not statistical).
+  In December 2026 (v30.6), all 9 hazard domains and 5 natural-hazard
+  sub-scores were moved onto one common 72-county Wisconsin midpoint
+  percentile scale (utils/percentile_scale.py), FEMA NRI tract rollups
+  were population-weighted across all 1,526 Wisconsin tracts and used once
+  per hazard, internal SVI multipliers were removed from individual hazard
+  calculators and replaced with a single documented 15% SVI composite step
+  (svi_composite_weight: 0.15), Active Shooter lost its 15% shrink and
+  0.10 floor, Extreme Heat stopped min-max forcing one county to 0.0, and
+  risk labels were recalibrated to percentile thirds (<0.33 Low, 0.33-0.67
+  Moderate, >=0.67 High).
 - Data Integration Layer: scheduler-driven, with all external data
   pre-fetched and stored in the Postgres cache. User requests never make
   external HTTP calls (see Cache-only request path below).
