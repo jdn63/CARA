@@ -59,12 +59,12 @@
                         {% endif %}
                         {% if dq and dq.confidence_interval and dq.confidence_interval.lower is not none and dq.confidence_interval.upper is not none %}
                         <div class="text-muted small mb-2">
-                            Confidence interval:
+                            Fixed sensitivity range (not statistical):
                             <strong>{{ "%.2f"|format(dq.confidence_interval.lower) }}</strong>
                             &ndash;
                             <strong>{{ "%.2f"|format(dq.confidence_interval.upper) }}</strong>
                             {% if dq.composite_confidence is not none %}
-                                &middot; composite confidence
+                                &middot; data-completeness index
                                 <strong>{{ "%.0f"|format(dq.composite_confidence * 100) }}%</strong>
                             {% endif %}
                             {% if dq.coverage_fraction is not none %}
@@ -93,7 +93,7 @@
                         {% set _band_pct = (_hi_pct - _lo_pct)|round(2) %}
                         <div class="confidence-gauge mt-2 mb-1"
                              role="img"
-                             aria-label="Confidence interval gauge from {{ "%.2f"|format(_lo) }} to {{ "%.2f"|format(_hi) }}, point estimate {{ "%.2f"|format(risk_data.total_risk_score) }}">
+                             aria-label="Fixed sensitivity range from {{ "%.2f"|format(_lo) }} to {{ "%.2f"|format(_hi) }}, point estimate {{ "%.2f"|format(risk_data.total_risk_score) }}">
                             <div style="position: relative; height: 14px; background: linear-gradient(to right, #198754 0%, #198754 30%, #ffc107 30%, #ffc107 60%, #dc3545 60%, #dc3545 100%); border-radius: 7px; opacity: 0.25;"></div>
                             <div style="position: relative; height: 14px; margin-top: -14px;">
                                 <div style="position: absolute; top: 0; left: {{ _lo_pct }}%; width: {{ _band_pct }}%; height: 14px; background-color: rgba(31, 71, 136, 0.55); border-radius: 4px; border: 1px solid #1f4788;"></div>

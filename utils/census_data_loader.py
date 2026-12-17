@@ -219,5 +219,47 @@ class WisconsinCensusDataLoader:
             'cache_ttl_days': self.cache_ttl
         }
 
+    def get_county_land_area_sq_mi(self, county_name: str) -> Optional[float]:
+        """Return Census land area in square miles from wisconsin_counties.geojson."""
+        if not hasattr(self, '_land_area_cache'):
+            self._land_area_cache = {}
+            import json
+            geojson_path = os.path.join(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                'data', 'tribal', 'wisconsin_counties.geojson'
+            )
+            try:
+                with open(geojson_path, 'r') as f:
+                    gj = json.load(f)
+                for feat in gj.get('features', []):
+                    props = feat.get('properties', {})
+                    name = (props.get('NAME') or '').strip()
+                    area = props.get('CENSUSAREA')
+                    if name and area is not None:
+                        self._land_area_cache[name.lower()] = float(area)
+            except Exception as e:
+                logger.warning(f"Could not load county land areas from {geojson_path}: {e}")
+        clean = (county_name or '').replace(' County', '').strip().lower()
+        return self._land_area_cache.get(clean)
+
+    def get_county_population_density(self, county_name: str) -> tuple:
+        """Return (people_per_sq_mi, normalized_density_factor_0_to_1).
+
+        Uses real Census population divided by Census land area (CENSUSAREA,
+        square miles). Normalized on a 0-1 scale capped at 750 people/sq mi
+        (Milwaukee=3892->1.00, Waukesha=741->0.99, Kenosha=622->0.83,
+        Dane=469->0.63, Ozaukee=391->0.52, rural Iron=8->0.01).
+        """
+        pop = self.get_county_population(county_name) or 80000
+        area = self.get_county_land_area_sq_mi(county_name)
+        if area and area > 0:
+            density = float(pop) / float(area)
+        else:
+            # Fallback to statewide average Wisconsin county land area (~752 sq mi)
+            density = float(pop) / 752.0
+        factor = min(1.0, max(0.0, density / 750.0))
+        return density, factor
+
+
 # Global instance for easy access
 wisconsin_census = WisconsinCensusDataLoader()

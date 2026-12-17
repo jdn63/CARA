@@ -80,6 +80,16 @@ def create_app(config_overrides=None):
     if not database_url:
         logger.critical("DATABASE_URL environment variable is required")
         raise ValueError("DATABASE_URL environment variable must be set")
+
+    # SQLAlchemy 2.1+ defaults bare postgresql:// URLs to psycopg (v3).
+    # If only psycopg2 is installed in an environment, select it explicitly.
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url[len("postgres://"):]
+    if database_url.startswith("postgresql://"):
+        try:
+            import psycopg  # noqa: F401
+        except ImportError:
+            database_url = "postgresql+psycopg2://" + database_url[len("postgresql://"):]
     
     # Configure Flask URL scheme - only set SERVER_NAME in development
     # In production (Render), ProxyFix handles URL generation correctly

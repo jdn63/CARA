@@ -1,9 +1,39 @@
 CARA - Comprehensive Automated Risk Assessment
-Version: 3.4
+Version: 3.5
 Release date: 2026-12-17
-Push: v30.4
+Push: v30.5
 
 Changelog summary:
+- v30.5: Fix six scoring bugs and two-county health department scoring.
+  1. Two-county health departments (Washington-Ozaukee and
+     Shawano-Menominee) are now scored from both counties they serve
+     using Census population weights for every domain and the PHRAT
+     composite, rather than only a single county.
+  2. Missing extreme-heat data now remains unavailable (None) and is
+     excluded from the PHRAT composite with remaining weights
+     renormalized, instead of silently coercing to 0.0.
+  3. Flood exposure now uses the same four measured federal datasets
+     across all 72 counties (FEMA NRI 40%, NOAA Storm Events frequency
+     30%, NOAA flood property damage 15%, NOAA nClimDiv observed
+     precipitation trend 15%), removing five hand-typed county lists
+     and the manual urban stormwater boost.
+  4. Population density in hazard vulnerability now uses real people per
+     square mile (Census population divided by Census land area
+     CENSUSAREA), not total county population.
+  5. Natural hazards calculators now run once per request instead of
+     twice.
+  6. HERC regional rollups are now population-weighted across counties
+     and include both industrial and agricultural hazmat domains.
+  7. Relabeled the dashboard sensitivity band honestly as "Fixed
+     sensitivity range (not statistical)" instead of "Confidence
+     interval".
+
+  Saved the complete before/after score table for all 84 jurisdictions
+  and 7 HERC regions in docs/v30_5_score_changes.md, bumped the
+  dashboard cache key to dashboard_full_v23_{jurisdiction_id} and
+  HERC_METHODOLOGY_VERSION to 10, synced scripts/score_from_snapshots.py,
+  and added regression tests in tests/test_v30_5_scoring_bug_fixes.py.
+
 - v30.4: Slim down the app (remove dead code, Utilities panel, and
   predictive/historical routes).
   Deleted 9 unused backend modules with zero callers (api_helpers,

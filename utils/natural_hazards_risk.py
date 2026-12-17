@@ -395,15 +395,19 @@ def get_census_demographics(county_name: str) -> Dict[str, float]:
         elderly_pct = wisconsin_census.get_elderly_population_percentage(county_name) or 18.7
         mobile_home_pct = wisconsin_census.get_mobile_home_percentage(county_name) or 5.2
         population = wisconsin_census.get_county_population(county_name) or 80000
+        population_density_sq_mi, pop_density_factor = (
+            wisconsin_census.get_county_population_density(county_name)
+        )
     except Exception as e:
         logger.warning(f"Census data loading failed for {county_name}: {e}")
         elderly_pct = 18.7
         mobile_home_pct = 5.2
         population = 80000
+        population_density_sq_mi = population / 752.0
+        pop_density_factor = min(1.0, population_density_sq_mi / 750.0)
 
     elderly_factor = min(1.0, max(0.05, (elderly_pct - 10.0) / 25.0))
     mobile_home_factor = min(1.0, mobile_home_pct / 20.0)
-    pop_density_factor = min(1.0, population / 300000.0)
 
     return {
         'elderly_pct': elderly_pct,
@@ -411,7 +415,8 @@ def get_census_demographics(county_name: str) -> Dict[str, float]:
         'mobile_home_pct': mobile_home_pct,
         'mobile_home_factor': mobile_home_factor,
         'population': population,
-        'pop_density_factor': pop_density_factor
+        'population_density_sq_mi': round(population_density_sq_mi, 1),
+        'pop_density_factor': pop_density_factor,
     }
 
 
@@ -428,34 +433,12 @@ def calculate_enhanced_flood_risk(county_name: str) -> Dict[str, Any]:
     census = get_census_demographics(county_name)
     health_factor = get_health_impact_factor(county_name, 'flood')
 
-    river_counties = ['Buffalo', 'Crawford', 'Grant', 'La Crosse', 'Pepin', 'Pierce',
-                      'Trempealeau', 'Vernon', 'Richland', 'Sauk', 'Columbia', 'Dodge',
-                      'Jefferson', 'Waukesha', 'Milwaukee', 'Racine', 'Kenosha']
-    lake_counties = ['Bayfield', 'Douglas', 'Ashland', 'Iron', 'Vilas', 'Florence',
-                     'Marinette', 'Oconto', 'Brown', 'Kewaunee', 'Door', 'Manitowoc',
-                     'Sheboygan', 'Ozaukee', 'Milwaukee', 'Racine', 'Kenosha']
-    flat_terrain_counties = ['Columbia', 'Dodge', 'Fond du Lac', 'Green Lake', 'Marquette',
-                             'Winnebago', 'Calumet', 'Outagamie', 'Brown']
-    high_precip_counties = ['Bayfield', 'Douglas', 'Ashland', 'Iron', 'Vilas', 'Florence']
-    # Urban counties with high impervious surface coverage — primary flood mechanism is
-    # stormwater runoff and sewer surcharge, which FEMA NRI systematically underestimates
-    # because NRI is calibrated on riverine/coastal flooding, not urban runoff.
-    urban_stormwater_counties = ['Milwaukee', 'Racine', 'Kenosha', 'Waukesha',
-                                 'Ozaukee', 'Washington']
-
-    # Each component is on a native 0-1 scale.  Weights are applied exactly
-    # once in _weighted_exposure_with_optional below, so there is no hidden
-    # pre-scaling.  Components set to None are dropped and remaining weights
-    # renormalize (used when cross-county NOAA or nClimDiv data is
-    # unavailable).
-    #
-    # August 2026 replacements (see methodology page for the disclosure):
-    # - storm_damage (NOAA flood property damage per year, percentile)
-    #   replaced the NFIP claims percentile, which tracked flood-insurance
-    #   participation rather than flood hazard.
-    # - precip_trend_observed (nClimDiv measured county precipitation trend,
-    #   percentile) replaced the static projection multiplier, which applied
-    #   one constant to every county in a zone.
+    # Measured county-level flood exposure inputs across all 72 counties.
+    # Hand-typed county lists (river/lake/flat/high-precip/urban-stormwater)
+    # were retired in v30.5 so every Wisconsin county is scored from the same
+    # measured federal datasets: FEMA NRI census-tract flood index, NOAA Storm
+    # Events flood frequency and property-damage percentiles, and NOAA nClimDiv
+    # observed county precipitation trend percentile.
     storm_pct = _get_storm_rate_percentile(county_name, 'flood')
     damage_pct = _get_storm_damage_percentile(county_name, 'flood')
     precip_trend_pct = get_precip_trend_percentile(county_name)
@@ -464,54 +447,23 @@ def calculate_enhanced_flood_risk(county_name: str) -> Dict[str, Any]:
         'historical_nri': base_flood_risk,
         'noaa_storm_events': storm_pct if storm_pct is not None else 0.0,
         'storm_damage': damage_pct if damage_pct is not None else 0.0,
-        'proximity_to_water': 0.0,
-        'terrain_risk': 0.15,
-        'precipitation_patterns': 0.15,
-        'urban_stormwater': 0.0,
-        'precip_trend_observed': precip_trend_pct if precip_trend_pct is not None else 0.0
+        'precip_trend_observed': precip_trend_pct if precip_trend_pct is not None else 0.0,
     }
 
-    if county_name in river_counties:
-        exposure_factors['proximity_to_water'] += 0.3
-    if county_name in lake_counties:
-        exposure_factors['proximity_to_water'] += 0.2
-    if county_name in flat_terrain_counties:
-        exposure_factors['terrain_risk'] = 0.25
-    if county_name in high_precip_counties:
-        exposure_factors['precipitation_patterns'] = 0.25
-    # Urban impervious surface boost: dense urban counties flood frequently via
-    # stormwater runoff, basement backups, and combined sewer overflows —
-    # mechanisms not captured by NRI riverine flood indices.  Applied as an
-    # ADDITIVE boost (capped at +0.10) rather than a weighted component, so the
-    # urban-stormwater correction actually moves the final score instead of
-    # being diluted by a small sub-weight.
-    if county_name in urban_stormwater_counties:
-        exposure_factors['urban_stormwater'] = 0.25
-    urban_boost = 0.10 if county_name in urban_stormwater_counties else 0.0
-
-    # Documented weights.  Any percentile term whose cross-county data is
-    # unavailable is dropped and the remaining weights renormalize so that
-    # "no data" does not silently push every county's flood exposure down.
     components_for_weighting = {
         'historical_nri': exposure_factors['historical_nri'],
-        'noaa_storm_events': storm_pct,      # None if cross-county data missing
-        'storm_damage': damage_pct,          # None if cross-county data missing
-        'proximity_to_water': exposure_factors['proximity_to_water'],
-        'terrain_risk': exposure_factors['terrain_risk'],
-        'precipitation_patterns': exposure_factors['precipitation_patterns'],
+        'noaa_storm_events': storm_pct,             # None if cross-county data missing
+        'storm_damage': damage_pct,                 # None if cross-county data missing
         'precip_trend_observed': precip_trend_pct,  # None if snapshot missing
     }
     weights = {
-        'historical_nri':          0.30,
-        'noaa_storm_events':       0.20,
-        'storm_damage':            0.10,
-        'proximity_to_water':      0.15,
-        'terrain_risk':            0.05,
-        'precipitation_patterns':  0.05,
-        'precip_trend_observed':   0.05,
+        'historical_nri':        0.40,
+        'noaa_storm_events':     0.30,
+        'storm_damage':          0.15,
+        'precip_trend_observed': 0.15,
     }
     exposure_score = _weighted_exposure_with_optional(
-        components_for_weighting, weights, additive_boost=urban_boost
+        components_for_weighting, weights
     )
 
     vulnerability_score = min(1.0, (

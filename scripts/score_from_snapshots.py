@@ -171,6 +171,7 @@ def phrat_quadratic_mean(
 
 def recompute_jurisdiction(
     jurisdiction: Dict[str, Any],
+    county_override: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Recompute all domain scores and the overall PHRAT score for one jurisdiction."""
     from utils.config_manager import get_config_manager
@@ -188,9 +189,70 @@ def recompute_jurisdiction(
     from utils.vector_borne_disease_risk import calculate_vector_borne_disease_risk
     from utils.hazmat_industrial_risk import calculate_hazmat_industrial_risk
     from utils.hazmat_agricultural_risk import calculate_hazmat_agricultural_risk
+    from utils.jurisdiction_mapping_code import get_counties_for_jurisdiction
+    from utils.census_data_loader import wisconsin_census
 
     jid = jurisdiction["id"]
-    county_name = jurisdiction.get("county") or ""
+
+    # Multi-county health departments: population-weighted average across served counties
+    if county_override is None and not jid.startswith("T"):
+        served_counties = get_counties_for_jurisdiction(jid)
+        if len(served_counties) > 1:
+            per_c = {c: recompute_jurisdiction(jurisdiction, county_override=c) for c in served_counties}
+            pops = {c: float(wisconsin_census.get_county_population(c) or 1.0) for c in served_counties}
+            tot_pop = sum(pops.values())
+            pw = {c: pops[c] / tot_pop for c in served_counties}
+
+            def _wm(vals):
+                num = sum(pw[c] * float(v) for c, v in vals.items() if isinstance(v, (int, float)) and not isinstance(v, bool))
+                den = sum(pw[c] for c, v in vals.items() if isinstance(v, (int, float)) and not isinstance(v, bool))
+                return (num / den) if den > 0 else None
+
+            nh_sub = {}
+            for k in ("flood", "tornado", "winter_storm", "thunderstorm", "straight_line_wind"):
+                v = _wm({c: (per_c[c].get("natural_hazards_subscores") or {}).get(k) for c in served_counties})
+                if v is not None:
+                    nh_sub[k] = float(v)
+            nh_score = (sum(nh_sub.values()) / len(nh_sub)) if nh_sub else None
+
+            domain_out = {
+                "natural_hazards_risk": nh_score,
+                "health_risk": _wm({c: per_c[c].get("health_risk") for c in served_counties}),
+                "active_shooter_risk": _wm({c: per_c[c].get("active_shooter_risk") for c in served_counties}),
+                "extreme_heat_risk": _wm({c: per_c[c].get("extreme_heat_risk") for c in served_counties}),
+                "air_quality_risk": _wm({c: per_c[c].get("air_quality_risk") for c in served_counties}),
+                "dam_failure_risk": _wm({c: per_c[c].get("dam_failure_risk") for c in served_counties}),
+                "vector_borne_disease_risk": _wm({c: per_c[c].get("vector_borne_disease_risk") for c in served_counties}),
+                "hazmat_industrial_risk": _wm({c: per_c[c].get("hazmat_industrial_risk") for c in served_counties}),
+                "hazmat_agricultural_risk": _wm({c: per_c[c].get("hazmat_agricultural_risk") for c in served_counties}),
+            }
+            cfg = get_config_manager()
+            weights_full = cfg.get_overall_weights(jurisdiction_id=jid)
+            raw_vals = {
+                "natural_hazards": domain_out["natural_hazards_risk"],
+                "health_metrics": domain_out["health_risk"],
+                "active_shooter": domain_out["active_shooter_risk"],
+                "extreme_heat": domain_out["extreme_heat_risk"],
+                "air_quality": domain_out["air_quality_risk"],
+                "dam_failure": domain_out["dam_failure_risk"],
+                "vector_borne_disease": domain_out["vector_borne_disease_risk"],
+                "hazmat_industrial": domain_out["hazmat_industrial_risk"],
+                "hazmat_agricultural": domain_out["hazmat_agricultural_risk"],
+            }
+            total_score, renorm_weights, included, excluded = phrat_quadratic_mean(raw_vals, weights_full)
+            return {
+                "jurisdiction_id": jid,
+                "name": jurisdiction["name"],
+                "county": " / ".join(served_counties),
+                "total_risk_score": float(total_score) if total_score is not None else 0.0,
+                **domain_out,
+                "natural_hazards_subscores": nh_sub,
+                "weights_used": renorm_weights,
+                "included_domains": included,
+                "excluded_domains": excluded,
+            }
+
+    county_name = county_override or jurisdiction.get("county") or ""
     if not county_name:
         name = jurisdiction.get("name", "")
         county_name = name.split("County")[0].strip() if "County" in name else "Milwaukee"
@@ -228,10 +290,13 @@ def recompute_jurisdiction(
         as_socio = svi_themes["socioeconomic"] * 0.15
         active_shooter_score = max(0.1, min(0.85, (as_base * 0.85) + (as_socio * 0.15)))
 
-        # 2e. Extreme Heat (WI DHS HVI snapshot + nClimDiv + Census; single-pass SVI inside calculator)
+        # 2e. Extreme Heat (WI DHS HVI snapshot; keep None when unavailable)
         heat_raw = calculate_enhanced_extreme_heat_risk(county_name, jid)
         heat_overall = heat_raw.get("overall_risk")
-        extreme_heat_score = max(0.0, min(1.0, 0.0 if heat_overall is None else float(heat_overall)))
+        extreme_heat_score = (
+            max(0.0, min(1.0, float(heat_overall)))
+            if heat_overall is not None else None
+        )
 
         # 2f. Air Quality (strategic baseline + additive SVI multiplier, capped at 1.5)
         try:
@@ -282,7 +347,7 @@ def recompute_jurisdiction(
         "natural_hazards_risk": float(natural_hazards_score) if natural_hazards_score is not None else None,
         "health_risk": float(health_metrics_score) if health_metrics_score is not None else None,
         "active_shooter_risk": float(active_shooter_score),
-        "extreme_heat_risk": float(extreme_heat_score),
+        "extreme_heat_risk": float(extreme_heat_score) if extreme_heat_score is not None else None,
         "air_quality_risk": float(air_quality_score),
         "dam_failure_risk": float(dam_failure_score),
         "vector_borne_disease_risk": float(vbd_score),

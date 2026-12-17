@@ -190,11 +190,12 @@ def _vulnerability_score(county_name: str) -> Dict[str, Any]:
         from utils.census_data_loader import wisconsin_census
         elderly_pct = wisconsin_census.get_elderly_population_percentage(county_name) or 17.0
         population = wisconsin_census.get_county_population(county_name) or 60000
+        _, pop_density_factor = wisconsin_census.get_county_population_density(county_name)
     except Exception:
         elderly_pct, population = 17.0, 60000
+        pop_density_factor = min(1.0, (population / 752.0) / 750.0)
 
     elderly_factor = min(1.0, max(0.05, (elderly_pct - 10.0) / 25.0))
-    pop_density_factor = min(1.0, population / 300000.0)  # urbanization proxy
 
     # Population sensitivity and access-to-care barriers.
     vulnerability = (

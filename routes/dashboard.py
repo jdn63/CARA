@@ -117,7 +117,7 @@ def dashboard(jurisdiction_id):
         # Full-dashboard cache key (v22, 2026-12: Utilities panel and
         # predictive analysis retired). Kept in lockstep with
         # utils/dashboard_warmer.py.
-        full_cache_key = f"dashboard_full_v22_{jurisdiction_id}"
+        full_cache_key = f"dashboard_full_v23_{jurisdiction_id}"
         cached_context = get_from_persistent_cache(full_cache_key, max_age_days=1)
 
         if cached_context:

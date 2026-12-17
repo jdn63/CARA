@@ -482,7 +482,14 @@ def calculate_jurisdiction_risk(county_name: str) -> dict:
         'winter_storm': float(winter_storm_risk),
         'thunderstorm': float(thunderstorm_risk),
         'straight_line_wind': float(straight_line_wind_risk),
-        'nri_neutral_fallback': nri_neutral_fallback
+        'nri_neutral_fallback': nri_neutral_fallback,
+        '_details': {
+            'flood': flood_risk_data,
+            'tornado': tornado_risk_data,
+            'winter_storm': winter_storm_risk_data,
+            'thunderstorm': thunderstorm_risk_data,
+            'straight_line_wind': straight_line_wind_risk_data,
+        },
     }
     
     logger.info(f"Calculated risk scores for {county_name} (facility multiplier={facility_multiplier:.2f}): {natural_hazards}")
@@ -759,10 +766,15 @@ def apply_percentile_ranking(risk_data, region_name: str = None) -> Dict:
         'health_risk'
     ]
     
-    # Create dictionaries to store all scores for each hazard type
+    # Create dictionaries to store all non-None numeric scores for each hazard type
     hazard_scores = {}
     for hazard in hazard_types:
-        hazard_scores[hazard] = [data.get(hazard, 0.0) for data in risk_data.values()]
+        hazard_scores[hazard] = [
+            float(data[hazard])
+            for data in risk_data.values()
+            if isinstance(data.get(hazard), (int, float))
+            and not isinstance(data.get(hazard), bool)
+        ]
     
     # Calculate total risk percentiles
     for jurisdiction_id, data in risk_data.items():
@@ -776,8 +788,13 @@ def apply_percentile_ranking(risk_data, region_name: str = None) -> Dict:
             
             # Calculate percentiles for each hazard type
             for hazard in hazard_types:
-                if hazard in data and len(hazard_scores[hazard]) >= 2:
-                    hazard_percentile = stats.percentileofscore(hazard_scores[hazard], data[hazard])
+                hval = data.get(hazard)
+                if (
+                    isinstance(hval, (int, float))
+                    and not isinstance(hval, bool)
+                    and len(hazard_scores[hazard]) >= 2
+                ):
+                    hazard_percentile = stats.percentileofscore(hazard_scores[hazard], float(hval))
                     data[f'{hazard}_percentile'] = float(hazard_percentile)
     
     # Log completion of percentile ranking
@@ -793,16 +810,23 @@ def apply_percentile_ranking(risk_data, region_name: str = None) -> Dict:
     ]
     
     for risk_type in risk_types:
-        # Extract scores for this risk type
-        scores = [data.get(risk_type, 0.0) for data in risk_data.values() if risk_type in data]
+        # Extract non-None numeric scores for this risk type
+        scores = [
+            float(data[risk_type])
+            for data in risk_data.values()
+            if risk_type in data
+            and isinstance(data[risk_type], (int, float))
+            and not isinstance(data[risk_type], bool)
+        ]
         
         if len(scores) < 2:
             continue
             
         # Calculate percentiles for this risk type
         for data in risk_data.values():
-            if risk_type in data:
-                percentile = stats.percentileofscore(scores, data[risk_type])
+            val = data.get(risk_type)
+            if isinstance(val, (int, float)) and not isinstance(val, bool):
+                percentile = stats.percentileofscore(scores, float(val))
                 # Add to a new field with "_percentile" suffix
                 data[f"{risk_type}_percentile"] = float(percentile)
                 # Also add normalized value (0-1)
@@ -868,7 +892,164 @@ def process_risk_data(jurisdiction_id: str, additional_data: Optional[FileStorag
         return result
 
 
-def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[FileStorage] = None) -> dict:
+def _combine_multi_county_results(
+    jurisdiction_id: str,
+    served_counties: list,
+    per_county_results: dict,
+) -> dict:
+    """Combine single-county risk results for a multi-county health department
+    (e.g. Washington-Ozaukee, Shawano-Menominee) using Census population weights.
+
+    Every domain score and natural-hazard sub-score is averaged across all served
+    counties weighted by county population (skipping None values and renormalizing
+    over counties with data). The overall PHRAT quadratic-mean composite is then
+    recomputed from the population-weighted domain scores.
+    """
+    from utils.census_data_loader import wisconsin_census
+
+    raw_pops = {}
+    for c in served_counties:
+        pop = wisconsin_census.get_county_population(c)
+        raw_pops[c] = float(pop) if pop and pop > 0 else 1.0
+    total_pop = sum(raw_pops.values())
+    pop_weights = {c: raw_pops[c] / total_pop for c in served_counties}
+
+    def _wmean(vals_by_county: dict):
+        num = 0.0
+        den = 0.0
+        for c, v in vals_by_county.items():
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                w = pop_weights[c]
+                num += w * float(v)
+                den += w
+        return (num / den) if den > 0 else None
+
+    # Use the highest-population county as the base dict for non-scalar metadata
+    primary_county = max(served_counties, key=lambda c: raw_pops[c])
+    combined = dict(per_county_results[primary_county])
+
+    # Population-weight all 5 natural-hazard sub-scores
+    nh_keys = ('flood', 'tornado', 'winter_storm', 'thunderstorm', 'straight_line_wind')
+    new_nh = {}
+    for k in nh_keys:
+        val = _wmean({
+            c: (per_county_results[c].get('natural_hazards') or {}).get(k)
+            for c in served_counties
+        })
+        if val is not None:
+            new_nh[k] = float(val)
+            combined[f'{k}_risk'] = float(val)
+    combined['natural_hazards'] = new_nh
+    combined['natural_hazards_risk'] = (
+        float(sum(new_nh.values()) / len(new_nh)) if new_nh else None
+    )
+
+    # Population-weight all other domain scores
+    domain_result_keys = [
+        'health_risk',
+        'active_shooter_risk',
+        'extreme_heat_risk',
+        'air_quality_risk',
+        'dam_failure_risk',
+        'vector_borne_disease_risk',
+        'hazmat_industrial_risk',
+        'hazmat_agricultural_risk',
+    ]
+    for rk in domain_result_keys:
+        val = _wmean({c: per_county_results[c].get(rk) for c in served_counties})
+        combined[rk] = float(val) if val is not None else None
+
+    # Population-weight SVI themes
+    svi_keys = ('socioeconomic', 'household_composition', 'minority_status', 'housing_transportation')
+    new_svi = {}
+    for sk in svi_keys:
+        val = _wmean({
+            c: (per_county_results[c].get('svi_themes') or {}).get(sk)
+            for c in served_counties
+        })
+        if val is not None:
+            new_svi[sk] = float(val)
+    if new_svi:
+        combined['svi_themes'] = new_svi
+
+    # Recompute PHRAT quadratic-mean composite from population-weighted domain scores
+    config_manager = get_config_manager()
+    weights_full = config_manager.get_overall_weights(jurisdiction_id=jurisdiction_id)
+    p = 2
+
+    raw_values = {
+        'natural_hazards': combined.get('natural_hazards_risk'),
+        'health_metrics': combined.get('health_risk'),
+        'active_shooter': combined.get('active_shooter_risk'),
+        'extreme_heat': combined.get('extreme_heat_risk'),
+        'air_quality': combined.get('air_quality_risk'),
+        'dam_failure': combined.get('dam_failure_risk'),
+        'vector_borne_disease': combined.get('vector_borne_disease_risk'),
+        'hazmat_industrial': combined.get('hazmat_industrial_risk'),
+        'hazmat_agricultural': combined.get('hazmat_agricultural_risk'),
+    }
+
+    included_domains = []
+    excluded_domains = []
+    for dk, w in weights_full.items():
+        v = raw_values.get(dk)
+        if w > 0 and isinstance(v, (int, float)) and not isinstance(v, bool):
+            included_domains.append(dk)
+        elif w > 0:
+            excluded_domains.append(dk)
+
+    included_weight_sum = sum(weights_full[dk] for dk in included_domains)
+    if included_weight_sum > 0:
+        renorm = {dk: weights_full[dk] / included_weight_sum for dk in included_domains}
+        weighted_sum = sum(renorm[dk] * (float(raw_values[dk]) ** p) for dk in included_domains)
+        total_score = float(weighted_sum ** (1.0 / p))
+    else:
+        renorm = {}
+        weighted_sum = 0.0
+        total_score = 0.0
+
+    combined['total_risk_score'] = total_score
+    combined['served_counties'] = list(served_counties)
+    combined['county_population_weights'] = {c: round(pop_weights[c], 4) for c in served_counties}
+    combined['county'] = ' / '.join(served_counties)
+
+    # Keep data_quality and score_provenance consistent with combined scores
+    dq = dict(combined.get('data_quality') or {})
+    dq['included_domains'] = included_domains
+    dq['excluded_domains'] = excluded_domains
+    dq['renormalized_weights'] = renorm
+    dq['served_counties'] = list(served_counties)
+    dq['county_population_weights'] = combined['county_population_weights']
+    coverage_fraction = included_weight_sum / sum(weights_full.values()) if sum(weights_full.values()) > 0 else 0.0
+    dq['coverage_fraction'] = round(coverage_fraction, 3)
+    base_half_width = 0.03 + max(0.0, 1.0 - coverage_fraction) * 0.25
+    dq['confidence_interval'] = {
+        'lower': round(max(0.0, total_score - base_half_width), 3),
+        'upper': round(min(1.0, total_score + base_half_width), 3),
+        'method': (
+            'Fixed sensitivity band (+/-0.03 at full coverage, widening '
+            'when domains are missing) around the Public Health quadratic mean '
+            '(p=2). Population-weighted across served counties: '
+            + ', '.join(f'{c} ({pop_weights[c]*100:.1f}%)' for c in served_counties)
+            + '. Illustrative range, not a statistical confidence interval.'
+        ),
+    }
+    combined['data_quality'] = dq
+
+    prov = dict(combined.get('score_provenance') or {})
+    prov['weighted_sum'] = round(weighted_sum, 6)
+    prov['total_risk_score'] = round(total_score, 4)
+    prov['multi_county_weights'] = combined['county_population_weights']
+    combined['score_provenance'] = prov
+
+    return combined
+
+
+def _process_risk_data_inner(
+    jurisdiction_id: str,
+    additional_data: Optional[FileStorage] = None,
+    county_override: Optional[str] = None,
+) -> dict:
     """Inner implementation of process_risk_data; do not call directly.
 
     Always invoked from process_risk_data() which establishes the
@@ -889,8 +1070,24 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
     # Check if this is a tribal jurisdiction
     is_tribal = jurisdiction_id.startswith('T')
     logger.info(f"Is tribal jurisdiction: {is_tribal}")
-    
-    county_name = jurisdiction.get('county', '')
+
+    # Multi-county health departments (e.g. Washington-Ozaukee, Shawano-Menominee):
+    # score every served county and combine with Census population weights (v30.5).
+    if county_override is None and not is_tribal:
+        from utils.jurisdiction_mapping_code import get_counties_for_jurisdiction
+        served_counties = get_counties_for_jurisdiction(jurisdiction_id)
+        if len(served_counties) > 1:
+            per_county = {
+                c: _process_risk_data_inner(
+                    jurisdiction_id, additional_data, county_override=c
+                )
+                for c in served_counties
+            }
+            return _combine_multi_county_results(
+                jurisdiction_id, served_counties, per_county
+            )
+
+    county_name = county_override or jurisdiction.get('county', '')
     logger.info(f"Initial county_name from jurisdiction: '{county_name}'")
     
     if not county_name:
@@ -1064,11 +1261,9 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
         }
     }
     extreme_heat_risk = extreme_heat_data['overall']
-    # Guard: when the climate calculator returns overall_risk=None
-    # (fallback path), keep the composite arithmetic safe by treating
-    # the heat domain as unavailable rather than raising TypeError.
-    if extreme_heat_risk is None:
-        extreme_heat_risk = 0.0
+    # Keep missing heat as None (unavailable) so the PHRAT composite
+    # excludes it and renormalizes remaining weights instead of silently
+    # scoring missing data as 0.0 (v30.5 bug fix).
     
     
     # Apply SVI adjustments to all risk types with different weights
@@ -1113,11 +1308,14 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
     # removed there is no longer a meaningful "pre-SVI" intermediate at
     # this layer.
     extreme_heat_risk_base = extreme_heat_risk
-    extreme_heat_risk = max(0.0, min(1.0, extreme_heat_risk))
-    logger.info(
-        "Extreme heat risk (WI DHS HVI vulnerability score; SVI integrated upstream in HVI themes): %.2f",
-        extreme_heat_risk,
-    )
+    if extreme_heat_risk is not None:
+        extreme_heat_risk = max(0.0, min(1.0, float(extreme_heat_risk)))
+        logger.info(
+            "Extreme heat risk (WI DHS HVI vulnerability score; SVI integrated upstream in HVI themes): %.2f",
+            extreme_heat_risk,
+        )
+    else:
+        logger.info("Extreme heat risk unavailable for %s (excluded from PHRAT composite)", county_name)
     
     # 3. Apply SVI adjustment to active shooter risk — socioeconomic only.
     #
@@ -1328,7 +1526,7 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
         'weights': active_shooter_data['weights'],
         'framework_version': active_shooter_data['framework_version'],
         'show_my_work': active_shooter_data.get('show_my_work', {}),
-        'extreme_heat_risk': float(extreme_heat_risk),
+        'extreme_heat_risk': float(extreme_heat_risk) if extreme_heat_risk is not None else None,
         'extreme_heat_components': extreme_heat_data['components'],
         'extreme_heat_metrics': extreme_heat_data['metrics'],
         'air_quality_risk': float(air_quality_risk),
@@ -1515,8 +1713,10 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
             'lower': composite_lower,
             'upper': composite_upper,
             'method': (
-                f'Renormalized {discipline_label} (quadratic mean, p=2) over '
-                'available domains. Confidence band widens as data coverage decreases.'
+                f'Fixed sensitivity band (+/-0.03 at full coverage, widening '
+                f'when domains are missing) around the {discipline_label} '
+                'quadratic mean (p=2). Illustrative range, not a statistical '
+                'confidence interval.'
             ),
         },
         'banner': banner,
@@ -1541,18 +1741,29 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
     # `weights` (now post-renormalization).
     weights = renormalized_weights
     
-    from utils.natural_hazards_risk import (
-        calculate_enhanced_flood_risk,
-        calculate_enhanced_tornado_risk,
-        calculate_enhanced_winter_storm_risk,
-        calculate_enhanced_thunderstorm_risk,
-        calculate_enhanced_straight_line_wind_risk
-    )
-    flood_risk_data = calculate_enhanced_flood_risk(county_name)
-    tornado_risk_data = calculate_enhanced_tornado_risk(county_name)
-    winter_storm_risk_data = calculate_enhanced_winter_storm_risk(county_name)
-    thunderstorm_risk_data = calculate_enhanced_thunderstorm_risk(county_name)
-    straight_line_wind_risk_data = calculate_enhanced_straight_line_wind_risk(county_name)
+    # Reuse the natural-hazard detail payloads already computed once above
+    # inside calculate_natural_hazards_risk() instead of recomputing all five
+    # hazard calculators a second time per request (v30.5 efficiency fix).
+    _nh_details = natural_hazards.pop('_details', None) if isinstance(natural_hazards, dict) else None
+    if _nh_details:
+        flood_risk_data = _nh_details['flood']
+        tornado_risk_data = _nh_details['tornado']
+        winter_storm_risk_data = _nh_details['winter_storm']
+        thunderstorm_risk_data = _nh_details['thunderstorm']
+        straight_line_wind_risk_data = _nh_details['straight_line_wind']
+    else:
+        from utils.natural_hazards_risk import (
+            calculate_enhanced_flood_risk,
+            calculate_enhanced_tornado_risk,
+            calculate_enhanced_winter_storm_risk,
+            calculate_enhanced_thunderstorm_risk,
+            calculate_enhanced_straight_line_wind_risk
+        )
+        flood_risk_data = calculate_enhanced_flood_risk(county_name)
+        tornado_risk_data = calculate_enhanced_tornado_risk(county_name)
+        winter_storm_risk_data = calculate_enhanced_winter_storm_risk(county_name)
+        thunderstorm_risk_data = calculate_enhanced_thunderstorm_risk(county_name)
+        straight_line_wind_risk_data = calculate_enhanced_straight_line_wind_risk(county_name)
     
     result.update({
         'flood_risk': float(flood_risk_data['overall']),
@@ -1586,7 +1797,7 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
         'straight_line_wind_vulnerability_breakdown': straight_line_wind_risk_data.get('vulnerability_breakdown', {}),
         
         # Extreme heat risk data
-        'extreme_heat_risk': float(extreme_heat_risk),
+        'extreme_heat_risk': float(extreme_heat_risk) if extreme_heat_risk is not None else None,
         'extreme_heat_components': extreme_heat_data['components'],
         'extreme_heat_metrics': extreme_heat_data['metrics'],
         
@@ -1635,13 +1846,13 @@ def _process_risk_data_inner(jurisdiction_id: str, additional_data: Optional[Fil
             },
             {
                 'name': 'Extreme Heat',
-                'weight': weights['extreme_heat'],
-                'pre_svi_score': round(float(extreme_heat_risk_base), 4),
-                'final_score': round(float(extreme_heat_risk), 4),
-                'weighted_contribution': round(weights['extreme_heat'] * (float(extreme_heat_risk) ** p), 4),
+                'weight': weights.get('extreme_heat', 0.0),
+                'pre_svi_score': round(float(extreme_heat_risk_base), 4) if extreme_heat_risk_base is not None else None,
+                'final_score': round(float(extreme_heat_risk), 4) if extreme_heat_risk is not None else None,
+                'weighted_contribution': round(weights.get('extreme_heat', 0.0) * (float(extreme_heat_risk) ** p), 4) if extreme_heat_risk is not None else 0.0,
                 'svi_adjustment': 'SVI integrated upstream inside the WI DHS Heat Vulnerability Index (Environmental + Health + Population + Socioeconomic z-score themes); no second-pass SVI multiplier applied here',
                 'data_sources': ['WI DHS Heat Vulnerability Index (ArcGIS MapServer, county-aggregated from block groups)'],
-                'aggregation': 'WI DHS HVI vulnerability_score (0-1, county-aggregated unweighted mean of block-group z-scores)'
+                'aggregation': 'WI DHS HVI vulnerability_score (0-1, county-aggregated unweighted mean of block-group z-scores)' if extreme_heat_risk is not None else 'Unavailable (excluded from PHRAT composite)'
             },
             {
                 'name': 'Air Quality',

@@ -44,7 +44,7 @@ _herc_cache_ttl = 3600  # 1 hour in seconds
 # to 2 when the infectious-disease portfolio was trimmed, lowering the
 # strategic-baseline floor that feeds the regional health_metrics domain
 # (parallels the dashboard_full version-key bump in utils/dashboard_warmer.py).
-HERC_METHODOLOGY_VERSION = 9
+HERC_METHODOLOGY_VERSION = 10
 
 # Cache for individual jurisdiction risk data (TTL: 30 minutes)
 _jurisdiction_cache: Dict[str, Dict[str, Any]] = {}
@@ -171,6 +171,7 @@ class HERCRiskAggregator:
                 'natural_hazards', 'health_metrics', 'active_shooter',
                 'extreme_heat', 'air_quality',
                 'dam_failure', 'vector_borne_disease',
+                'hazmat_industrial', 'hazmat_agricultural',
             )
             NH_COMPONENTS = ('flood', 'tornado', 'winter_storm', 'thunderstorm', 'straight_line_wind')
             TEMPORAL_HAZARDS = (
@@ -239,6 +240,8 @@ class HERCRiskAggregator:
                             'air_quality': risk_data.get('air_quality_risk'),
                             'dam_failure': risk_data.get('dam_failure_risk'),
                             'vector_borne_disease': risk_data.get('vector_borne_disease_risk'),
+                            'hazmat_industrial': risk_data.get('hazmat_industrial_risk'),
+                            'hazmat_agricultural': risk_data.get('hazmat_agricultural_risk'),
                         }
 
                         # Cache for future use
@@ -281,19 +284,23 @@ class HERCRiskAggregator:
                 logger.error(f"No successful risk calculations for HERC region {herc_id}")
                 return None
 
+            from utils.census_data_loader import wisconsin_census
+
+            def _county_pop(county_name: str) -> float:
+                pop = wisconsin_census.get_county_population(county_name)
+                return float(pop) if pop and pop > 0 else 1.0
+
             def _two_stage_mean(by_county: Dict[str, Dict[str, List[float]]],
                                 key: str):
-                """Within-county mean, then across-county mean.
+                """Within-county mean, then population-weighted across-county mean.
 
                 Only real, finite values are counted; ``None``/NaN/inf samples
                 are skipped so a missing domain is never coerced into a
                 fabricated 0.0. Returns ``None`` when no county has any real
-                value for the key (a domain that carries no data), so the
-                provenance builder can exclude it from the composite and from
-                weight renormalization, matching the per-jurisdiction
-                ``_domain_available`` rule.
+                value for the key.
                 """
-                county_means = []
+                weighted_num = 0.0
+                weight_den = 0.0
                 for _county, dmap in by_county.items():
                     vals = [
                         v for v in (dmap.get(key) or [])
@@ -302,8 +309,10 @@ class HERCRiskAggregator:
                         and isfinite(v)
                     ]
                     if vals:
-                        county_means.append(mean(vals))
-                return mean(county_means) if county_means else None
+                        w = _county_pop(_county)
+                        weighted_num += w * mean(vals)
+                        weight_den += w
+                return (weighted_num / weight_den) if weight_den > 0 else None
 
             natural_hazards_avg = _two_stage_mean(domain_by_county, 'natural_hazards')
             health_avg = _two_stage_mean(domain_by_county, 'health_metrics')
@@ -312,6 +321,8 @@ class HERCRiskAggregator:
             air_quality_avg = _two_stage_mean(domain_by_county, 'air_quality')
             dam_failure_avg = _two_stage_mean(domain_by_county, 'dam_failure')
             vector_borne_disease_avg = _two_stage_mean(domain_by_county, 'vector_borne_disease')
+            hazmat_industrial_avg = _two_stage_mean(domain_by_county, 'hazmat_industrial')
+            hazmat_agricultural_avg = _two_stage_mean(domain_by_county, 'hazmat_agricultural')
 
             flood_avg = _two_stage_mean(nh_by_county, 'flood')
             tornado_avg = _two_stage_mean(nh_by_county, 'tornado')
@@ -342,6 +353,8 @@ class HERCRiskAggregator:
                 'air_quality': air_quality_avg,
                 'dam_failure': dam_failure_avg,
                 'vector_borne_disease': vector_borne_disease_avg,
+                'hazmat_industrial': hazmat_industrial_avg,
+                'hazmat_agricultural': hazmat_agricultural_avg,
             }
             # Only domains that carry real data participate; weights are
             # renormalized over that surviving set so an unavailable domain is
@@ -371,13 +384,13 @@ class HERCRiskAggregator:
                 'counties': region.get('counties', []),
                 'jurisdiction_count': len(region_jurisdictions),
                 'unique_counties_count': unique_counties_count,
-                'aggregation_method': 'two_stage_county_mean',
+                'aggregation_method': 'population_weighted_county_mean',
                 'successful_calculations': successful_calculations,
 
                 # Overall scores - recalculated from aggregated domain scores
                 'total_risk_score': round(total_risk, 4),
 
-                # Domain scores (within-county mean, then across-county mean)
+                # Domain scores (within-county mean, then population-weighted across-county mean)
                 'natural_hazards_risk': natural_hazards_avg,
                 'health_risk': health_avg,
                 'active_shooter_risk': active_shooter_avg,
@@ -385,6 +398,8 @@ class HERCRiskAggregator:
                 'air_quality_risk': air_quality_avg,
                 'dam_failure_risk': dam_failure_avg,
                 'vector_borne_disease_risk': vector_borne_disease_avg,
+                'hazmat_industrial_risk': hazmat_industrial_avg,
+                'hazmat_agricultural_risk': hazmat_agricultural_avg,
 
                 # Natural hazard components (same two-stage county mean)
                 'flood_risk': flood_avg,
@@ -460,6 +475,8 @@ class HERCRiskAggregator:
                         'air_quality': air_quality_avg,
                         'dam_failure': dam_failure_avg,
                         'vector_borne_disease': vector_borne_disease_avg,
+                        'hazmat_industrial': hazmat_industrial_avg,
+                        'hazmat_agricultural': hazmat_agricultural_avg,
                     },
                     weights=weights,
                     discipline_label='Public Health',

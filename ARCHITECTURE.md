@@ -62,7 +62,15 @@ Sections:
   Utilities supplementary panel, and the predictive/historical endpoints
   were also retired (old snapshot/historical/predictive links redirect to
   the matching dashboard), while preserving the seasonal trend visual and
-  the Kaiser Permanente HVA Excel export.
+  the Kaiser Permanente HVA Excel export. In December 2026 (v30.5),
+  multi-county health departments (Washington-Ozaukee, Shawano-Menominee)
+  were updated to population-weighted scoring across all served counties,
+  missing heat stays unavailable instead of 0.0, flood exposure uses four
+  measured federal datasets across all 72 counties (no hand-typed lists),
+  population density uses real people per square mile (population /
+  CENSUSAREA), natural hazards run once per request, HERC rollups are
+  population-weighted and include both hazmat domains, and the dashboard
+  band is labeled honestly as a fixed sensitivity range (not statistical).
 - Data Integration Layer: scheduler-driven, with all external data
   pre-fetched and stored in the Postgres cache. User requests never make
   external HTTP calls (see Cache-only request path below).

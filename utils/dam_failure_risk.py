@@ -165,19 +165,24 @@ def _get_census_demographics(county_name: str) -> Dict[str, float]:
         from utils.census_data_loader import wisconsin_census
         elderly_pct = wisconsin_census.get_elderly_population_percentage(county_name) or 18.7
         population = wisconsin_census.get_county_population(county_name) or 80000
+        density_sq_mi, pop_density_factor = (
+            wisconsin_census.get_county_population_density(county_name)
+        )
     except Exception as e:
         logger.warning(f"Census data loading failed for {county_name}: {e}")
         elderly_pct = 18.7
         population = 80000
+        density_sq_mi = population / 752.0
+        pop_density_factor = min(1.0, density_sq_mi / 750.0)
 
     elderly_factor = min(1.0, max(0.05, (elderly_pct - 10.0) / 25.0))
-    pop_density_factor = min(1.0, population / 300000.0)
 
     return {
         'elderly_pct': elderly_pct,
         'elderly_factor': elderly_factor,
         'population': population,
-        'pop_density_factor': pop_density_factor
+        'population_density_sq_mi': round(density_sq_mi, 1),
+        'pop_density_factor': pop_density_factor,
     }
 
 
